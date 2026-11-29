@@ -12,6 +12,11 @@ import QuickNav from "@/components/QuickNav";
 import HeroProof from "@/components/brand/HeroProof";
 import ServiceCrossNav from "@/components/brand/ServiceCrossNav";
 
+import { PriceNotice, PriceDelta } from "@/components/brand/PriceUpdate";
+import { JAZZ_UPDATE, byKey } from "@/data/priceUpdate";
+const PU_JAZZ = { accent: "#C9A96E", text: "#FFFFFF", sub: "rgba(245,230,200,0.55)", serif: "'Playfair Display', 'Noto Serif KR', serif" };
+const jazzNext = (k: string) => byKey(JAZZ_UPDATE, k)!;
+
 // ===== Asset URLs =====
 const HERO_IMG = '/images/jazz/hero-jazz.webp';
 const INSTRUMENTS_IMG = '/images/jazz/jazz-instruments.webp';
@@ -924,41 +929,45 @@ export default function Home() {
             <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-4">본식 연주 금액안내</h2>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
+          <div className="mb-14"><PriceNotice {...PU_JAZZ} /></div>
           <div className="hidden md:grid md:grid-cols-5 gap-4 mb-10 stagger-children">
             {[
-              { name: 'Piano Solo', price: '100,000' },
-              { name: 'Duo (2중주)', price: '180,000' },
-              { name: 'Trio (3중주)', price: '260,000' },
-              { name: 'Quartet (4중주)', price: '340,000' },
-              { name: 'Quintet (5중주)', price: '420,000' },
+              { key: 'solo', name: 'Piano Solo', price: '100,000' },
+              { key: 'duo', name: 'Duo (2중주)', price: '180,000' },
+              { key: 'trio', name: 'Trio (3중주)', price: '260,000' },
+              { key: 'quartet', name: 'Quartet (4중주)', price: '340,000' },
+              { key: 'quintet', name: 'Quintet (5중주)', price: '420,000' },
             ].map((p) => (
-              <div key={p.name} className="price-highlight p-5 rounded text-center gold-glow transition-all duration-500">
+              <div key={p.name} className="price-highlight p-5 rounded text-center flex flex-col gold-glow transition-all duration-500">
                 <p className="font-['Playfair_Display'] text-sm text-[#C9A96E] font-semibold mb-2 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="block font-sans text-xs font-normal text-[#F5E6C8]/55 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
                 <p className="font-['Playfair_Display'] text-xl md:text-2xl font-bold text-white">{p.price}<span className="text-sm text-[#F5E6C8]/60">원</span></p>
+                <PriceDelta {...PU_JAZZ} now={jazzNext(p.key).now} next={jazzNext(p.key).next} />
               </div>
             ))}
           </div>
           <div className="md:hidden mb-10 stagger-children">
             <div className="grid grid-cols-3 gap-3 mb-3">
               {[
-                { name: 'Piano Solo', price: '100,000' },
-                { name: 'Duo (2중주)', price: '180,000' },
-                { name: 'Trio (3중주)', price: '260,000' },
+                { key: 'solo', name: 'Piano Solo', price: '100,000' },
+                { key: 'duo', name: 'Duo (2중주)', price: '180,000' },
+                { key: 'trio', name: 'Trio (3중주)', price: '260,000' },
               ].map((p) => (
-                <div key={p.name} className="price-highlight p-4 rounded text-center">
+                <div key={p.name} className="price-highlight px-2 py-4 rounded text-center flex flex-col">
                   <p className="font-['Playfair_Display'] text-xs text-[#C9A96E] font-semibold mb-1 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="block font-sans text-[10px] font-normal text-[#F5E6C8]/55 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
-                  <p className="font-['Playfair_Display'] text-lg font-bold text-white">{p.price}<span className="text-[10px] text-[#F5E6C8]/60">원</span></p>
+                  <p className="font-['Playfair_Display'] text-lg font-bold text-white whitespace-nowrap">{p.price}<span className="text-[10px] text-[#F5E6C8]/60">원</span></p>
+                  <PriceDelta {...PU_JAZZ} compact now={jazzNext(p.key).now} next={jazzNext(p.key).next} />
                 </div>
               ))}
             </div>
             <div className="grid grid-cols-2 gap-3 max-w-[66%] mx-auto">
               {[
-                { name: 'Quartet (4중주)', price: '340,000' },
-                { name: 'Quintet (5중주)', price: '420,000' },
+                { key: 'quartet', name: 'Quartet (4중주)', price: '340,000' },
+                { key: 'quintet', name: 'Quintet (5중주)', price: '420,000' },
               ].map((p) => (
-                <div key={p.name} className="price-highlight p-4 rounded text-center">
+                <div key={p.name} className="price-highlight px-2 py-4 rounded text-center flex flex-col">
                   <p className="font-['Playfair_Display'] text-xs text-[#C9A96E] font-semibold mb-1 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="block font-sans text-[10px] font-normal text-[#F5E6C8]/55 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
-                  <p className="font-['Playfair_Display'] text-lg font-bold text-white">{p.price}<span className="text-[10px] text-[#F5E6C8]/60">원</span></p>
+                  <p className="font-['Playfair_Display'] text-lg font-bold text-white whitespace-nowrap">{p.price}<span className="text-[10px] text-[#F5E6C8]/60">원</span></p>
+                  <PriceDelta {...PU_JAZZ} compact now={jazzNext(p.key).now} next={jazzNext(p.key).next} />
                 </div>
               ))}
             </div>
@@ -973,12 +982,14 @@ export default function Home() {
               <h4 className="font-['Playfair_Display'] text-[#C9A96E] text-base font-semibold mb-3">Jazz Vocal (재즈 싱어)</h4>
               <p className="font-sans text-[#F5E6C8]/60 text-sm">본식 5곡 구성 <span className="text-[#C9A96E] font-bold">200,000원</span></p>
               <p className="font-sans text-[#F5E6C8]/40 text-xs mt-1">화촉점화/신랑입장/신부입장/축가 서비스/행진</p>
+              <PriceDelta {...PU_JAZZ} variant="line" className="mt-3 pt-3 border-t border-[#C9A96E]/20" now={jazzNext("vocal").now} next={jazzNext("vocal").next} />
             </div>
           </div>
           <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded mb-10">
             <h4 className="font-['Playfair_Display'] text-[#C9A96E] text-base font-semibold mb-3">Reception Live (피로연 재즈 보컬)</h4>
             <p className="font-sans text-[#F5E6C8]/60 text-sm">5~6곡 구성 <span className="text-[#C9A96E] font-bold">+100,000원</span></p>
             <p className="font-sans text-[#F5E6C8]/40 text-xs mt-1">식사 및 리셉션 분위기에 맞춘 라이브 진행</p>
+            <PriceDelta {...PU_JAZZ} variant="line" className="mt-3 pt-3 border-t border-[#C9A96E]/20" now={jazzNext("reception").now} next={jazzNext("reception").next} />
           </div>
           <div className="text-center mb-10">
             <div className="gold-line-thick w-24 mx-auto mb-8" />
