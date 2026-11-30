@@ -42,7 +42,7 @@ const SERVICE_ITEMS = [
   { label: '축가', url: 'https://inusmusic.kr/' },
   { label: '모바일청첩장', url: 'https://inuscard.com' },
   { label: '음원편집', url: 'https://www.inusmusic.com/audio', badge: 'NEW' },
-  { label: '식전영상제작', url: 'https://prewedding-video-renderer-production.up.railway.app/editor', badge: 'NEW' },
+  { label: '식전영상제작', url: 'https://www.inusmusic.com/prewedding-video', badge: 'NEW' },
   { label: '완성패키지', url: 'https://www.inusmusic.com/package' },
 ];
 
