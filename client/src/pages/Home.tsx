@@ -1027,12 +1027,11 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto stagger-children">
             {[
-              { label: '재즈 영상보기', desc: '실제 예식 재즈 연주 영상', url: 'https://blog.naver.com/PostThumbnailList.nhn?blogId=inusmusics&from=postList&categoryNo=24' },
-              { label: '외국인밴드 영상', desc: '외국인 연주자 구성 영상', url: 'https://blog.naver.com/PostThumbnailList.nhn?blogId=inusmusics&from=postList&categoryNo=67' },
+              { label: '실제 영상 확인', desc: '실제 예식 재즈 연주 영상', url: 'https://www.youtube.com/playlist?list=PL1QdKg932DWLkqIf_-IO0qwHaWp2z7pd1' },
               { label: '이너스 예식 일정', desc: '진행 중인 예식 일정 확인', url: 'https://www.inusmc.co.kr/weekend-performance' },
               { label: '카톡 상담하기', desc: '가장 빠른 상담 · 견적 문의', url: 'https://pf.kakao.com/_wxovaM/chat' },
-            ].map((m) => (
-              <a key={m.label} href={m.url} target="_blank" rel="noopener" className="art-deco-frame flex items-center gap-4 px-6 py-6 bg-[#1A2332]/50 rounded gold-glow transition-all duration-500 hover:bg-[#1A2332]/80 group">
+            ].map((m, i) => (
+              <a key={m.label} href={m.url} target="_blank" rel="noopener" className={`art-deco-frame flex items-center gap-4 px-6 py-6 bg-[#1A2332]/50 rounded gold-glow transition-all duration-500 hover:bg-[#1A2332]/80 group ${i === 2 ? 'sm:col-span-2 sm:justify-center' : ''}`}>
                 <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[#C9A96E]/10 flex items-center justify-center text-[#C9A96E] group-hover:bg-[#C9A96E]/20 transition-all duration-300">
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
                 </div>
