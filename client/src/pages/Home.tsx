@@ -746,6 +746,30 @@ export default function Home() {
               </div>
             ))}
           </div>
+
+          {/* 맞춤 앙상블 구성 안내 */}
+          <div className="mt-10 md:mt-12 art-deco-frame bg-[#1A2332]/60 rounded px-6 py-9 md:px-12 md:py-12">
+            <div className="text-center">
+              <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Custom Ensemble</p>
+              <h3 className="font-['Playfair_Display'] text-2xl md:text-3xl font-bold text-white mb-4 break-keep">두 분의 예식에 맞춘 앙상블</h3>
+              <p className="font-sans text-[#F5E6C8]/60 text-sm md:text-base leading-relaxed break-keep">
+                정해진 편성에 머물지 않고,<br className="sm:hidden" /> 두 분이 그리는 예식의 분위기에 맞춰<br className="hidden sm:block" /> 다양한 앙상블을 구성할 수 있습니다.
+              </p>
+              <div className="gold-line w-12 mx-auto mt-7 mb-8" />
+            </div>
+            <div className="grid md:grid-cols-3 gap-6 md:gap-8 max-w-4xl mx-auto">
+              {[
+                { no: '01', label: 'Custom', text: '고객의 취향과 예식 분위기에 따라 악기 구성을 커스텀할 수 있습니다.' },
+                { no: '02', label: 'Add-on', text: '트럼펫 및 비브라폰 연주자를 추가할 수 있습니다.' },
+                { no: '03', label: 'Consulting', text: '예식의 분위기와 음악적 취향에 맞는 최적의 악기 조합은 상담 시 안내해 드립니다.' },
+              ].map((c) => (
+                <div key={c.no} className="text-center md:px-2">
+                  <p className="font-['Cormorant_Garamond'] text-[#C9A96E]/70 text-xs tracking-[0.25em] uppercase mb-2">{c.no} · {c.label}</p>
+                  <p className="font-sans text-[#F5E6C8]/70 text-sm leading-relaxed break-keep">{c.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -984,6 +1008,28 @@ export default function Home() {
               <p className="font-sans text-[#F5E6C8]/40 text-xs mt-1">화촉점화/신랑입장/신부입장/축가 서비스/행진</p>
               <PriceDelta {...PU_JAZZ} variant="line" className="mt-3 pt-3 border-t border-[#C9A96E]/20" now={jazzNext("vocal").now} next={jazzNext("vocal").next} />
             </div>
+          </div>
+          <div className="art-deco-frame p-6 md:p-8 bg-[#1A2332]/50 rounded mb-10">
+            <h4 className="font-['Playfair_Display'] text-[#C9A96E] text-base font-semibold mb-1">Additional Instrument Option</h4>
+            <p className="font-sans text-[#F5E6C8]/40 text-xs mb-5 break-keep">기존 연주 구성에 연주자를 추가할 경우의 추가 금액입니다.</p>
+            <div className="grid grid-cols-[1.25fr_1fr_1fr] gap-x-3 pb-3 border-b border-[#C9A96E]/30 font-sans text-[11px] md:text-xs text-[#C9A96E] tracking-wide">
+              <span>추가 악기</span>
+              <span className="text-right">본식 추가 금액</span>
+              <span className="text-right">2부 추가 진행 시</span>
+            </div>
+            {[
+              { name: '트럼펫 연주자 1인', main: '+300,000', second: '+100,000' },
+              { name: '비브라폰 연주자 1인', main: '+400,000', second: '+150,000' },
+            ].map((r, i) => (
+              <div key={r.name} className={`grid grid-cols-[1.25fr_1fr_1fr] gap-x-3 items-center py-4 ${i === 0 ? 'border-b border-[#C9A96E]/10' : ''}`}>
+                <span className="font-sans text-[13px] md:text-sm text-[#F5E6C8]/80 break-keep">{r.name}</span>
+                <span className="font-['Playfair_Display'] text-right text-sm md:text-lg font-bold text-white whitespace-nowrap">{r.main}<span className="text-[10px] md:text-xs font-normal text-[#F5E6C8]/60">원</span></span>
+                <span className="font-['Playfair_Display'] text-right text-sm md:text-lg font-bold text-[#C9A96E] whitespace-nowrap">{r.second}<span className="text-[10px] md:text-xs font-normal text-[#F5E6C8]/60">원</span></span>
+              </div>
+            ))}
+            <p className="font-sans text-[#F5E6C8]/55 text-xs md:text-sm mt-4 pt-4 border-t border-[#C9A96E]/20 text-center break-keep leading-relaxed">
+              두 분의 취향과 예식 분위기에 맞는<br className="sm:hidden" /> 최적의 악기 구성은 상담을 통해<br className="sm:hidden" /> 안내해 드립니다.
+            </p>
           </div>
           <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded mb-10">
             <h4 className="font-['Playfair_Display'] text-[#C9A96E] text-base font-semibold mb-3">Reception Live (피로연 재즈 보컬)</h4>

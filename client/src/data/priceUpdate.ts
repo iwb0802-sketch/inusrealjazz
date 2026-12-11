@@ -36,6 +36,7 @@ export const CLASSIC_UPDATE: PriceRow[] = [
   { key: "quintet", label: "Quintet", sub: "5중주", now: 370000, next: 420000 },
   { key: "sextet", label: "Sextet", sub: "6중주", now: 450000, next: 500000 },
   { key: "septet", label: "Septet", sub: "7중주", now: 520000, next: 600000 },
+  { key: "octet", label: "Octet", sub: "8중주", now: 600000, next: 700000 },
 ];
 
 export const JAZZ_UPDATE: PriceRow[] = [
