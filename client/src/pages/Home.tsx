@@ -795,9 +795,9 @@ export default function Home() {
                     </tr>
                   </thead>
                   <tbody className="text-[#F5E6C8]/60">
-                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">화촉점화</td><td className="py-3 px-3 text-xs">Locky Sothem, Meditation, Desafinado, Blue Bossa, Autumn Leaves, Wave</td><td className="py-3 px-3 text-xs">I Will(러브어페어), I Will Wait For You(쉘브르의 우산), 하울의 움직이는 성</td><td className="py-3 px-3 text-xs">You Are The Sunshine Of My Life, 가을이 오면, 청혼, Je Te Veux, Love Me Tender</td><td className="py-3 px-3 text-xs">꽃날(황진이OST), 봄날 벚꽃 그리고 너, 봄바람</td></tr>
-                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">신랑입장</td><td className="py-3 px-3 text-xs">Take Five, Mo Better Blues, Wave, Blue Bossa</td><td className="py-3 px-3 text-xs">Raiders March(인디아나존스), Departure(굿럭), He's Pirate(캐리비안해적)</td><td className="py-3 px-3 text-xs">Mai Piu, My Way, Can't Take My Eyes Off You, Viva La Vida</td><td className="py-3 px-3 text-xs">Take Five, Flying</td></tr>
-                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">신부입장</td><td className="py-3 px-3 text-xs">Loving You(Kenny G), Child Is Born, Alice In Wonderland</td><td className="py-3 px-3 text-xs">She(노팅힐), All I Ask Of You(오페라의 유령), Bridal Waltz</td><td className="py-3 px-3 text-xs">Beauty And The Beast, The Rose, A Whole New World(알라딘)</td><td className="py-3 px-3 text-xs">Someday My Prince Will Come, Can't Help Falling In Love, Isn't She Lovely</td></tr>
+                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">화촉점화</td><td className="py-3 px-3 text-xs">Lucky Southern, Meditation, Desafinado, Blue Bossa, Autumn Leaves, Wave</td><td className="py-3 px-3 text-xs">I Will(러브어페어), I Will Wait For You(쉘부르의 우산), 하울의 움직이는 성</td><td className="py-3 px-3 text-xs">You Are The Sunshine Of My Life, 가을이 오면, 청혼, Je Te Veux, Love Me Tender</td><td className="py-3 px-3 text-xs">꽃날(황진이OST), 봄날 벚꽃 그리고 너, 봄바람</td></tr>
+                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">신랑입장</td><td className="py-3 px-3 text-xs">Take Five, Mo Better Blues, Wave, Blue Bossa</td><td className="py-3 px-3 text-xs">Raiders March(인디아나존스), Departure(굿럭), He's a Pirate(캐리비안해적)</td><td className="py-3 px-3 text-xs">Mai Piu, My Way, Can't Take My Eyes Off You, Viva La Vida</td><td className="py-3 px-3 text-xs">Take Five, Flying</td></tr>
+                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">신부입장</td><td className="py-3 px-3 text-xs">Loving You(Kenny G), A Child Is Born, Alice In Wonderland</td><td className="py-3 px-3 text-xs">She(노팅힐), All I Ask Of You(오페라의 유령), Bridal Waltz</td><td className="py-3 px-3 text-xs">Beauty And The Beast, The Rose, A Whole New World(알라딘)</td><td className="py-3 px-3 text-xs">Someday My Prince Will Come, Can't Help Falling In Love, Isn't She Lovely</td></tr>
                     <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">내빈인사</td><td className="py-3 px-3 text-xs">Misty, When I Fall In Love, Someday My Prince Will Come</td><td className="py-3 px-3 text-xs">The Whole Nine Yards(냉정과 열정사이), I Will(러브어페어)</td><td className="py-3 px-3 text-xs">사랑의 서약, 감사(김동률), Open Arms, Perhaps Love</td><td className="py-3 px-3 text-xs">또 다시(센과 치히로), When You Wish Upon A Star, Over The Rainbow, Moonriver</td></tr>
                     <tr><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">행진</td><td className="py-3 px-3 text-xs">Feel So Good, All Of Me, Cheek To Cheek, Let There Be Love</td><td className="py-3 px-3 text-xs">Departure(굿럭), A Lover's Concerto(접속), Another Day Of Sun(라라랜드)</td><td className="py-3 px-3 text-xs">Isn't She Lovely, Je T'aime, LOVE(나탈리콜), 축혼행진곡(재즈ver.)</td><td className="py-3 px-3 text-xs">Let There Be Love, Dream A Little Dream Of Me</td></tr>
                   </tbody>
@@ -859,7 +859,12 @@ export default function Home() {
                 { num: '7', title: '양가부모님 & 내빈인사', desc: '피아노 독주로 잔잔한 곡 연주' },
                 { num: '8', title: '행진', desc: '행진에 맞는 웅장한 곡 연주' },
                 { num: '9', title: '식후곡', desc: '분위기 정돈을 위해 1곡 연주' },
-                { num: '10', title: '피로연연주', desc: '1부 퇴장 시부터 식사시간/2부 재입장/케이크커팅/샴페인샤워까지 약 1시간 연주 (추가비용)' },
+                { num: '10', title: '피로연연주', desc: (
+                  <span className="block break-keep">
+                    <span className="flex items-start gap-1.5"><span aria-hidden="true">·</span><span>사진 촬영 종료 후부터<br className="sm:hidden" /> 내빈 인사 전까지 연주 <br className="sm:hidden" /><span className="whitespace-nowrap text-[#C9A96E]/90">(1인당 50,000원 추가)</span></span></span>
+                    <span className="flex items-start gap-1.5 mt-1"><span aria-hidden="true">·</span><span>내빈 인사까지 연장 시 <br className="sm:hidden" /><span className="whitespace-nowrap text-[#C9A96E]/90">1인당 30,000원 추가</span></span></span>
+                  </span>
+                ) },
               ].map((s) => (
                 <div key={s.num} className="flex gap-4 md:gap-6 py-4 border-b border-[#C9A96E]/10 hover:bg-[#1A2332]/30 transition-colors px-2 rounded">
                   <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/10 border border-[#C9A96E]/30 flex items-center justify-center">
@@ -906,7 +911,7 @@ export default function Home() {
                   <p>· Piano Skills Certificate 1 Grade 소지</p>
                   <p>· 대전 Pops Orchestra 협연</p>
                   <p>· 재즈페스티벌 자라섬 Off Band 연주</p>
-                  <p>· 2014년 자라섬 재즈공쿨 본선진출</p>
+                  <p>· 2014년 자라섬 재즈콩쿨 본선진출</p>
                   <p>· 크라우스마파이 세미나 Trio 초청연주</p>
                   <p>· 다수 재즈클럽 트리오/쿼텟/퀸텟 연주</p>
                   <p>· JJK Trio 1집 Live at Club JAZ 발매</p>
@@ -1124,7 +1129,7 @@ export default function Home() {
                     <div className="bg-[#1A2332]/60 rounded p-4 text-center">
                       <p className="font-sans text-[#F5E6C8]/60 text-xs mb-1">그 결과, 지금까지</p>
                       <p className="font-['Playfair_Display'] text-3xl font-bold text-[#C9A96E]">0<span className="text-lg">%</span></p>
-                      <p className="font-sans text-[#F5E6C8]/40 text-xs">PUNCTUALITY — 펑크율 0% 유지</p>
+                      <p className="font-sans text-[#F5E6C8]/40 text-xs">NO-SHOW — 펑크율 0% 유지</p>
                     </div>
                   </div>
                 </div>
