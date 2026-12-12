@@ -425,14 +425,14 @@ export default function Home() {
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <div className="gold-line w-24 mx-auto mb-8" />
           <p className="font-['Cormorant_Garamond'] text-[#E8D5A8] text-lg md:text-xl tracking-[0.3em] mb-4 uppercase">Premium Jazz Wedding</p>
-          <h1 className="font-['Playfair_Display'] text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.6), 0 4px 20px rgba(0,0,0,0.4)' }}>
-            <span className="text-[#C9A96E]">재즈</span>의 리듬,<br />
-            예식의 감성으로
+          <h1 className="font-['Playfair_Display'] text-[1.9rem] min-[400px]:text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 break-keep" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.6), 0 4px 20px rgba(0,0,0,0.4)' }}>
+            <span className="text-[#C9A96E]">재즈</span>가 흐르면<br />
+            결혼식이 근사해집니다.
           </h1>
           <p className="font-sans text-[#F5E6C8]/85 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed font-light" style={{ textShadow: "0 1px 10px rgba(0,0,0,0.6)" }}>
-            식전연주부터 행진까지,<br className="sm:hidden" />
+            식전연주부터 행진까지, <br className="sm:hidden" />
             자연스럽게 흐르는 음악으로<br />
-            하객의 몰입도를 끌어올리는<br className="sm:hidden" />
+            하객의 몰입도를 끌어올리는 <br className="sm:hidden" />
             프리미엄 재즈 라이브 연주
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -904,8 +904,7 @@ export default function Home() {
                   <h3 className="font-['Playfair_Display'] text-xl font-bold text-[#C9A96E]">Jeong, Woo-Yeon</h3>
                   <span className="bg-[#C9A96E]/20 text-[#C9A96E] text-xs font-sans px-2 py-0.5 rounded">재즈팀장</span>
                 </div>
-                <p className="font-sans text-[#F5E6C8]/40 text-sm mb-1">정우연</p>
-                <p className="font-['Cormorant_Garamond'] text-[#F5E6C8]/60 text-sm italic mb-4">"고급스러운 재즈선율과 세련된 반주는 역시 이너스뮤직 재즈팀이 최고죠~!"</p>
+                <p className="font-sans text-[#F5E6C8]/40 text-sm mb-4">정우연</p>
                 <div className="grid md:grid-cols-2 gap-x-6 gap-y-1 font-sans text-[#F5E6C8]/50 text-xs">
                   <p>· 백제예술대학 실용음악과 졸업</p>
                   <p>· Piano Skills Certificate 1 Grade 소지</p>
