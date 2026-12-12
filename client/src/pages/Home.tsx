@@ -997,16 +997,31 @@ export default function Home() {
             </div>
           </div>
           <div className="grid md:grid-cols-2 gap-6 mb-10">
-            <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded">
+            <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded md:col-span-2">
               <h4 className="font-['Playfair_Display'] text-[#C9A96E] text-base font-semibold mb-3">Foreign Musician Option</h4>
               <p className="font-sans text-[#F5E6C8]/60 text-sm">외국인 연주자 1인 추가 <span className="text-[#C9A96E] font-bold">+50,000원</span></p>
               <p className="font-sans text-[#F5E6C8]/40 text-xs mt-1">최대 1~2인까지 추가 가능 (재즈3중주부터)</p>
             </div>
-            <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded">
-              <h4 className="font-['Playfair_Display'] text-[#C9A96E] text-base font-semibold mb-3">Jazz Vocal (재즈 싱어)</h4>
-              <p className="font-sans text-[#F5E6C8]/60 text-sm">본식 5곡 구성 <span className="text-[#C9A96E] font-bold">200,000원</span></p>
-              <p className="font-sans text-[#F5E6C8]/40 text-xs mt-1">화촉점화/신랑입장/신부입장/축가 서비스/행진</p>
-              <PriceDelta {...PU_JAZZ} variant="line" className="mt-3 pt-3 border-t border-[#C9A96E]/20" now={jazzNext("vocal").now} next={jazzNext("vocal").next} />
+            <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded md:col-span-2">
+              <h4 className="font-['Playfair_Display'] text-[#C9A96E] text-base font-semibold mb-4 md:mb-6">Jazz Vocal (재즈 싱어)</h4>
+              <div className="md:grid md:grid-cols-2 md:gap-x-0">
+              <div className="md:pr-8">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="font-sans text-[#F5E6C8]/60 text-sm break-keep">본식 5곡 구성</p>
+                  <p className="font-['Playfair_Display'] text-[#C9A96E] text-lg font-bold whitespace-nowrap">200,000<span className="text-xs font-normal text-[#F5E6C8]/60">원</span></p>
+                </div>
+                <p className="font-sans text-[#F5E6C8]/40 text-xs mt-1 break-keep">화촉점화/신랑입장/신부입장/축가 서비스/행진</p>
+                <PriceDelta {...PU_JAZZ} variant="line" className="mt-3 pt-3 border-t border-[#C9A96E]/20" now={jazzNext("vocal").now} next={jazzNext("vocal").next} />
+              </div>
+              <div className="mt-5 pt-5 border-t border-[#C9A96E]/30 md:mt-0 md:pt-0 md:border-t-0 md:border-l md:pl-8">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="font-sans text-[#F5E6C8]/60 text-sm break-keep">2부 피로연 추가 <span className="text-[#F5E6C8]/40 text-xs">(5~6곡 구성)</span></p>
+                  <p className="font-['Playfair_Display'] text-[#C9A96E] text-lg font-bold whitespace-nowrap">+100,000<span className="text-xs font-normal text-[#F5E6C8]/60">원</span></p>
+                </div>
+                <p className="font-sans text-[#F5E6C8]/40 text-xs mt-1 break-keep">식사 및 리셉션 분위기에 맞춘 라이브 진행</p>
+                <PriceDelta {...PU_JAZZ} variant="line" className="mt-3 pt-3 border-t border-[#C9A96E]/20" now={jazzNext("reception").now} next={jazzNext("reception").next} />
+              </div>
+              </div>
             </div>
           </div>
           <div className="art-deco-frame p-6 md:p-8 bg-[#1A2332]/50 rounded mb-10">
@@ -1030,12 +1045,6 @@ export default function Home() {
             <p className="font-sans text-[#F5E6C8]/55 text-xs md:text-sm mt-4 pt-4 border-t border-[#C9A96E]/20 text-center break-keep leading-relaxed">
               두 분의 취향과 예식 분위기에 맞는<br className="sm:hidden" /> 최적의 악기 구성은 상담을 통해<br className="sm:hidden" /> 안내해 드립니다.
             </p>
-          </div>
-          <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded mb-10">
-            <h4 className="font-['Playfair_Display'] text-[#C9A96E] text-base font-semibold mb-3">Reception Live (피로연 재즈 보컬)</h4>
-            <p className="font-sans text-[#F5E6C8]/60 text-sm">5~6곡 구성 <span className="text-[#C9A96E] font-bold">+100,000원</span></p>
-            <p className="font-sans text-[#F5E6C8]/40 text-xs mt-1">식사 및 리셉션 분위기에 맞춘 라이브 진행</p>
-            <PriceDelta {...PU_JAZZ} variant="line" className="mt-3 pt-3 border-t border-[#C9A96E]/20" now={jazzNext("reception").now} next={jazzNext("reception").next} />
           </div>
           <div className="text-center mb-10">
             <div className="gold-line-thick w-24 mx-auto mb-8" />
