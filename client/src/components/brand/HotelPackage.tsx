@@ -167,15 +167,6 @@ export default function HotelPackage({
         <p className="mt-1 text-[11px] leading-relaxed" style={{ color: sub, opacity: 0.7, wordBreak: "keep-all" }}>
           {COPY.footnote}
         </p>
-        <a
-          href={COPY.kakao}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center justify-center rounded-full px-6 py-2.5 text-[13px] font-medium tracking-wide transition-colors duration-300"
-          style={{ color: accent, border: `1px solid ${accent}66` }}
-        >
-          카카오톡으로 상담하기
-        </a>
       </div>
     </div>
   );
