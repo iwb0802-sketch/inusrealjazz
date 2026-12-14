@@ -177,3 +177,48 @@ export function PriceDelta({
     </p>
   );
 }
+
+/**
+ * 인상 예정이지만 금액이 아직 확정되지 않은 상품용.
+ * 숫자·절약 표기 없이 "확정 후 안내"만 보여 준다. (호텔 웨딩 패키지 등)
+ */
+export function PriceDeltaPending({
+  accent,
+  text = "#F5EFE6",
+  sub = "rgba(245,239,230,0.55)",
+  display = DISPLAY,
+  variant = "stack",
+  className = "",
+}: PUTheme & { variant?: "stack" | "line"; className?: string }) {
+  if (variant === "stack") {
+    return (
+      <div className="mt-auto w-full pt-4" data-price-update="pending">
+        <div className={`pt-3 text-center ${className}`} style={{ borderTop: `1px solid ${accent}30` }}>
+          <p className="text-[10px] tracking-[0.16em]" style={{ color: sub }}>
+            2027 가격 조정
+          </p>
+          <p className="mt-1 text-[13px] font-semibold" style={{ color: text, fontFamily: display }}>
+            확정 후 안내
+          </p>
+          <span
+            className="mt-2 inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-medium"
+            style={{ color: accent, border: `1px solid ${accent}55`, background: `${accent}10` }}
+          >
+            인상 예정
+          </span>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <p className={`text-xs leading-relaxed ${className}`} style={{ color: sub }} data-price-update="pending">
+      <span className="inline-block whitespace-nowrap">2027 가격 조정</span>{" "}
+      <span className="inline-block whitespace-nowrap font-semibold" style={{ color: text }}>
+        확정 후 안내
+      </span>{" "}
+      <span className="inline-block whitespace-nowrap" style={{ color: accent }}>
+        · 인상 예정
+      </span>
+    </p>
+  );
+}

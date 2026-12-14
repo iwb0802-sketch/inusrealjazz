@@ -13,6 +13,7 @@ import HeroProof from "@/components/brand/HeroProof";
 import ServiceCrossNav from "@/components/brand/ServiceCrossNav";
 
 import { PriceNotice, PriceDelta } from "@/components/brand/PriceUpdate";
+import HotelPackage from "@/components/brand/HotelPackage";
 import { JAZZ_UPDATE, byKey } from "@/data/priceUpdate";
 const PU_JAZZ = { accent: "#C9A96E", text: "#FFFFFF", sub: "rgba(245,230,200,0.55)", serif: "'Playfair Display', 'Noto Serif KR', serif" };
 const jazzNext = (k: string) => byKey(JAZZ_UPDATE, k)!;
@@ -1072,6 +1073,9 @@ export default function Home() {
           </div>
           <div className="text-center mt-8">
             <p className="font-['Cormorant_Garamond'] text-[#C9A96E]/80 text-sm italic">"여유롭고 품격 있는 연주로,<br className="sm:hidden" /> 특별한 순간을 더욱 빛내드립니다."</p>
+          </div>
+          <div className="mt-24 md:mt-28">
+            <HotelPackage accent="#C9A96E" text="#F5E6C8" sub="rgba(245,230,200,0.6)" revealClass="fade-in-section" />
           </div>
         </div>
       </section>
