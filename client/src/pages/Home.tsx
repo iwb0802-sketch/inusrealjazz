@@ -582,7 +582,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ 연주 그 이상의 전문성 (피아노 조율 교육과정 수료 인력) ============ */}
+      {/* ============ 연주 그 이상의 전문성 (피아노 조율 마스터 교육과정 수료 인력) ============ */}
       <section id="expertise" className="py-20 md:py-28 overflow-hidden">
         <div className="max-w-5xl mx-auto px-4">
           <BeyondPerformance accent="#C9A96E" revealClass="fade-in-section" />
