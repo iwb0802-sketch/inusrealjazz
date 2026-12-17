@@ -5,6 +5,7 @@
  */
 import { HOTEL_PACKAGE as D } from "@/data/hotelPackage";
 import { PRICE_UPDATE_COPY as COPY, won } from "@/data/priceUpdate";
+import PianoCareTag from "@/components/brand/PianoCareTag";
 import { PriceDeltaPending } from "@/components/brand/PriceUpdate";
 
 const SERIF = "'Noto Serif KR', 'Playfair Display', serif";
@@ -76,6 +77,7 @@ export default function HotelPackage({
         <p className="mx-auto mt-8 max-w-xl text-[14px] leading-[1.95] sm:text-[15px]" style={{ color: sub, wordBreak: "keep-all" }}>
           <Lines lines={D.lead} />
         </p>
+        <PianoCareTag accent={accent} sub={sub} className="mt-7" />
       </div>
 
       {/* 3개 패키지 비교 */}
