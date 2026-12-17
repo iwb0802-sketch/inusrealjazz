@@ -128,7 +128,7 @@ const venueVideos: VenueVideo[] = [
   { id: "uoECPC4tqFo", orientation: "landscape", venue: "보넬리가든", scene: "식전연주", ensemble: "재즈 3중주", song: "\u201CQuando Quando Quando\u201D" },
   { id: "Wm9hDZaBgtU", orientation: "portrait", venue: "가든 W 스튜디오", scene: "야외웨딩 신랑 입장", ensemble: "재즈 3중주 + 보컬", song: "\u201CCan\u2019t Take My Eyes Off You\u201D" },
   { id: "c0mbcKRVFuo", orientation: "landscape", venue: "리버사이드 호텔", scene: "신부 입장", ensemble: "재즈 4중주", song: "\u201CSomeday My Prince Will Come\u201D" },
-  { id: "eyzLh_HgJkg", orientation: "portrait", venue: "몬드리안 서울 이태원", scene: "행진", ensemble: "재즈 3중주", song: "" },
+  { id: "eyzLh_HgJkg", orientation: "portrait", venue: "몬드리안 서울 이태원", scene: "행진", ensemble: "재즈 3중주", song: "\u201CIl Mondo\u201D" },
 ];
 
 const venueTheme: VenueVideoTheme = {
