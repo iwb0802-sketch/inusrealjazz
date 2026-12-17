@@ -1,5 +1,5 @@
 /**
- * 연주 그 이상의 전문성 · PREMIUM PIANO CARE
+ * 악기까지 살피는 전문성 · PREMIUM PIANO CARE
  * 허브와 개별 사이트(클래식·재즈)에서 같은 파일을 사용한다. 상담 버튼·CTA는 두지 않는다.
  * 흐름: 필요성 → 자체 조율 역량 → 프리미엄 예약 고객 케어 → 맺음말.
  */
@@ -80,10 +80,15 @@ export default function BeyondPerformance({
 
           {/* 자체 조율 역량 */}
           <p className="mt-5 text-[14px] leading-[1.95] sm:text-[15px]" style={{ color: sub, wordBreak: "keep-all" }}>
-            {D.body}{" "}
-            <span className="inline-block font-semibold" style={{ color: accent }}>
-              {D.cost}
-            </span>
+            {D.body}
+            {D.cost && (
+              <>
+                {" "}
+                <span className="inline-block font-semibold" style={{ color: accent }}>
+                  {D.cost}
+                </span>
+              </>
+            )}
           </p>
 
           <ul className="mt-7" style={{ borderTop: `1px solid ${accent}33` }}>
@@ -140,7 +145,7 @@ export default function BeyondPerformance({
           className="mx-auto mt-4 max-w-md text-[1.3rem] font-semibold leading-snug sm:text-[1.55rem]"
           style={{ color: "#fff", fontFamily: SERIF, wordBreak: "keep-all", textWrap: "balance" }}
         >
-          {D.care.title}
+          {D.care.titleByVariant[variant]}
         </h3>
         <p
           className="mx-auto mt-5 max-w-xl text-[14px] leading-[1.95] sm:text-[15px]"

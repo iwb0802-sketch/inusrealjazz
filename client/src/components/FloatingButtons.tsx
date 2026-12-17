@@ -1,6 +1,6 @@
 /**
  * 하단 플로팅 버튼
- * 한 줄: [ ▶ 실황영상보기 ] [ 홈페이지·인스타·유튜브 pill ] [ 💬 카톡상담하기 ]
+ * 한 줄: [ ▶ 실황영상보기 ] [ 홈페이지·인스타·유튜브 pill ] [ 💬 카카오톡 상담 ]
  * 히어로 섹션(100vh) 지나면 나타남
  * Design: Midnight Jazz Lounge — Deep Navy (#0A1628) + Gold (#C9A96E) 테마
  */
@@ -147,7 +147,7 @@ export default function FloatingButtons() {
           ))}
         </div>
 
-        {/* 오른쪽: 카톡상담하기 — Gold 강조 */}
+        {/* 오른쪽: 카카오톡 상담 — Gold 강조 */}
         <a
           href="https://pf.kakao.com/_wxovaM/chat"
           target="_blank"
@@ -157,7 +157,7 @@ export default function FloatingButtons() {
         >
           <MessageCircle className="w-3.5 h-3.5 group-hover:scale-110 transition-transform duration-300 flex-shrink-0" strokeWidth={2} />
           <span className="text-xs tracking-wider whitespace-nowrap" style={{ fontFamily: "'Noto Serif KR', serif" }}>
-            카톡상담하기
+            카카오톡 상담
           </span>
         </a>
 
