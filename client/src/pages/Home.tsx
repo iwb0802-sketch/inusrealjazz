@@ -925,6 +925,13 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ============ 악기까지 살피는 전문성 · PREMIUM PIANO CARE (클래식과 동일하게 가격 안내 바로 앞) ============ */}
+      <section id="expertise" className="py-20 md:py-28 overflow-hidden bg-[#1A2332]/30 scroll-mt-24">
+        <div className="container">
+          <BeyondPerformance variant="jazz" accent="#C9A96E" revealClass="fade-in-section" />
+        </div>
+      </section>
+
       {/* ============ 14-15. 가격 안내 ============ */}
       <section className="py-20 md:py-28 relative overflow-hidden" id="pricing">
         <div className="absolute inset-0">
@@ -1002,9 +1009,6 @@ export default function Home() {
               </div>
               </div>
             </div>
-          </div>
-          <div id="expertise" className="mt-4 mb-20 md:mb-24 scroll-mt-24">
-            <BeyondPerformance variant="jazz" accent="#C9A96E" revealClass="fade-in-section" />
           </div>
           <div className="mb-24 md:mb-28">
             <HotelPackage accent="#C9A96E" text="#F5E6C8" sub="rgba(245,230,200,0.6)" revealClass="fade-in-section" />
