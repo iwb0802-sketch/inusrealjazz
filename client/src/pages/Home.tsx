@@ -16,14 +16,13 @@ import ServiceCrossNav from "@/components/brand/ServiceCrossNav";
 import { PriceNotice, PriceDelta } from "@/components/brand/PriceUpdate";
 import HotelPackage from "@/components/brand/HotelPackage";
 import { JAZZ_UPDATE, byKey } from "@/data/priceUpdate";
+import VenueVideoGallery, { type VenueVideo, type VenueVideoTheme } from "@/components/VenueVideoGallery";
 const PU_JAZZ = { accent: "#C9A96E", text: "#FFFFFF", sub: "rgba(245,230,200,0.55)", serif: "'Playfair Display', 'Noto Serif KR', serif" };
 const jazzNext = (k: string) => byKey(JAZZ_UPDATE, k)!;
 
 // ===== Asset URLs =====
 const HERO_IMG = '/images/jazz/hero-jazz.webp';
 const INSTRUMENTS_IMG = '/images/jazz/jazz-instruments.webp';
-const PERFORMANCE_IMG = '/images/jazz/jazz-performance.webp';
-const WEDDING_HALL_IMG = '/images/jazz/wedding-hall-jazz.webp';
 const ABSTRACT_IMG = '/images/jazz/jazz-abstract-gold.webp';
 
 const REVIEWS = [
@@ -123,37 +122,24 @@ function QnaItem({ question, children }: { question: string; children: React.Rea
   );
 }
 
-// ===== Video Card =====
-function VideoCard({ thumbnail, title, subtitle, youtubeId }: { thumbnail: string; title: string; subtitle: string; youtubeId: string }) {
-  const [playing, setPlaying] = useState(false);
-  return (
-    <div className="art-deco-frame rounded-lg overflow-hidden bg-[#1A2332]/60">
-      <div className="aspect-video bg-[#122240] flex items-center justify-center relative group cursor-pointer" onClick={() => setPlaying(true)}>
-        {playing ? (
-          <iframe
-            src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1`}
-            className="w-full h-full"
-            frameBorder="0"
-            allow="autoplay; encrypted-media"
-            allowFullScreen
-          />
-        ) : (
-          <>
-            <img src={thumbnail} alt={title} className="w-full h-full object-cover absolute inset-0" />
-            <div className="absolute inset-0 bg-[#0A1628]/50 group-hover:bg-[#0A1628]/30 transition-all duration-300" />
-            <div className="relative z-10 w-16 h-16 rounded-full bg-[#C9A96E]/80 flex items-center justify-center group-hover:bg-[#C9A96E] transition-all duration-300">
-              <svg className="w-6 h-6 text-[#0A1628] ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-            </div>
-          </>
-        )}
-      </div>
-      <div className="p-4">
-        <p className="font-sans text-[#F5E6C8]/80 text-sm font-medium">{title}</p>
-        <p className="font-sans text-[#F5E6C8]/40 text-xs mt-1">{subtitle}</p>
-      </div>
-    </div>
-  );
-}
+const venueVideos: VenueVideo[] = [
+  { id: "XAN4ESU8sIc", orientation: "landscape", venue: "그랜드 하얏트 서울", scene: "피로연", ensemble: "재즈 4중주 + 싱어", song: "\u201CL-O-V-E\u201D" },
+  { id: "rSFJDF6mflc", orientation: "portrait", venue: "노보텔 호텔", scene: "부모님 입장", ensemble: "재즈 4중주", song: "\u201CWave\u201D" },
+  { id: "uoECPC4tqFo", orientation: "landscape", venue: "보넬리가든", scene: "식전연주", ensemble: "재즈 3중주", song: "\u201CQuando Quando Quando\u201D" },
+  { id: "Wm9hDZaBgtU", orientation: "portrait", venue: "가든 W 스튜디오", scene: "야외웨딩 신랑 입장", ensemble: "재즈 3중주 + 보컬", song: "\u201CCan\u2019t Take My Eyes Off You\u201D" },
+];
+
+const venueTheme: VenueVideoTheme = {
+  accent: "#C9A96E",
+  text: "#F5E6C8",
+  muted: "rgba(245,230,200,0.55)",
+  cardBg: "rgba(26,35,50,0.6)",
+  border: "rgba(201,169,110,0.2)",
+  borderHover: "rgba(201,169,110,0.5)",
+  serif: "'Playfair Display', 'Noto Serif KR', serif",
+  radius: "0.5rem",
+  tint: "rgba(10,22,40,0.6)",
+};
 
 // ===== Main Component =====
 export default function Home() {
@@ -617,12 +603,7 @@ export default function Home() {
             <p className="font-sans text-[#F5E6C8]/50 text-sm mt-3">실제 예식에서 진행된 재즈 라이브 연주를 확인해 보세요.</p>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
-          <div className="grid sm:grid-cols-2 gap-6 stagger-children">
-            <VideoCard thumbnail={PERFORMANCE_IMG} title="재즈 3중주 식전 연주" subtitle="식전 연주" youtubeId="uoECPC4tqFo" />
-            <VideoCard thumbnail={WEDDING_HALL_IMG} title="재즈4중주 + 싱어" subtitle="본식 연주" youtubeId="10dA7Bc-BvA" />
-            <VideoCard thumbnail={HERO_IMG} title="재즈 3중주" subtitle="재즈 라이브" youtubeId="JpVwJJ5REKg" />
-            <VideoCard thumbnail={INSTRUMENTS_IMG} title="재즈4중주 신랑입장" subtitle="신랑입장" youtubeId="TXJ-7dZZ7G0" />
-          </div>
+          <VenueVideoGallery videos={venueVideos} theme={venueTheme} gridClassName="stagger-children" cardClassName="art-deco-frame" />
         </div>
       </section>
 
