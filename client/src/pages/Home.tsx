@@ -144,6 +144,19 @@ const venueTheme: VenueVideoTheme = {
 };
 
 // ===== Main Component =====
+/* 실적 숫자: 숫자 / 한글 단위 / 기호(+, %) 분리 표기 */
+function StatText({ value }: { value: string }) {
+  const m = value.match(/^([\d.,]+)([가-힣]*)([+%]*)$/);
+  if (!m) return <>{value}</>;
+  return (
+    <>
+      {m[1]}
+      {m[2] && <span className="stat-unit">{m[2]}</span>}
+      {m[3] && <span className="stat-sym">{m[3]}</span>}
+    </>
+  );
+}
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
@@ -450,16 +463,16 @@ export default function Home() {
             <h2 className="t2 text-white mb-4">10년의 경험,<br />40,000쌍의 예식</h2>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 stagger-children">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 stagger-children">
             {[
               { num: '2015', label: '설립연도' },
               { num: '10년+', label: '웨딩 진행 경험' },
               { num: '5,000+', label: '누적 후기' },
               { num: '40,000쌍+', label: '진행 실적' },
             ].map((item) => (
-              <div key={item.label} className="art-deco-frame p-6 text-center bg-[#1A2332]/50 rounded">
-                <p className="n1 text-[#C9A96E] mb-2 whitespace-nowrap">{item.num}</p>
-                <p className="t7 text-[#F5E6C8]/65">{item.label}</p>
+              <div key={item.label} className="art-deco-frame p-4 md:p-6 text-center bg-[#1A2332]/50 rounded">
+                <p className="stat stat--jz text-[#C9A96E] mb-2"><StatText value={item.num} /></p>
+                <p className="stat-lbl text-[#F5E6C8]/65">{item.label}</p>
               </div>
             ))}
           </div>
@@ -872,7 +885,7 @@ export default function Home() {
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <div className="flex flex-col items-center justify-center gap-1 mb-14">
-            <p className="n1 text-[#C9A96E]">100<span className="n-sfx">명+</span></p>
+            <p className="stat stat--n1 text-[#C9A96E]">100<span className="stat-unit">명</span><span className="stat-sym">+</span></p>
             <p className="t7 text-[#F5E6C8]/65">검증된 재즈 연주자 풀 보유 · 예식에 맞는 최적의 편성으로 배정</p>
           </div>
           <p className="lbl text-center text-[#F5E6C8]/65 uppercase mb-4">Representative Members</p>
