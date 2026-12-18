@@ -113,20 +113,23 @@ export default function BeyondPerformance({
         </div>
 
         {/* 이미지 */}
-        <figure className={`${revealClass} order-1 lg:order-2`} style={{ transitionDelay: "120ms" }}>
-          <div className="relative">
+        <figure className={`${revealClass} order-1 px-2 sm:px-0 lg:order-2`} style={{ transitionDelay: "120ms" }}>
+          <div className="relative mx-auto max-w-[560px]">
             <img
-              src="/images/piano-tuning.webp"
+              src="/images/piano-care-profile.webp"
               alt={D.imageAlt}
+              width={714}
+              height={488}
               loading="lazy"
               decoding="async"
-              className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
-              style={{ objectPosition: "50% 60%" }}
+              className="block h-auto w-full object-contain"
             />
             <span aria-hidden className="pointer-events-none absolute inset-2.5" style={{ border: `1px solid ${accent}55` }} />
           </div>
-          <figcaption className="t7 mt-3 text-center lg:text-right" style={{ color: sub, opacity: 0.75 }}>
-            {D.caption}
+          <figcaption className="t7 mt-3 text-center lg:text-right" style={{ color: sub, opacity: 0.75, wordBreak: "keep-all" }}>
+            <span className="block sm:inline">{D.captionParts[0]}</span>
+            <span aria-hidden className="hidden sm:inline"> · </span>
+            <span className="block sm:inline">{D.captionParts[1]}</span>
           </figcaption>
         </figure>
       </div>
