@@ -5,9 +5,9 @@
 
 @theme inline {
   /* INUSMUSIC Brand Fonts */
-  --font-display: 'Playfair Display', serif;
-  --font-serif: 'Cormorant Garamond', serif;
-  --font-sans: 'Noto Sans KR', sans-serif;
+  --font-display: "Cormorant Garamond", "Noto Serif KR", serif;
+  --font-serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
   /* INUSMUSIC Brand Colors */
   --color-navy: #0A1628;
@@ -102,7 +102,7 @@ html {
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Noto Sans KR', sans-serif;
+    font-family: var(--font-sans);
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -357,3 +357,6 @@ button:active, a:active {
 .svc-page { word-break: keep-all; overflow-wrap: break-word; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 .svc-page p, .svc-page li, .svc-page dd, .svc-page blockquote { text-wrap: pretty; }
 .svc-page h1, .svc-page h2, .svc-page h3, .svc-page h4 { text-wrap: balance; }
+
+/* 타이포그래피 통일 — 반드시 맨 끝 */
+@import "./typography.css";

@@ -2,7 +2,7 @@
  * INUSMUSIC - 웨딩 재즈 라이브 연주 랜딩페이지
  * Design: Midnight Jazz Lounge — Art Deco + Premium Jazz Club Mood
  * Colors: Deep Navy (#0A1628) + Warm Gold (#C9A96E) + Mint (#7ECEC1) accent
- * Typography: Playfair Display (display) + Cormorant Garamond (serif) + Noto Sans KR (sans)
+ * Typography: Noto Serif KR (제목) + Pretendard (본문) + Cormorant Garamond (영문·숫자)
  */
 
 import BeyondPerformance from "@/components/brand/BeyondPerformance";
@@ -17,7 +17,7 @@ import { PriceNotice, PriceDelta } from "@/components/brand/PriceUpdate";
 import HotelPackage from "@/components/brand/HotelPackage";
 import { JAZZ_UPDATE, byKey } from "@/data/priceUpdate";
 import VenueVideoGallery, { type VenueVideo, type VenueVideoTheme } from "@/components/VenueVideoGallery";
-const PU_JAZZ = { accent: "#C9A96E", text: "#FFFFFF", sub: "rgba(245,230,200,0.55)", serif: "'Playfair Display', 'Noto Serif KR', serif" };
+const PU_JAZZ = { accent: "#C9A96E", text: "#FFFFFF", sub: "rgba(245,230,200,0.55)", serif: "var(--font-display-en)" };
 const jazzNext = (k: string) => byKey(JAZZ_UPDATE, k)!;
 
 // ===== Asset URLs =====
@@ -79,7 +79,7 @@ function Accordion({ title, icon, children }: { title: string; icon: React.React
           <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/20 flex items-center justify-center">
             {icon}
           </span>
-          <span className="font-sans text-white text-sm md:text-base font-medium">{title}</span>
+          <span className="t6 text-white">{title}</span>
         </div>
         <svg
           className={`w-5 h-5 text-[#C9A96E] transition-transform duration-300 flex-shrink-0 ${open ? 'rotate-180' : ''}`}
@@ -105,8 +105,8 @@ function QnaItem({ question, children }: { question: string; children: React.Rea
         onClick={() => setOpen(!open)}
       >
         <div className="flex items-center gap-4">
-          <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/20 flex items-center justify-center font-['Playfair_Display'] text-[#C9A96E] font-bold text-sm">Q</span>
-          <span className="font-sans text-white text-sm md:text-base font-medium">{question}</span>
+          <span className="t7 flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/20 flex items-center justify-center text-[#C9A96E]">Q</span>
+          <span className="t6 text-white">{question}</span>
         </div>
         <svg
           className={`w-5 h-5 text-[#C9A96E] transition-transform duration-300 flex-shrink-0 ${open ? 'rotate-180' : ''}`}
@@ -138,7 +138,7 @@ const venueTheme: VenueVideoTheme = {
   cardBg: "rgba(26,35,50,0.6)",
   border: "rgba(201,169,110,0.2)",
   borderHover: "rgba(201,169,110,0.5)",
-  serif: "'Playfair Display', 'Noto Serif KR', serif",
+  serif: "var(--font-display-en)",
   radius: "0.5rem",
   tint: "rgba(10,22,40,0.6)",
 };
@@ -251,8 +251,8 @@ export default function Home() {
       >
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <a href="#hero" className="flex items-center gap-2" onClick={(e) => { e.preventDefault(); scrollTo('#hero'); }}>
-            <span className="font-['Playfair_Display'] text-[#C9A96E] text-xl md:text-2xl font-bold tracking-wider">INUSMUSIC</span>
-            <span className="hidden sm:inline text-[#F5E6C8]/60 text-xs font-sans tracking-widest uppercase">Jazz Wedding</span>
+            <span className="font-display text-[#C9A96E] text-xl md:text-2xl font-bold tracking-wider">INUSMUSIC</span>
+            <span className="lbl hidden sm:inline text-[#F5E6C8]/65 uppercase">Jazz Wedding</span>
           </a>
 
           {/* 데스크탑 네비게이션 */}
@@ -266,7 +266,7 @@ export default function Home() {
               <a
                 key={item.label}
                 href={item.href}
-                className="font-sans text-[#F5E6C8]/70 hover:text-[#C9A96E] text-sm transition-colors duration-300"
+                className="b3 text-[#F5E6C8]/85 hover:text-[#C9A96E] transition-colors duration-300"
                 onClick={(e) => { e.preventDefault(); scrollTo(item.href); }}
               >
                 {item.label}
@@ -276,7 +276,7 @@ export default function Home() {
             {/* 서비스 드롭다운 */}
             <div className="relative" ref={serviceDropdownRef}>
               <button
-                className="flex items-center gap-1 font-sans text-[#F5E6C8]/70 hover:text-[#C9A96E] text-sm transition-colors duration-300"
+                className="b3 flex items-center gap-1 text-[#F5E6C8]/85 hover:text-[#C9A96E] transition-colors duration-300"
                 onClick={() => setServiceDropdownOpen(!serviceDropdownOpen)}
               >
                 서비스
@@ -297,13 +297,13 @@ export default function Home() {
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-3 font-sans text-[#F5E6C8]/70 hover:text-[#C9A96E] hover:bg-[#C9A96E]/10 text-sm transition-all duration-200"
+                      className="b3 flex items-center gap-2 px-4 py-3 text-[#F5E6C8]/85 hover:text-[#C9A96E] hover:bg-[#C9A96E]/10 transition-all duration-200"
                       onClick={() => setServiceDropdownOpen(false)}
                     >
                       <span className="w-1 h-1 rounded-full bg-[#C9A96E]/50 flex-shrink-0" />
                       {item.label}
                       {item.badge && (
-                        <span className="ml-auto text-[9px] font-bold text-[#0A1628] bg-[#7ECEC1] px-1.5 py-0.5 rounded-full tracking-wide">{item.badge}</span>
+                        <span className="t8 ml-auto text-[#0A1628] bg-[#7ECEC1] px-1.5 py-0.5 rounded-full">{item.badge}</span>
                       )}
                     </a>
                   ))}
@@ -354,7 +354,7 @@ export default function Home() {
               <a
                 key={item.label}
                 href={item.href}
-                className="menu-item font-['Noto_Serif_KR'] text-3xl md:text-6xl font-medium text-[#F5E6C8]/30 hover:text-[#C9A96E] transition-all duration-500 py-2 tracking-wider"
+                className="b3 menu-item text-[#F5E6C8]/85 hover:text-[#C9A96E] transition-all duration-500 py-2"
                 data-text={item.label}
                 onClick={(e) => { e.preventDefault(); scrollTo(item.href); }}
               >
@@ -365,7 +365,7 @@ export default function Home() {
             {/* 서비스 드롭다운 */}
             <div className="flex flex-col items-center">
               <button
-                className="menu-item font-['Noto_Serif_KR'] text-3xl md:text-6xl font-medium text-[#F5E6C8]/30 hover:text-[#C9A96E] transition-all duration-500 py-2 tracking-wider flex items-center gap-3"
+                className="b3 menu-item text-[#F5E6C8]/85 hover:text-[#C9A96E] transition-all duration-500 py-2 flex items-center gap-3"
                 onClick={() => setMobileServiceOpen(!mobileServiceOpen)}
               >
                 <span className="menu-item-text">서비스</span>
@@ -384,12 +384,12 @@ export default function Home() {
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 font-['Noto_Serif_KR'] text-[#F5E6C8]/50 hover:text-[#C9A96E] text-lg md:text-2xl font-medium tracking-widest transition-colors duration-300 py-1"
+                      className="b3 flex items-center gap-2 text-[#F5E6C8]/85 hover:text-[#C9A96E] transition-colors duration-300 py-1"
                       onClick={() => setMenuOpen(false)}
                     >
                       {item.label}
                       {item.badge && (
-                        <span className="text-[10px] font-bold text-[#0A1628] bg-[#7ECEC1] px-1.5 py-0.5 rounded-full tracking-wide">{item.badge}</span>
+                        <span className="t8 text-[#0A1628] bg-[#7ECEC1] px-1.5 py-0.5 rounded-full">{item.badge}</span>
                       )}
                     </a>
                   ))}
@@ -398,7 +398,7 @@ export default function Home() {
             </div>
           </nav>
           <div className="gold-line w-20 mt-8 mb-6" />
-          <a href="https://pf.kakao.com/_wxovaM/chat" target="_blank" rel="noopener" className="font-sans text-[#C9A96E]/60 text-sm tracking-widest hover:text-[#C9A96E] transition-colors duration-300">
+          <a href="https://pf.kakao.com/_wxovaM/chat" target="_blank" rel="noopener" className="b2 text-[#C9A96E]/60 hover:text-[#C9A96E] transition-colors duration-300">
             KAKAO TALK CONSULTATION
           </a>
         </div>
@@ -414,22 +414,22 @@ export default function Home() {
         </div>
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <div className="gold-line w-24 mx-auto mb-8" />
-          <p className="font-['Cormorant_Garamond'] text-[#E8D5A8] text-lg md:text-xl tracking-[0.3em] mb-4 uppercase">Premium Jazz Wedding</p>
-          <h1 className="font-['Playfair_Display'] text-[1.9rem] min-[400px]:text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 break-keep" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.6), 0 4px 20px rgba(0,0,0,0.4)' }}>
+          <p className="lbl text-[#E8D5A8] mb-4">Premium Jazz Wedding</p>
+          <h1 className="t1 text-white mb-6 break-keep" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.6), 0 4px 20px rgba(0,0,0,0.4)' }}>
             <span className="text-[#C9A96E]">재즈</span>가 흐르면<br />
             결혼식이 근사해집니다.
           </h1>
-          <p className="font-sans text-[#F5E6C8]/85 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed font-light" style={{ textShadow: "0 1px 10px rgba(0,0,0,0.6)" }}>
+          <p className="t5 text-[#F5E6C8]/85 max-w-2xl mx-auto mb-10" style={{ textShadow: "0 1px 10px rgba(0,0,0,0.6)" }}>
             식전 연주부터 행진까지, <br className="sm:hidden" />
             자연스럽게 흐르는 음악으로<br />
             하객의 몰입도를 끌어올리는 <br className="sm:hidden" />
             프리미엄 재즈 라이브 연주
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="https://pf.kakao.com/_wxovaM/chat" target="_blank" rel="noopener" className="bg-[#C9A96E] hover:bg-[#E8D5A8] text-[#0A1628] font-sans font-medium px-8 py-3.5 rounded transition-all duration-300 text-base">
+            <a href="https://pf.kakao.com/_wxovaM/chat" target="_blank" rel="noopener" className="b1 bg-[#C9A96E] hover:bg-[#E8D5A8] text-[#0A1628] px-8 py-3.5 rounded transition-all duration-300">
               카카오톡 상담
             </a>
-            <a href="#about" className="border border-[#C9A96E]/50 hover:border-[#C9A96E] text-[#C9A96E] font-sans font-medium px-8 py-3.5 rounded transition-all duration-300 text-base" onClick={(e) => { e.preventDefault(); scrollTo('#about'); }}>
+            <a href="#about" className="b1 border border-[#C9A96E]/50 hover:border-[#C9A96E] text-[#C9A96E] px-8 py-3.5 rounded transition-all duration-300" onClick={(e) => { e.preventDefault(); scrollTo('#about'); }}>
               자세한 내용보기
             </a>
           </div>
@@ -437,7 +437,7 @@ export default function Home() {
           <div className="gold-line w-24 mx-auto mt-8" />
         </div>
         <a href="#about" className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce cursor-pointer" onClick={(e) => { e.preventDefault(); scrollTo('#about'); }}>
-          <span className="text-[#C9A96E]/50 text-xs font-sans tracking-widest">SCROLL</span>
+          <span className="t7 text-[#C9A96E]/50">SCROLL</span>
           <svg className="w-4 h-4 text-[#C9A96E]/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
         </a>
       </section>
@@ -446,8 +446,8 @@ export default function Home() {
       <section className="py-20 md:py-28 relative" id="about">
         <div className="max-w-5xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-16">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Since 2015</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-4">10년의 경험,<br />40,000쌍의 예식</h2>
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Since 2015</p>
+            <h2 className="t2 text-white mb-4">10년의 경험,<br />40,000쌍의 예식</h2>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 stagger-children">
@@ -458,8 +458,8 @@ export default function Home() {
               { num: '40,000쌍+', label: '진행 실적' },
             ].map((item) => (
               <div key={item.label} className="art-deco-frame p-6 text-center bg-[#1A2332]/50 rounded">
-                <p className="font-['Playfair_Display'] text-[1.6rem] md:text-4xl font-bold text-[#C9A96E] mb-2 whitespace-nowrap">{item.num}</p>
-                <p className="font-sans text-[#F5E6C8]/60 text-sm">{item.label}</p>
+                <p className="n1 text-[#C9A96E] mb-2 whitespace-nowrap">{item.num}</p>
+                <p className="t7 text-[#F5E6C8]/65">{item.label}</p>
               </div>
             ))}
           </div>
@@ -471,12 +471,12 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="fade-in-section">
-              <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Jazz Performance</p>
-              <h2 className="font-['Playfair_Display'] text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-6 leading-snug">
+              <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Jazz Performance</p>
+              <h2 className="t2 text-white mb-6">
                 식순마다 다른 곡과 템포로<br />
                 <span className="text-[#C9A96E]">이어지는 라이브 연주</span>
               </h2>
-              <p className="font-sans text-[#F5E6C8]/60 text-sm leading-relaxed mb-8">
+              <p className="t7 text-[#F5E6C8]/65 mb-8">
                 <span className="block">화촉점화에는 보사노바, 신랑 입장에는 스윙처럼</span>
                 <span className="block">식순마다 어울리는 곡을 골라</span>
                 <span className="block">예식의 흐름을 음악으로 이어 갑니다.</span>
@@ -495,7 +495,7 @@ export default function Home() {
                 ].map((item) => (
                   <div key={item} className="flex items-start gap-3">
                     <span className="text-[#C9A96E] mt-0.5">✓</span>
-                    <span className="font-sans text-[#F5E6C8]/70 text-sm">{item}</span>
+                    <span className="t7 text-[#F5E6C8]/70">{item}</span>
                   </div>
                 ))}
               </div>
@@ -513,9 +513,9 @@ export default function Home() {
       <section className="py-20 md:py-28 bg-[#1A2332]/30 relative">
         <div className="max-w-5xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-12">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Why INUS MUSIC</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-3 whitespace-nowrap">이너스뮤직의 기준</h2>
-            <p className="font-sans text-[#F5E6C8]/60 text-sm leading-relaxed mt-5 max-w-xl mx-auto">
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Why INUS MUSIC</p>
+            <h2 className="t2 text-white mb-3 whitespace-nowrap">이너스뮤직의 기준</h2>
+            <p className="t7 text-[#F5E6C8]/65 mt-5 max-w-xl mx-auto">
               호텔과 하우스 웨딩처럼 <span className="text-[#C9A96E]">공간의 분위기</span>를 중요하게 생각하는 예식에 어울리는 연주입니다.
             </p>
             <div className="gold-line w-16 mx-auto mt-6" />
@@ -525,29 +525,29 @@ export default function Home() {
               <div className="w-14 h-14 rounded-full bg-[#C9A96E]/10 flex items-center justify-center mb-5">
                 <svg className="w-7 h-7 text-[#C9A96E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
               </div>
-              <h3 className="font-['Playfair_Display'] text-xl font-semibold text-[#C9A96E] mb-3">오디션으로 선별한<br className="md:hidden" /> 현역 연주자</h3>
-              <p className="font-sans text-[#F5E6C8]/60 text-sm leading-relaxed">공연과 재즈클럽에서 활동 중인 현역 연주자로 팀을 구성하고, 예식 분위기에 맞는 편성과 선곡을 제안합니다.</p>
+              <h3 className="t3 text-[#C9A96E] mb-3">오디션으로 선별한<br className="md:hidden" /> 현역 연주자</h3>
+              <p className="t7 text-[#F5E6C8]/65">공연과 재즈클럽에서 활동 중인 현역 연주자로 팀을 구성하고, 예식 분위기에 맞는 편성과 선곡을 제안합니다.</p>
             </div>
             <div className="art-deco-frame p-8 bg-[#1A2332]/60 rounded gold-glow transition-all duration-500">
               <div className="w-14 h-14 rounded-full bg-[#C9A96E]/10 flex items-center justify-center mb-5">
                 <svg className="w-7 h-7 text-[#C9A96E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
               </div>
-              <h3 className="font-['Playfair_Display'] text-xl font-semibold text-[#C9A96E] mb-3">예식 당일까지<br className="md:hidden" /> 이어지는 관리</h3>
-              <p className="font-sans text-[#F5E6C8]/60 text-sm leading-relaxed">예식 주간 사전 확인부터 당일 이중 체크, 예비 인력 대기까지 진행 전 과정을 관리합니다.</p>
+              <h3 className="t3 text-[#C9A96E] mb-3">예식 당일까지<br className="md:hidden" /> 이어지는 관리</h3>
+              <p className="t7 text-[#F5E6C8]/65">예식 주간 사전 확인부터 당일 이중 체크, 예비 인력 대기까지 진행 전 과정을 관리합니다.</p>
             </div>
             <div className="art-deco-frame p-8 bg-[#1A2332]/60 rounded gold-glow transition-all duration-500">
               <div className="w-14 h-14 rounded-full bg-[#C9A96E]/10 flex items-center justify-center mb-5">
                 <svg className="w-7 h-7 text-[#C9A96E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
               </div>
-              <h3 className="font-['Playfair_Display'] text-xl font-semibold text-[#C9A96E] mb-3">4만 쌍의 경험으로<br className="md:hidden" /> 제안하는 구성</h3>
-              <p className="font-sans text-[#F5E6C8]/60 text-sm leading-relaxed">2015년부터 4만 쌍 이상의 예식을 진행하며 쌓은 경험으로, 예식 규모와 예산에 맞는 편성을 안내합니다.</p>
+              <h3 className="t3 text-[#C9A96E] mb-3">4만 쌍의 경험으로<br className="md:hidden" /> 제안하는 구성</h3>
+              <p className="t7 text-[#F5E6C8]/65">2015년부터 4만 쌍 이상의 예식을 진행하며 쌓은 경험으로, 예식 규모와 예산에 맞는 편성을 안내합니다.</p>
             </div>
           </div>
           <div className="mt-12 art-deco-frame p-6 md:p-8 bg-[#1A2332]/60 rounded fade-in-section">
-            <p className="text-center font-['Playfair_Display'] text-lg md:text-xl text-white font-semibold mb-2">
+            <p className="t3 text-center text-white mb-2">
               예식 당일의 변수까지 <span className="text-[#7ECEC1]">시스템</span>으로 대비합니다
             </p>
-            <p className="text-center font-sans text-[#F5E6C8]/50 text-xs mb-7">당일 진행이 걱정되지 않도록 세 단계로 확인합니다.</p>
+            <p className="t7 text-center text-[#F5E6C8]/65 mb-7">당일 진행이 걱정되지 않도록 세 단계로 확인합니다.</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {[
                 { title: '전속 계약 진행', sub: 'No-show 걱정 없음' },
@@ -555,10 +555,10 @@ export default function Home() {
                 { title: '예비 연주자 대기', sub: '만일의 상황 대비' },
               ].map((item) => (
                 <div key={item.title} className="flex items-start gap-3 justify-center sm:justify-start">
-                  <span className="text-[#7ECEC1] text-sm mt-0.5">✓</span>
+                  <span className="t7 text-[#7ECEC1] mt-0.5">✓</span>
                   <div>
-                    <p className="font-sans text-white text-sm font-medium">{item.title}</p>
-                    <p className="font-sans text-[#F5E6C8]/50 text-xs mt-0.5">{item.sub}</p>
+                    <p className="t7 text-white">{item.title}</p>
+                    <p className="t7 text-[#F5E6C8]/65 mt-0.5">{item.sub}</p>
                   </div>
                 </div>
               ))}
@@ -571,8 +571,8 @@ export default function Home() {
       <section className="py-20 md:py-28 bg-[#1A2332]/30">
         <div className="max-w-5xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-14">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Complete Package</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-4">완성형 웨딩 패키지</h2>
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Complete Package</p>
+            <h2 className="t2 text-white mb-4">완성형 웨딩 패키지</h2>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <div className="max-w-2xl mx-auto">
@@ -580,15 +580,15 @@ export default function Home() {
               <div className="w-14 h-14 rounded-full bg-[#7ECEC1]/10 flex items-center justify-center mb-6 mx-auto">
                 <svg className="w-7 h-7 text-[#7ECEC1]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
               </div>
-              <p className="font-sans text-[#F5E6C8]/70 text-base leading-relaxed mb-2">
+              <p className="t6 text-[#F5E6C8]/85 mb-2">
                 사회 · 축가 · 연주 · 뮤지컬웨딩을<br />한 팀이 함께 준비합니다.
               </p>
               <div className="gold-line w-12 mx-auto my-6" />
-              <p className="font-sans text-white text-base leading-relaxed mb-2 font-medium">
+              <p className="t6 text-white mb-2">
                 각 식순이 자연스럽게 이어지도록<br />예식 전체의 흐름을 세심하게 설계합니다.
               </p>
               <div className="mb-8" />
-              <a href="https://www.inusmusic.com/package" target="_blank" rel="noopener" className="inline-block bg-[#C9A96E] hover:bg-[#E8D5A8] text-[#0A1628] font-sans font-medium px-8 py-3 rounded transition-all duration-300 text-sm">
+              <a href="https://www.inusmusic.com/package" target="_blank" rel="noopener" className="b1 inline-block bg-[#C9A96E] hover:bg-[#E8D5A8] text-[#0A1628] px-8 py-3 rounded transition-all duration-300">
                 완성형 패키지 자세히 보기
               </a>
             </div>
@@ -600,9 +600,9 @@ export default function Home() {
       <section className="py-20 md:py-28" id="videos">
         <div className="max-w-5xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-14">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Performance Video</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-4">재즈 연주 영상</h2>
-            <p className="font-sans text-[#F5E6C8]/50 text-sm mt-3">실제 예식에서 진행된 재즈 라이브 연주를 확인해 보세요.</p>
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Performance Video</p>
+            <h2 className="t2 text-white mb-4">재즈 연주 영상</h2>
+            <p className="t7 text-[#F5E6C8]/65 mt-3">실제 예식에서 진행된 재즈 라이브 연주를 확인해 보세요.</p>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <VenueVideoGallery videos={venueVideos} theme={venueTheme} gridClassName="stagger-children" cardClassName="art-deco-frame" />
@@ -613,9 +613,9 @@ export default function Home() {
       <section className="py-20 md:py-28 bg-[#1A2332]/30" id="reviews">
         <div className="max-w-6xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-14">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Real Reviews</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-4">실제 고객 후기</h2>
-            <p className="font-sans text-[#F5E6C8]/50 text-sm mt-3">재즈 연주로 예식을 진행한 고객들이 남긴 후기입니다.</p>
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Real Reviews</p>
+            <h2 className="t2 text-white mb-4">실제 고객 후기</h2>
+            <p className="t7 text-[#F5E6C8]/65 mt-3">재즈 연주로 예식을 진행한 고객들이 남긴 후기입니다.</p>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <div className="relative">
@@ -642,7 +642,7 @@ export default function Home() {
             </button>
           </div>
           <div className="text-center mt-8">
-            <a href="http://musicin.godohosting.com/bbs/board.php?bo_table=forum" target="_blank" rel="noopener" className="inline-block border border-[#C9A96E]/50 hover:border-[#C9A96E] text-[#C9A96E] font-sans font-medium px-8 py-3 rounded transition-all duration-300 text-sm">
+            <a href="http://musicin.godohosting.com/bbs/board.php?bo_table=forum" target="_blank" rel="noopener" className="b1 inline-block border border-[#C9A96E]/50 hover:border-[#C9A96E] text-[#C9A96E] px-8 py-3 rounded transition-all duration-300">
               실제 고객 후기 전체보기
             </a>
           </div>
@@ -653,8 +653,8 @@ export default function Home() {
       <section className="py-20 md:py-28">
         <div className="max-w-5xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-16">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Process</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-4">재즈 연주 진행 안내</h2>
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Process</p>
+            <h2 className="t2 text-white mb-4">재즈 연주 진행 안내</h2>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <div className="hidden md:grid md:grid-cols-5 gap-4 stagger-children">
@@ -666,9 +666,9 @@ export default function Home() {
               { num: '05', title: '예식 진행', desc: '예식 50분 전 도착, 리허설 후 연주' },
             ].map((s) => (
               <div key={s.num} className="art-deco-frame p-5 text-center bg-[#1A2332]/50 rounded">
-                <p className="font-['Playfair_Display'] text-2xl font-bold text-[#C9A96E] mb-2">{s.num}</p>
-                <p className="font-sans text-white text-sm font-medium mb-1">{s.title}</p>
-                <p className="font-sans text-[#F5E6C8]/50 text-xs">{s.desc}</p>
+                <p className="t3 en text-[#C9A96E] mb-2">{s.num}</p>
+                <p className="t7 text-white mb-1">{s.title}</p>
+                <p className="t7 text-[#F5E6C8]/65">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -680,9 +680,9 @@ export default function Home() {
                 { num: '03', title: '선곡', desc: '곡 리스트 확정과 선곡 상담' },
               ].map((s) => (
                 <div key={s.num} className="art-deco-frame p-4 text-center bg-[#1A2332]/50 rounded">
-                  <p className="font-['Playfair_Display'] text-xl font-bold text-[#C9A96E] mb-1">{s.num}</p>
-                  <p className="font-sans text-white text-xs font-medium mb-0.5">{s.title}</p>
-                  <p className="font-sans text-[#F5E6C8]/50 text-[10px]">{s.desc}</p>
+                  <p className="t3 en text-[#C9A96E] mb-1">{s.num}</p>
+                  <p className="t8 text-white mb-0.5">{s.title}</p>
+                  <p className="t7 text-[#F5E6C8]/65">{s.desc}</p>
                 </div>
               ))}
             </div>
@@ -692,9 +692,9 @@ export default function Home() {
                 { num: '05', title: '예식 진행', desc: '예식 50분 전 도착, 리허설 후 연주' },
               ].map((s) => (
                 <div key={s.num} className="art-deco-frame p-4 text-center bg-[#1A2332]/50 rounded">
-                  <p className="font-['Playfair_Display'] text-xl font-bold text-[#C9A96E] mb-1">{s.num}</p>
-                  <p className="font-sans text-white text-xs font-medium mb-0.5">{s.title}</p>
-                  <p className="font-sans text-[#F5E6C8]/50 text-[10px]">{s.desc}</p>
+                  <p className="t3 en text-[#C9A96E] mb-1">{s.num}</p>
+                  <p className="t8 text-white mb-0.5">{s.title}</p>
+                  <p className="t7 text-[#F5E6C8]/65">{s.desc}</p>
                 </div>
               ))}
             </div>
@@ -706,8 +706,8 @@ export default function Home() {
       <section className="py-20 md:py-28 bg-[#1A2332]/30">
         <div className="max-w-5xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-14">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Ensemble</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-4">재즈 악기 구성 안내</h2>
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Ensemble</p>
+            <h2 className="t2 text-white mb-4">재즈 악기 구성 안내</h2>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
@@ -722,9 +722,9 @@ export default function Home() {
                 <div className="mb-3">
                   <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#C9A96E]"><path d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
                 </div>
-                <h3 className="font-['Playfair_Display'] text-lg font-semibold text-[#C9A96E]">{s.title}</h3>
-                <p className="font-['Cormorant_Garamond'] text-[#F5E6C8]/40 text-xs tracking-wider uppercase mb-3">{s.sub}</p>
-                <p className="font-sans text-[#F5E6C8]/60 text-sm">{s.instruments}</p>
+                <h3 className="t3 en text-[#C9A96E]">{s.title}</h3>
+                <p className="t8 caps text-[#F5E6C8]/65 uppercase mb-3">{s.sub}</p>
+                <p className="t7 text-[#F5E6C8]/65">{s.instruments}</p>
               </div>
             ))}
           </div>
@@ -732,9 +732,9 @@ export default function Home() {
           {/* 맞춤 앙상블 구성 안내 */}
           <div className="mt-10 md:mt-12 art-deco-frame bg-[#1A2332]/60 rounded px-6 py-9 md:px-12 md:py-12">
             <div className="text-center">
-              <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Custom Ensemble</p>
-              <h3 className="font-['Playfair_Display'] text-2xl md:text-3xl font-bold text-white mb-4 break-keep">두 분의 예식에 맞춘 앙상블</h3>
-              <p className="font-sans text-[#F5E6C8]/60 text-sm md:text-base leading-relaxed break-keep">
+              <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Custom Ensemble</p>
+              <h3 className="t3 text-white mb-4 break-keep">두 분의 예식에 맞춘 앙상블</h3>
+              <p className="t6 text-[#F5E6C8]/85 break-keep">
                 정해진 편성에 머물지 않고,<br className="sm:hidden" /> 두 분이 그리는 예식의 분위기에 맞춰<br className="hidden sm:block" /> 다양한 앙상블을 구성할 수 있습니다.
               </p>
               <div className="gold-line w-12 mx-auto mt-7 mb-8" />
@@ -746,8 +746,8 @@ export default function Home() {
                 { no: '03', label: 'Consulting', text: '예식의 분위기와 음악적 취향에 맞는 최적의 악기 조합은 상담 시 안내해 드립니다.' },
               ].map((c) => (
                 <div key={c.no} className="text-center md:px-2">
-                  <p className="font-['Cormorant_Garamond'] text-[#C9A96E]/70 text-xs tracking-[0.25em] uppercase mb-2">{c.no} · {c.label}</p>
-                  <p className="font-sans text-[#F5E6C8]/70 text-sm leading-relaxed break-keep">{c.text}</p>
+                  <p className="t8 caps text-[#C9A96E]/70 uppercase mb-2">{c.no} · {c.label}</p>
+                  <p className="t7 text-[#F5E6C8]/70 break-keep">{c.text}</p>
                 </div>
               ))}
             </div>
@@ -759,14 +759,14 @@ export default function Home() {
       <section className="py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-14">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Song List</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-4">재즈 곡 리스트</h2>
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Song List</p>
+            <h2 className="t2 text-white mb-4">재즈 곡 리스트</h2>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <div className="space-y-4">
             <Accordion title="재즈 곡 리스트" icon={<svg className="w-5 h-5 text-[#C9A96E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>}>
               <div className="px-4 pb-6 overflow-x-auto">
-                <table className="w-full text-left font-sans text-sm">
+                <table className="t6 w-full text-left">
                   <thead>
                     <tr className="border-b border-[#C9A96E]/30">
                       <th className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">식순</th>
@@ -777,11 +777,11 @@ export default function Home() {
                     </tr>
                   </thead>
                   <tbody className="text-[#F5E6C8]/60">
-                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">화촉점화</td><td className="py-3 px-3 text-xs">Lucky Southern, Meditation, Desafinado, Blue Bossa, Autumn Leaves, Wave</td><td className="py-3 px-3 text-xs">I Will(러브어페어), I Will Wait For You(쉘부르의 우산), 하울의 움직이는 성</td><td className="py-3 px-3 text-xs">You Are The Sunshine Of My Life, 가을이 오면, 청혼, Je Te Veux, Love Me Tender</td><td className="py-3 px-3 text-xs">꽃날(황진이OST), 봄날 벚꽃 그리고 너, 봄바람</td></tr>
-                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">신랑입장</td><td className="py-3 px-3 text-xs">Take Five, Mo Better Blues, Wave, Blue Bossa</td><td className="py-3 px-3 text-xs">Raiders March(인디아나존스), Departure(굿럭), He's a Pirate(캐리비안해적)</td><td className="py-3 px-3 text-xs">Mai Piu, My Way, Can't Take My Eyes Off You, Viva La Vida</td><td className="py-3 px-3 text-xs">Take Five, Flying</td></tr>
-                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">신부입장</td><td className="py-3 px-3 text-xs">Loving You(Kenny G), A Child Is Born, Alice In Wonderland</td><td className="py-3 px-3 text-xs">She(노팅힐), All I Ask Of You(오페라의 유령), Bridal Waltz</td><td className="py-3 px-3 text-xs">Beauty And The Beast, The Rose, A Whole New World(알라딘)</td><td className="py-3 px-3 text-xs">Someday My Prince Will Come, Can't Help Falling In Love, Isn't She Lovely</td></tr>
-                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">내빈인사</td><td className="py-3 px-3 text-xs">Misty, When I Fall In Love, Someday My Prince Will Come</td><td className="py-3 px-3 text-xs">The Whole Nine Yards(냉정과 열정사이), I Will(러브어페어)</td><td className="py-3 px-3 text-xs">사랑의 서약, 감사(김동률), Open Arms, Perhaps Love</td><td className="py-3 px-3 text-xs">또 다시(센과 치히로), When You Wish Upon A Star, Over The Rainbow, Moon River</td></tr>
-                    <tr><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">행진</td><td className="py-3 px-3 text-xs">Feel So Good, All Of Me, Cheek To Cheek, Let There Be Love</td><td className="py-3 px-3 text-xs">Departure(굿럭), A Lover's Concerto(접속), Another Day Of Sun(라라랜드)</td><td className="py-3 px-3 text-xs">Isn't She Lovely, Je T'aime, LOVE(나탈리콜), 축혼행진곡(재즈ver.)</td><td className="py-3 px-3 text-xs">Let There Be Love, Dream A Little Dream Of Me</td></tr>
+                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">화촉점화</td><td className="t7 py-3 px-3">Lucky Southern, Meditation, Desafinado, Blue Bossa, Autumn Leaves, Wave</td><td className="t7 py-3 px-3">I Will(러브어페어), I Will Wait For You(쉘부르의 우산), 하울의 움직이는 성</td><td className="t7 py-3 px-3">You Are The Sunshine Of My Life, 가을이 오면, 청혼, Je Te Veux, Love Me Tender</td><td className="t7 py-3 px-3">꽃날(황진이OST), 봄날 벚꽃 그리고 너, 봄바람</td></tr>
+                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">신랑입장</td><td className="t7 py-3 px-3">Take Five, Mo Better Blues, Wave, Blue Bossa</td><td className="t7 py-3 px-3">Raiders March(인디아나존스), Departure(굿럭), He's a Pirate(캐리비안해적)</td><td className="t7 py-3 px-3">Mai Piu, My Way, Can't Take My Eyes Off You, Viva La Vida</td><td className="t7 py-3 px-3">Take Five, Flying</td></tr>
+                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">신부입장</td><td className="t7 py-3 px-3">Loving You(Kenny G), A Child Is Born, Alice In Wonderland</td><td className="t7 py-3 px-3">She(노팅힐), All I Ask Of You(오페라의 유령), Bridal Waltz</td><td className="t7 py-3 px-3">Beauty And The Beast, The Rose, A Whole New World(알라딘)</td><td className="t7 py-3 px-3">Someday My Prince Will Come, Can't Help Falling In Love, Isn't She Lovely</td></tr>
+                    <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">내빈인사</td><td className="t7 py-3 px-3">Misty, When I Fall In Love, Someday My Prince Will Come</td><td className="t7 py-3 px-3">The Whole Nine Yards(냉정과 열정사이), I Will(러브어페어)</td><td className="t7 py-3 px-3">사랑의 서약, 감사(김동률), Open Arms, Perhaps Love</td><td className="t7 py-3 px-3">또 다시(센과 치히로), When You Wish Upon A Star, Over The Rainbow, Moon River</td></tr>
+                    <tr><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">행진</td><td className="t7 py-3 px-3">Feel So Good, All Of Me, Cheek To Cheek, Let There Be Love</td><td className="t7 py-3 px-3">Departure(굿럭), A Lover's Concerto(접속), Another Day Of Sun(라라랜드)</td><td className="t7 py-3 px-3">Isn't She Lovely, Je T'aime, LOVE(나탈리콜), 축혼행진곡(재즈ver.)</td><td className="t7 py-3 px-3">Let There Be Love, Dream A Little Dream Of Me</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -789,10 +789,10 @@ export default function Home() {
             <Accordion title="재즈팀 + 재즈싱어" icon={<svg className="w-5 h-5 text-[#C9A96E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>}>
               <div className="px-4 pb-6">
                 <div className="art-deco-frame p-4 bg-[#1A2332]/40 rounded mb-4">
-                  <p className="font-sans text-[#F5E6C8]/60 text-sm">화촉점화·신랑 입장·신부 입장·행진을 노래로 진행하며, 원하시면 축가도 함께합니다.</p>
+                  <p className="t7 text-[#F5E6C8]/65">화촉점화·신랑 입장·신부 입장·행진을 노래로 진행하며, 원하시면 축가도 함께합니다.</p>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left font-sans text-sm">
+                  <table className="t6 w-full text-left">
                     <thead>
                       <tr className="border-b border-[#C9A96E]/30">
                         <th className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">식순</th>
@@ -801,11 +801,11 @@ export default function Home() {
                       </tr>
                     </thead>
                     <tbody className="text-[#F5E6C8]/60">
-                      <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">화촉점화</td><td className="py-3 px-3 text-xs">At Last, Fly Me To The Moon, Autumn Leaves</td><td className="py-3 px-3 text-xs">가을이 오면, 청혼, Love Me Tender</td></tr>
-                      <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">신랑입장</td><td className="py-3 px-3 text-xs">Feeling Good, All Of Me, L-O-V-E</td><td className="py-3 px-3 text-xs">My Way, Can't Take My Eyes Off You</td></tr>
-                      <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">신부입장</td><td className="py-3 px-3 text-xs">The Way You Look Tonight, My Funny Valentine</td><td className="py-3 px-3 text-xs">Beauty And The Beast, A Whole New World</td></tr>
-                      <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">축가</td><td className="py-3 px-3 text-xs">What A Wonderful World, Dream A Little Dream Of Me</td><td className="py-3 px-3 text-xs">사랑의 서약, Perhaps Love</td></tr>
-                      <tr><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">행진</td><td className="py-3 px-3 text-xs">Cheek To Cheek, Let There Be Love</td><td className="py-3 px-3 text-xs">Isn't She Lovely, 축혼행진곡(재즈ver.)</td></tr>
+                      <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">화촉점화</td><td className="t7 py-3 px-3">At Last, Fly Me To The Moon, Autumn Leaves</td><td className="t7 py-3 px-3">가을이 오면, 청혼, Love Me Tender</td></tr>
+                      <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">신랑입장</td><td className="t7 py-3 px-3">Feeling Good, All Of Me, L-O-V-E</td><td className="t7 py-3 px-3">My Way, Can't Take My Eyes Off You</td></tr>
+                      <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">신부입장</td><td className="t7 py-3 px-3">The Way You Look Tonight, My Funny Valentine</td><td className="t7 py-3 px-3">Beauty And The Beast, A Whole New World</td></tr>
+                      <tr className="border-b border-[#C9A96E]/10"><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">축가</td><td className="t7 py-3 px-3">What A Wonderful World, Dream A Little Dream Of Me</td><td className="t7 py-3 px-3">사랑의 서약, Perhaps Love</td></tr>
+                      <tr><td className="py-3 px-3 text-[#C9A96E] font-medium whitespace-nowrap">행진</td><td className="t7 py-3 px-3">Cheek To Cheek, Let There Be Love</td><td className="t7 py-3 px-3">Isn't She Lovely, 축혼행진곡(재즈ver.)</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -813,7 +813,7 @@ export default function Home() {
             </Accordion>
           </div>
           <div className="mt-8 max-w-2xl mx-auto art-deco-frame p-6 bg-[#1A2332]/40 rounded text-center fade-in-section">
-            <p className="font-sans text-[#F5E6C8]/60 text-sm leading-relaxed">
+            <p className="t7 text-[#F5E6C8]/65">
               <span className="text-[#C9A96E] font-medium">곡 리스트에 없는 곡</span>도 <span className="text-[#C9A96E] font-medium">악보가 있다면 연주할 수 있습니다.</span>
               <span className="block">예약 후 신청해 주세요.</span>
             </p>
@@ -825,8 +825,8 @@ export default function Home() {
       <section className="py-20 md:py-28 bg-[#1A2332]/30">
         <div className="max-w-4xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-14">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Performance Order</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-4">연주 순서</h2>
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Performance Order</p>
+            <h2 className="t2 text-white mb-4">연주 순서</h2>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <Accordion title="전체 연주 순서 보기" icon={<svg className="w-5 h-5 text-[#C9A96E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 10h16M4 14h16M4 18h16" /></svg>}>
@@ -850,11 +850,11 @@ export default function Home() {
               ].map((s) => (
                 <div key={s.num} className="flex gap-4 md:gap-6 py-4 border-b border-[#C9A96E]/10 hover:bg-[#1A2332]/30 transition-colors px-2 rounded">
                   <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/10 border border-[#C9A96E]/30 flex items-center justify-center">
-                    <span className="font-['Playfair_Display'] text-[#C9A96E] text-sm font-bold">{s.num}</span>
+                    <span className="t7 text-[#C9A96E]">{s.num}</span>
                   </div>
                   <div>
-                    <h4 className="font-sans text-white text-sm font-medium mb-1">{s.title}</h4>
-                    <p className="font-sans text-[#F5E6C8]/50 text-xs leading-relaxed">{s.desc}</p>
+                    <h4 className="t4 text-white mb-1">{s.title}</h4>
+                    <p className="t7 text-[#F5E6C8]/65">{s.desc}</p>
                   </div>
                 </div>
               ))}
@@ -867,15 +867,15 @@ export default function Home() {
       <section className="py-20 md:py-28" id="profiles">
         <div className="max-w-6xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-10">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Our Musicians</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-4">재즈 연주자 프로필</h2>
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Our Musicians</p>
+            <h2 className="t2 text-white mb-4">재즈 연주자 프로필</h2>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <div className="flex flex-col items-center justify-center gap-1 mb-14">
-            <p className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#C9A96E]">100<span className="text-2xl md:text-3xl">명+</span></p>
-            <p className="font-sans text-[#F5E6C8]/60 text-sm tracking-wide">검증된 재즈 연주자 풀 보유 · 예식에 맞는 최적의 편성으로 배정</p>
+            <p className="n1 text-[#C9A96E]">100<span className="n-sfx">명+</span></p>
+            <p className="t7 text-[#F5E6C8]/65">검증된 재즈 연주자 풀 보유 · 예식에 맞는 최적의 편성으로 배정</p>
           </div>
-          <p className="text-center font-sans text-[#F5E6C8]/40 text-xs tracking-[0.2em] uppercase mb-4">Representative Members</p>
+          <p className="lbl text-center text-[#F5E6C8]/65 uppercase mb-4">Representative Members</p>
           <div className="art-deco-frame p-8 md:p-10 bg-[#1A2332]/50 rounded-lg mb-10">
             <div className="flex flex-col md:flex-row gap-8 items-start">
               <div className="flex-shrink-0 w-20 h-20 rounded-full border-2 border-[#C9A96E]/40 overflow-hidden">
@@ -883,11 +883,11 @@ export default function Home() {
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
-                  <h3 className="font-['Playfair_Display'] text-xl font-bold text-[#C9A96E]">Jeong, Woo-Yeon</h3>
-                  <span className="bg-[#C9A96E]/20 text-[#C9A96E] text-xs font-sans px-2 py-0.5 rounded">재즈팀장</span>
+                  <h3 className="t3 en text-[#C9A96E]">Jeong, Woo-Yeon</h3>
+                  <span className="t8 bg-[#C9A96E]/20 text-[#C9A96E] px-2 py-0.5 rounded">재즈팀장</span>
                 </div>
-                <p className="font-sans text-[#F5E6C8]/40 text-sm mb-4">정우연</p>
-                <div className="grid md:grid-cols-2 gap-x-6 gap-y-1 font-sans text-[#F5E6C8]/50 text-xs">
+                <p className="t7 text-[#F5E6C8]/65 mb-4">정우연</p>
+                <div className="t7 grid md:grid-cols-2 gap-x-6 gap-y-1 text-[#F5E6C8]/65">
                   <p>· 백제예술대학 실용음악과 졸업</p>
                   <p>· Piano Skills Certificate 1 Grade 소지</p>
                   <p>· 대전 Pops Orchestra 협연</p>
@@ -911,18 +911,18 @@ export default function Home() {
                   <img src={p.img} alt={p.name} className="w-full h-full object-cover" />
                 </div>
                 <div className="text-center mb-4">
-                  <h3 className="font-['Playfair_Display'] text-lg font-semibold text-[#C9A96E]">{p.name}</h3>
-                  <p className="font-sans text-[#F5E6C8]/40 text-xs">{p.nameKo}</p>
+                  <h3 className="t3 en text-[#C9A96E]">{p.name}</h3>
+                  <p className="t7 text-[#F5E6C8]/65">{p.nameKo}</p>
                 </div>
-                <div className="space-y-1 font-sans text-[#F5E6C8]/50 text-xs">
+                <div className="t7 space-y-1 text-[#F5E6C8]/65">
                   {p.career.map((c) => <p key={c}>· {c}</p>)}
                 </div>
               </div>
             ))}
           </div>
           <div className="mt-6 art-deco-frame p-6 bg-[#1A2332]/30 rounded flex flex-col md:flex-row items-center justify-center gap-3 text-center">
-            <p className="font-['Playfair_Display'] text-2xl font-bold text-[#C9A96E]">+96<span className="font-sans text-sm font-normal text-[#F5E6C8]/50 ml-1">명</span></p>
-            <p className="font-sans text-[#F5E6C8]/50 text-sm">피아노 · 베이스 · 드럼 · 보컬 등 검증된 연주자들이 예식 스타일에 맞춰 함께합니다</p>
+            <p className="t3 en text-[#C9A96E]">+96<span className="t7 text-[#F5E6C8]/65 ml-1">명</span></p>
+            <p className="t7 text-[#F5E6C8]/65">피아노 · 베이스 · 드럼 · 보컬 등 검증된 연주자들이 예식 스타일에 맞춰 함께합니다</p>
           </div>
         </div>
       </section>
@@ -942,8 +942,8 @@ export default function Home() {
         </div>
         <div className="relative z-10 max-w-5xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-14">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Pricing</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-4">본식 연주 금액안내</h2>
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Pricing</p>
+            <h2 className="t2 text-white mb-4">본식 연주 금액안내</h2>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <div className="mb-14"><PriceNotice {...PU_JAZZ} /></div>
@@ -956,8 +956,8 @@ export default function Home() {
               { key: 'quintet', name: 'Quintet (5중주)', price: '420,000' },
             ].map((p) => (
               <div key={p.name} className="price-highlight p-5 rounded text-center flex flex-col gold-glow transition-all duration-500">
-                <p className="font-['Playfair_Display'] text-sm text-[#C9A96E] font-semibold mb-2 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="block font-sans text-xs font-normal text-[#F5E6C8]/55 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
-                <p className="font-['Playfair_Display'] text-xl md:text-2xl font-bold text-white">{p.price}<span className="text-sm text-[#F5E6C8]/60">원</span></p>
+                <p className="t7 text-[#C9A96E] mb-2 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="t7 block text-[#F5E6C8]/65 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
+                <p className="n2 text-white">{p.price}<span className="text-[#F5E6C8]/65"><span className="won">원</span></span></p>
                 <PriceDelta {...PU_JAZZ} now={jazzNext(p.key).now} next={jazzNext(p.key).next} />
               </div>
             ))}
@@ -970,8 +970,8 @@ export default function Home() {
                 { key: 'trio', name: 'Trio (3중주)', price: '260,000' },
               ].map((p) => (
                 <div key={p.name} className="price-highlight px-2 py-4 rounded text-center flex flex-col">
-                  <p className="font-['Playfair_Display'] text-xs text-[#C9A96E] font-semibold mb-1 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="block font-sans text-[10px] font-normal text-[#F5E6C8]/55 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
-                  <p className="font-['Playfair_Display'] text-lg font-bold text-white whitespace-nowrap">{p.price}<span className="text-[10px] text-[#F5E6C8]/60">원</span></p>
+                  <p className="t8 text-[#C9A96E] mb-1 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="t7 block text-[#F5E6C8]/65 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
+                  <p className="n3 text-white whitespace-nowrap">{p.price}<span className="text-[#F5E6C8]/65">원</span></p>
                   <PriceDelta {...PU_JAZZ} compact now={jazzNext(p.key).now} next={jazzNext(p.key).next} />
                 </div>
               ))}
@@ -982,8 +982,8 @@ export default function Home() {
                 { key: 'quintet', name: 'Quintet (5중주)', price: '420,000' },
               ].map((p) => (
                 <div key={p.name} className="price-highlight px-2 py-4 rounded text-center flex flex-col">
-                  <p className="font-['Playfair_Display'] text-xs text-[#C9A96E] font-semibold mb-1 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="block font-sans text-[10px] font-normal text-[#F5E6C8]/55 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
-                  <p className="font-['Playfair_Display'] text-lg font-bold text-white whitespace-nowrap">{p.price}<span className="text-[10px] text-[#F5E6C8]/60">원</span></p>
+                  <p className="t8 text-[#C9A96E] mb-1 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="t7 block text-[#F5E6C8]/65 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
+                  <p className="n3 text-white whitespace-nowrap">{p.price}<span className="text-[#F5E6C8]/65">원</span></p>
                   <PriceDelta {...PU_JAZZ} compact now={jazzNext(p.key).now} next={jazzNext(p.key).next} />
                 </div>
               ))}
@@ -991,22 +991,22 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-2 gap-6 mb-24 md:mb-28">
             <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded md:col-span-2">
-              <h4 className="font-['Playfair_Display'] text-[#C9A96E] text-base font-semibold mb-4 md:mb-6">Jazz Vocal (재즈 싱어)</h4>
+              <h4 className="t3 text-[#C9A96E] mb-4 md:mb-6">Jazz Vocal (재즈 싱어)</h4>
               <div className="md:grid md:grid-cols-2 md:gap-x-0">
               <div className="md:pr-8">
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className="font-sans text-[#F5E6C8]/60 text-sm break-keep">본식 5곡 구성</p>
-                  <p className="font-['Playfair_Display'] text-[#C9A96E] text-lg font-bold whitespace-nowrap">200,000<span className="text-xs font-normal text-[#F5E6C8]/60">원</span></p>
+                  <p className="t7 text-[#F5E6C8]/65 break-keep">본식 5곡 구성</p>
+                  <p className="n3 text-[#C9A96E] whitespace-nowrap">200,000<span className="text-[#F5E6C8]/65">원</span></p>
                 </div>
-                <p className="font-sans text-[#F5E6C8]/40 text-xs mt-1 break-keep">화촉점화/신랑입장/신부입장/축가 서비스/행진</p>
+                <p className="t7 text-[#F5E6C8]/65 mt-1 break-keep">화촉점화/신랑입장/신부입장/축가 서비스/행진</p>
                 <PriceDelta {...PU_JAZZ} variant="line" className="mt-3 pt-3 border-t border-[#C9A96E]/20" now={jazzNext("vocal").now} next={jazzNext("vocal").next} />
               </div>
               <div className="mt-5 pt-5 border-t border-[#C9A96E]/30 md:mt-0 md:pt-0 md:border-t-0 md:border-l md:pl-8">
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className="font-sans text-[#F5E6C8]/60 text-sm break-keep">2부 피로연 추가 <span className="text-[#F5E6C8]/40 text-xs">(5~6곡 구성)</span></p>
-                  <p className="font-['Playfair_Display'] text-[#C9A96E] text-lg font-bold whitespace-nowrap">+100,000<span className="text-xs font-normal text-[#F5E6C8]/60">원</span></p>
+                  <p className="t7 text-[#F5E6C8]/65 break-keep">2부 피로연 추가 <span className="t7 text-[#F5E6C8]/65">(5~6곡 구성)</span></p>
+                  <p className="n3 text-[#C9A96E] whitespace-nowrap">+100,000<span className="text-[#F5E6C8]/65">원</span></p>
                 </div>
-                <p className="font-sans text-[#F5E6C8]/40 text-xs mt-1 break-keep">식사 및 리셉션 분위기에 맞춘 라이브 진행</p>
+                <p className="t7 text-[#F5E6C8]/65 mt-1 break-keep">식사 및 리셉션 분위기에 맞춘 라이브 진행</p>
                 <PriceDelta {...PU_JAZZ} variant="line" className="mt-3 pt-3 border-t border-[#C9A96E]/20" now={jazzNext("reception").now} next={jazzNext("reception").next} />
               </div>
               </div>
@@ -1017,15 +1017,15 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-2 gap-6 mb-10">
             <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded md:col-span-2">
-              <h4 className="font-['Playfair_Display'] text-[#C9A96E] text-base font-semibold mb-3">Foreign Musician Option</h4>
-              <p className="font-sans text-[#F5E6C8]/60 text-sm">외국인 연주자 1인 추가 <span className="text-[#C9A96E] font-bold">+50,000원</span></p>
-              <p className="font-sans text-[#F5E6C8]/40 text-xs mt-1">최대 1~2인까지 추가 가능 (재즈 3중주부터)</p>
+              <h4 className="t3 en text-[#C9A96E] mb-3">Foreign Musician Option</h4>
+              <p className="n3 text-[#F5E6C8]/65">외국인 연주자 1인 추가 <span className="text-[#C9A96E] font-semibold">+50,000원</span></p>
+              <p className="t7 text-[#F5E6C8]/65 mt-1">최대 1~2인까지 추가 가능 (재즈 3중주부터)</p>
             </div>
           </div>
           <div className="art-deco-frame p-6 md:p-8 bg-[#1A2332]/50 rounded mb-10">
-            <h4 className="font-['Playfair_Display'] text-[#C9A96E] text-base font-semibold mb-1">Additional Instrument Option</h4>
-            <p className="font-sans text-[#F5E6C8]/40 text-xs mb-5 break-keep">기존 연주 구성에 연주자를 추가할 경우의 추가 금액입니다.</p>
-            <div className="grid grid-cols-[1.25fr_1fr_1fr] gap-x-3 pb-3 border-b border-[#C9A96E]/30 font-sans text-[11px] md:text-xs text-[#C9A96E] tracking-wide">
+            <h4 className="t3 en text-[#C9A96E] mb-1">Additional Instrument Option</h4>
+            <p className="t7 text-[#F5E6C8]/65 mb-5 break-keep">기존 연주 구성에 연주자를 추가할 경우의 추가 금액입니다.</p>
+            <div className="t7 grid grid-cols-[1.25fr_1fr_1fr] gap-x-3 pb-3 border-b border-[#C9A96E]/30 text-[#C9A96E]">
               <span>추가 악기</span>
               <span className="text-right">본식 추가 금액</span>
               <span className="text-right">2부 추가 진행 시</span>
@@ -1035,33 +1035,33 @@ export default function Home() {
               { name: '비브라폰 연주자 1인', main: '+400,000', second: '+150,000' },
             ].map((r, i) => (
               <div key={r.name} className={`grid grid-cols-[1.25fr_1fr_1fr] gap-x-3 items-center py-4 ${i === 0 ? 'border-b border-[#C9A96E]/10' : ''}`}>
-                <span className="font-sans text-[13px] md:text-sm text-[#F5E6C8]/80 break-keep">{r.name}</span>
-                <span className="font-['Playfair_Display'] text-right text-sm md:text-lg font-bold text-white whitespace-nowrap">{r.main}<span className="text-[10px] md:text-xs font-normal text-[#F5E6C8]/60">원</span></span>
-                <span className="font-['Playfair_Display'] text-right text-sm md:text-lg font-bold text-[#C9A96E] whitespace-nowrap">{r.second}<span className="text-[10px] md:text-xs font-normal text-[#F5E6C8]/60">원</span></span>
+                <span className="t7 text-[#F5E6C8]/80 break-keep">{r.name}</span>
+                <span className="n3 text-right text-white whitespace-nowrap">{r.main}<span className="text-[#F5E6C8]/65">원</span></span>
+                <span className="n3 text-right text-[#C9A96E] whitespace-nowrap">{r.second}<span className="text-[#F5E6C8]/65">원</span></span>
               </div>
             ))}
-            <p className="font-sans text-[#F5E6C8]/55 text-xs md:text-sm mt-4 pt-4 border-t border-[#C9A96E]/20 text-center break-keep leading-relaxed">
+            <p className="t7 text-[#F5E6C8]/65 mt-4 pt-4 border-t border-[#C9A96E]/20 text-center break-keep">
               두 분의 취향과 예식 분위기에 맞는<br className="sm:hidden" /> 최적의 악기 구성은 상담을 통해<br className="sm:hidden" /> 안내해 드립니다.
             </p>
           </div>
           <div className="text-center mb-10">
             <div className="gold-line-thick w-24 mx-auto mb-8" />
-            <h3 className="font-['Playfair_Display'] text-2xl md:text-3xl font-bold text-white mb-4">피로연 연주 금액안내</h3>
+            <h3 className="t3 text-white mb-4">피로연 연주 금액안내</h3>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded text-center">
-              <p className="font-sans text-[#F5E6C8]/60 text-sm mb-2">2부 피로연 연주 요청 시</p>
-              <p className="font-['Playfair_Display'] text-2xl font-bold text-[#C9A96E]">1인당 50,000<span className="text-sm text-[#F5E6C8]/60">원</span></p>
-              <p className="font-sans text-[#F5E6C8]/40 text-xs mt-1">추가</p>
+              <p className="t7 text-[#F5E6C8]/65 mb-2">2부 피로연 연주 요청 시</p>
+              <p className="n3 text-[#C9A96E]">1인당 50,000<span className="text-[#F5E6C8]/65">원</span></p>
+              <p className="t7 text-[#F5E6C8]/65 mt-1">추가</p>
             </div>
             <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded text-center">
-              <p className="font-sans text-[#F5E6C8]/60 text-sm mb-2">기본 연주 범위</p>
-              <p className="font-sans text-[#F5E6C8]/70 text-sm">사진 촬영 종료 후부터<br />내빈 인사 전까지</p>
+              <p className="t7 text-[#F5E6C8]/65 mb-2">기본 연주 범위</p>
+              <p className="t7 text-[#F5E6C8]/70">사진 촬영 종료 후부터<br />내빈 인사 전까지</p>
             </div>
             <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded text-center">
-              <p className="font-sans text-[#F5E6C8]/60 text-sm mb-2">연장 진행 시</p>
-              <p className="font-['Playfair_Display'] text-2xl font-bold text-[#C9A96E]">1인당 30,000<span className="text-sm text-[#F5E6C8]/60">원</span></p>
-              <p className="font-sans text-[#F5E6C8]/40 text-xs mt-2">내빈인사까지 연주 진행을<br />원하실 경우 추가</p>
+              <p className="t7 text-[#F5E6C8]/65 mb-2">연장 진행 시</p>
+              <p className="n3 text-[#C9A96E]">1인당 30,000<span className="text-[#F5E6C8]/65">원</span></p>
+              <p className="t7 text-[#F5E6C8]/65 mt-2">내빈인사까지 연주 진행을<br />원하실 경우 추가</p>
             </div>
           </div>
         </div>
@@ -1071,8 +1071,8 @@ export default function Home() {
       <section className="py-16 md:py-20" id="contact">
         <div className="max-w-3xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-10">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Quick Menu</p>
-            <h2 className="font-['Playfair_Display'] text-2xl md:text-3xl font-bold text-white mb-4">바로가기</h2>
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Quick Menu</p>
+            <h2 className="t2 text-white mb-4">바로가기</h2>
             <div className="gold-line w-16 mx-auto mt-4" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto stagger-children">
@@ -1086,8 +1086,8 @@ export default function Home() {
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
                 </div>
                 <div className="text-left">
-                  <p className="font-sans text-white text-base font-medium group-hover:text-[#C9A96E] transition-colors duration-300">{m.label}</p>
-                  <p className="font-sans text-[#F5E6C8]/50 text-xs mt-1">{m.desc}</p>
+                  <p className="t6 text-white group-hover:text-[#C9A96E] transition-colors duration-300">{m.label}</p>
+                  <p className="t7 text-[#F5E6C8]/65 mt-1">{m.desc}</p>
                 </div>
               </a>
             ))}
@@ -1099,27 +1099,27 @@ export default function Home() {
       <section className="py-20 md:py-28 bg-[#1A2332]/30" id="qna">
         <div className="max-w-4xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-14">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Q & A</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-4">자주 묻는 질문</h2>
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Q & A</p>
+            <h2 className="t2 text-white mb-4">자주 묻는 질문</h2>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <div className="space-y-4">
             <QnaItem question="예식 당일 펑크가 걱정돼요.">
               <div className="px-6 pb-6">
                 <div className="flex items-start gap-4">
-                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#7ECEC1]/20 flex items-center justify-center font-['Playfair_Display'] text-[#7ECEC1] font-bold text-sm">A</span>
+                  <span className="t7 flex-shrink-0 w-10 h-10 rounded-full bg-[#7ECEC1]/20 flex items-center justify-center text-[#7ECEC1]">A</span>
                   <div>
-                    <p className="font-sans text-white text-sm font-medium mb-3">예식 당일까지 세 단계로 확인합니다.</p>
-                    <div className="space-y-2 font-sans text-[#F5E6C8]/60 text-sm mb-4">
+                    <p className="t7 text-white mb-3">예식 당일까지 세 단계로 확인합니다.</p>
+                    <div className="t7 space-y-2 text-[#F5E6C8]/65 mb-4">
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E]">◆</span> 예식 당일 2시간 전, 연주자 준비 상태 1차 체크</p>
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E]">◆</span> 예식 1시간 전, 현장 도착 여부 2차 확인</p>
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E]">◆</span> 만일의 상황 대비, 예비 연주자 대기</p>
                     </div>
-                    <p className="font-sans text-[#F5E6C8]/50 text-xs mb-4">또한 모든 연주자는 업체와 전속 계약 체결 후 진행되며, 사전 관리 시스템을 통해 철저히 관리됩니다.</p>
+                    <p className="t7 text-[#F5E6C8]/65 mb-4">또한 모든 연주자는 업체와 전속 계약 체결 후 진행되며, 사전 관리 시스템을 통해 철저히 관리됩니다.</p>
                     <div className="bg-[#1A2332]/60 rounded p-4 text-center">
-                      <p className="font-sans text-[#F5E6C8]/60 text-xs mb-1">그 결과, 지금까지</p>
-                      <p className="font-['Playfair_Display'] text-3xl font-bold text-[#C9A96E]">0<span className="text-lg">%</span></p>
-                      <p className="font-sans text-[#F5E6C8]/40 text-xs">NO-SHOW — 펑크율 0% 유지</p>
+                      <p className="t7 text-[#F5E6C8]/65 mb-1">그 결과, 지금까지</p>
+                      <p className="t3 en text-[#C9A96E]">0<span className="t3">%</span></p>
+                      <p className="t7 text-[#F5E6C8]/65">NO-SHOW — 펑크율 0% 유지</p>
                     </div>
                   </div>
                 </div>
@@ -1128,15 +1128,15 @@ export default function Home() {
             <QnaItem question="연주자들은 학생인가요?">
               <div className="px-6 pb-6">
                 <div className="flex items-start gap-4">
-                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#7ECEC1]/20 flex items-center justify-center font-['Playfair_Display'] text-[#7ECEC1] font-bold text-sm">A</span>
+                  <span className="t7 flex-shrink-0 w-10 h-10 rounded-full bg-[#7ECEC1]/20 flex items-center justify-center text-[#7ECEC1]">A</span>
                   <div>
-                    <p className="font-sans text-white text-sm font-medium mb-3">아닙니다.</p>
-                    <div className="space-y-2 font-sans text-[#F5E6C8]/60 text-sm mb-4">
+                    <p className="t7 text-white mb-3">아닙니다.</p>
+                    <div className="t7 space-y-2 text-[#F5E6C8]/65 mb-4">
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E] flex-shrink-0">✓</span><span>명문 실용음대 출신 연주자들로 구성</span></p>
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E] flex-shrink-0">✓</span><span>공연과 재즈클럽에서 활동 중인 현역 연주자만 선별</span></p>
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E] flex-shrink-0">✓</span><span>학생 연주자는 배정하지 않으며, 내부 기준과 오디션을 통과한 연주자만 배정</span></p>
                     </div>
-                    <p className="font-sans text-[#F5E6C8]/50 text-sm mb-4">또한 <span className="text-[#C9A96E] font-medium">100명 이상</span>의 연주자 풀을 보유하고 있어 예식 일정에 맞춰 안정적인 진행이 가능합니다.</p>
+                    <p className="t7 text-[#F5E6C8]/65 mb-4">또한 <span className="text-[#C9A96E] font-medium">100명 이상</span>의 연주자 풀을 보유하고 있어 예식 일정에 맞춰 안정적인 진행이 가능합니다.</p>
                   </div>
                 </div>
               </div>
@@ -1149,28 +1149,28 @@ export default function Home() {
       <section className="py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-4 fade-in-section">
           <div className="text-center mb-14">
-            <p className="font-['Cormorant_Garamond'] text-[#C9A96E] text-sm tracking-[0.3em] uppercase mb-3">Special Event</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-white mb-4">후기 참여 혜택</h2>
+            <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Special Event</p>
+            <h2 className="t2 text-white mb-4">후기 참여 혜택</h2>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="art-deco-frame p-8 bg-[#1A2332]/60 rounded">
               <div className="flex items-center gap-3 mb-4">
-                <span className="font-['Playfair_Display'] text-2xl font-bold text-[#C9A96E]">01</span>
-                <h3 className="font-sans text-white text-base font-medium">숨고 리뷰 이벤트 참여 혜택</h3>
+                <span className="t3 en text-[#C9A96E]">01</span>
+                <h3 className="t4 text-white">숨고 리뷰 이벤트 참여 혜택</h3>
               </div>
-              <ul className="space-y-2 font-sans text-[#F5E6C8]/60 text-sm">
+              <ul className="t7 space-y-2 text-[#F5E6C8]/65">
                 <li className="flex items-start gap-2"><span className="text-[#7ECEC1] mt-0.5">✓</span><span>숨고 리뷰 작성 시 <span className="text-[#C9A96E] font-medium">2만원 할인</span> 혜택</span></li>
                 <li className="flex items-start gap-2"><span className="text-[#7ECEC1] mt-0.5">✓</span><span>결혼 준비에 꼭 필요한 <span className="text-[#C9A96E] font-medium">웨딩 준비 체크리스트</span> 제공</span></li>
               </ul>
             </div>
             <div className="art-deco-frame p-8 bg-[#1A2332]/60 rounded">
               <div className="flex items-center gap-3 mb-4">
-                <span className="font-['Playfair_Display'] text-2xl font-bold text-[#C9A96E]">02</span>
-                <h3 className="font-sans text-white text-base font-medium">블로그 후기 참여 혜택</h3>
+                <span className="t3 en text-[#C9A96E]">02</span>
+                <h3 className="t4 text-white">블로그 후기 참여 혜택</h3>
               </div>
-              <p className="font-sans text-[#F5E6C8]/60 text-sm">블로그 후기 작성 시 <span className="text-[#C9A96E] font-medium">추가 혜택</span>을 제공합니다.</p>
-              <a href="https://blog.naver.com/inusmusics/220652958346" target="_blank" rel="noopener" className="inline-block mt-4 border border-[#C9A96E]/50 hover:border-[#C9A96E] text-[#C9A96E] font-sans text-xs px-5 py-2 rounded transition-all duration-300">
+              <p className="t7 text-[#F5E6C8]/65">블로그 후기 작성 시 <span className="text-[#C9A96E] font-medium">추가 혜택</span>을 제공합니다.</p>
+              <a href="https://blog.naver.com/inusmusics/220652958346" target="_blank" rel="noopener" className="t8 inline-block mt-4 border border-[#C9A96E]/50 hover:border-[#C9A96E] text-[#C9A96E] px-5 py-2 rounded transition-all duration-300">
                 자세히 알아보기
               </a>
             </div>
@@ -1183,15 +1183,15 @@ export default function Home() {
       {/* ============ FOOTER ============ */}
       <footer className="py-12 border-t border-[#C9A96E]/10">
         <div className="max-w-5xl mx-auto px-4 text-center">
-          <p className="font-['Playfair_Display'] text-[#C9A96E] text-xl font-bold tracking-wider mb-3">INUS MUSIC</p>
-          <p className="font-['Cormorant_Garamond'] text-[#F5E6C8]/40 text-sm tracking-wider uppercase mb-6">Premium Jazz Wedding Live</p>
+          <p className="font-display text-[#C9A96E] text-xl font-bold tracking-wider mb-3">INUS MUSIC</p>
+          <p className="t7 text-[#F5E6C8]/65 uppercase mb-6">Premium Jazz Wedding Live</p>
           <div className="gold-line w-12 mx-auto mb-6" />
-          <div className="font-sans text-[#F5E6C8]/40 text-xs leading-relaxed space-y-1 mb-6">
+          <div className="t7 text-[#F5E6C8]/65 space-y-1 mb-6">
             <p>대표자: 신유진 &nbsp;|&nbsp; 사업자번호: 299-90-00178</p>
             <p>사무실 주소: 서울 광진구 자양로 165 4층</p>
             <p>TEL: <a href="tel:02-423-2772" className="hover:text-[#C9A96E] transition-colors duration-300">02-423-2772</a></p>
           </div>
-          <p className="font-sans text-[#F5E6C8]/30 text-xs">© 2015-2026 INUS MUSIC. All rights reserved.</p>
+          <p className="t7 text-[#F5E6C8]/65">© 2015-2026 INUS MUSIC. All rights reserved.</p>
         </div>
       </footer>
 

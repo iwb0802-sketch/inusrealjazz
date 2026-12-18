@@ -8,9 +8,9 @@ import { PRICE_UPDATE_COPY as COPY, won } from "@/data/priceUpdate";
 import PianoCareTag from "@/components/brand/PianoCareTag";
 import { PriceDeltaPending } from "@/components/brand/PriceUpdate";
 
-const SERIF = "'Noto Serif KR', 'Playfair Display', serif";
-const DISPLAY = "'Playfair Display', 'Cormorant Garamond', serif";
-const CORMORANT = "'Cormorant Garamond', 'Playfair Display', serif";
+const SERIF = "var(--font-serif-kr)";
+const DISPLAY = "var(--font-display-en)";
+const CORMORANT = "var(--font-display-en)";
 
 function Lines({ lines }: { lines: readonly (readonly string[])[] }) {
   return (
@@ -49,19 +49,19 @@ export default function HotelPackage({
       {/* 헤더 */}
       <div className={`${revealClass} text-center`}>
         <div aria-hidden className="mx-auto mb-8 h-[2px] w-24" style={{ background: goldLine }} />
-        <p className="text-[11px] tracking-[0.34em] sm:text-xs" style={{ color: accent, fontFamily: DISPLAY }}>
+        <p className="t7" style={{ color: accent }}>
           {D.eyebrow}
         </p>
         <h3
-          className="mt-4 text-[1.6rem] font-bold leading-snug sm:text-3xl"
-          style={{ color: "#fff", fontFamily: SERIF, wordBreak: "keep-all" }}
+          className="t3 mt-4"
+          style={{ color: "#fff", wordBreak: "keep-all" }}
         >
           {D.title}
         </h3>
 
         {/* 흐름: 클래식 본식 → 재즈 피로연 */}
         <div className="mx-auto mt-7 flex max-w-md px-1.5 min-[400px]:px-0 items-center justify-center gap-2 min-[400px]:gap-3 sm:gap-4" aria-hidden>
-          <span className="whitespace-nowrap text-[9px] tracking-[0.08em] min-[400px]:text-[10px] min-[400px]:tracking-[0.18em] sm:text-[11px] sm:tracking-[0.26em]" style={{ color: accent, fontFamily: DISPLAY }}>
+          <span className="t7 whitespace-nowrap min-[400px]:text-[10px] min-[400px]:tracking-[0.18em]" style={{ color: accent }}>
             {D.flow[0]}
           </span>
           <span className="flex min-w-6 flex-1 items-center">
@@ -69,12 +69,12 @@ export default function HotelPackage({
             <span className="mx-1.5 inline-block h-1.5 w-1.5 rotate-45" style={{ background: accent }} />
             <span className="h-px flex-1" style={{ background: `${accent}66` }} />
           </span>
-          <span className="whitespace-nowrap text-[9px] tracking-[0.08em] min-[400px]:text-[10px] min-[400px]:tracking-[0.18em] sm:text-[11px] sm:tracking-[0.26em]" style={{ color: accent, fontFamily: DISPLAY }}>
+          <span className="t7 whitespace-nowrap min-[400px]:text-[10px] min-[400px]:tracking-[0.18em]" style={{ color: accent }}>
             {D.flow[1]}
           </span>
         </div>
 
-        <p className="mx-auto mt-8 max-w-xl text-[14px] leading-[1.95] sm:text-[15px]" style={{ color: sub, wordBreak: "keep-all" }}>
+        <p className="t6 mx-auto mt-8 max-w-xl" style={{ color: sub, wordBreak: "keep-all" }}>
           <Lines lines={D.lead} />
         </p>
         <PianoCareTag accent={accent} sub={sub} className="mt-7" />
@@ -91,18 +91,18 @@ export default function HotelPackage({
           >
             <span aria-hidden className="absolute left-0 right-0 top-0 h-px" style={{ background: goldLine }} />
             <div className="flex flex-1 flex-col px-5 pb-6 pt-7 text-center" style={{ border: `1px solid ${accent}1f` }}>
-              <p className="text-[10px] tracking-[0.3em]" style={{ color: sub, fontFamily: DISPLAY }}>
+              <p className="t7" style={{ color: sub }}>
                 {String(i + 1).padStart(2, "0")}
               </p>
-              <p className="mt-1 text-[1.5rem] font-semibold leading-tight" style={{ color: accent, fontFamily: DISPLAY }}>
+              <p className="t3 mt-1" style={{ color: accent }}>
                 {t.name}
               </p>
 
               <div className="mt-6">
-                <p className="text-[10px] tracking-[0.22em]" style={{ color: sub, fontFamily: DISPLAY }}>
+                <p className="t7" style={{ color: sub }}>
                   CEREMONY · 본식
                 </p>
-                <p className="mt-1.5 text-[15px] font-medium" style={{ color: text, fontFamily: SERIF }}>
+                <p className="t6 mt-1.5" style={{ color: text }}>
                   <span className="whitespace-nowrap">{t.ceremony}</span>
                 </p>
               </div>
@@ -114,17 +114,17 @@ export default function HotelPackage({
               </div>
 
               <div>
-                <p className="text-[10px] tracking-[0.22em]" style={{ color: sub, fontFamily: DISPLAY }}>
+                <p className="t7" style={{ color: sub }}>
                   RECEPTION · 피로연
                 </p>
-                <p className="mt-1.5 text-[15px] font-medium" style={{ color: text, fontFamily: SERIF }}>
+                <p className="t6 mt-1.5" style={{ color: text }}>
                   <span className="whitespace-nowrap">{t.reception}</span>
                 </p>
               </div>
 
-              <p className="mt-7 whitespace-nowrap text-[1.85rem] font-bold leading-none" style={{ color: "#fff", fontFamily: DISPLAY }}>
+              <p className="n2 mt-7 whitespace-nowrap" style={{ color: "#fff" }}>
                 {won(t.price)}
-                <span className="ml-0.5 text-sm font-normal" style={{ color: sub }}>원</span>
+                <span className="ml-0.5" style={{ color: sub }}><span className="won">원</span></span>
               </p>
 
               <PriceDeltaPending accent={accent} text={text} sub={sub} />
@@ -140,17 +140,17 @@ export default function HotelPackage({
         data-hotel-option
       >
         <span aria-hidden className="absolute left-0 right-0 top-0 h-px" style={{ background: goldLine }} />
-        <p className="text-[11px] tracking-[0.3em]" style={{ color: accent, fontFamily: DISPLAY }}>
+        <p className="t7" style={{ color: accent }}>
           {D.option.label.toUpperCase()}
         </p>
-        <p className="mt-3 text-lg font-semibold sm:text-xl" style={{ color: "#fff", fontFamily: SERIF, wordBreak: "keep-all" }}>
+        <p className="t3 mt-3" style={{ color: "#fff", wordBreak: "keep-all" }}>
           {D.option.title}
         </p>
-        <p className="mt-3 whitespace-nowrap text-[1.6rem] font-bold leading-none" style={{ color: accent, fontFamily: DISPLAY }}>
+        <p className="n2 mt-3 whitespace-nowrap" style={{ color: accent }}>
           +{won(D.option.price)}
-          <span className="ml-0.5 text-sm font-normal" style={{ color: sub }}>원</span>
+          <span className="ml-0.5" style={{ color: sub }}><span className="won">원</span></span>
         </p>
-        <p className="mx-auto mt-5 max-w-md text-[13px] leading-[1.9] sm:text-sm" style={{ color: sub, wordBreak: "keep-all" }}>
+        <p className="t7 mx-auto mt-5 max-w-md" style={{ color: sub, wordBreak: "keep-all" }}>
           <Lines lines={D.option.desc} />
         </p>
         <div className="mx-auto mt-5 max-w-xs">
@@ -160,13 +160,13 @@ export default function HotelPackage({
 
       {/* 각주 + 상담 */}
       <div className={`${revealClass} mx-auto mt-8 max-w-2xl text-center`} style={{ transitionDelay: "260ms" }}>
-        <p className="text-[12px] font-medium leading-[1.9]" style={{ color: accent, wordBreak: "keep-all" }}>
+        <p className="t8" style={{ color: accent, wordBreak: "keep-all" }}>
           {D.footnote[0]}
         </p>
-        <p className="mt-1 text-[12px] leading-[1.9]" style={{ color: sub, opacity: 0.85, wordBreak: "keep-all" }}>
+        <p className="t7 mt-1" style={{ color: sub, opacity: 0.85, wordBreak: "keep-all" }}>
           {D.footnote[1]}
         </p>
-        <p className="mt-1 text-[11px] leading-relaxed" style={{ color: sub, opacity: 0.7, wordBreak: "keep-all" }}>
+        <p className="t7 mt-1" style={{ color: sub, opacity: 0.7, wordBreak: "keep-all" }}>
           {COPY.footnote}
         </p>
       </div>

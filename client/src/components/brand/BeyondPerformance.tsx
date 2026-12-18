@@ -6,8 +6,8 @@
 import { Piano, BookOpen, Wrench } from "lucide-react";
 import { BEYOND_PERFORMANCE as D } from "@/data/beyondPerformance";
 
-const SERIF = "'Noto Serif KR', 'Playfair Display', serif";
-const DISPLAY = "'Playfair Display', 'Cormorant Garamond', serif";
+const SERIF = "var(--font-serif-kr)";
+const DISPLAY = "var(--font-display-en)";
 
 function Lines({ lines }: { lines: readonly (readonly string[])[] }) {
   return (
@@ -53,33 +53,33 @@ export default function BeyondPerformance({
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.02fr] lg:gap-16">
         {/* 텍스트: 필요성 → 자체 조율 역량 */}
         <div className={`${revealClass} order-2 lg:order-1`}>
-          <p className="text-[11px] tracking-[0.34em] sm:text-xs" style={{ color: accent, fontFamily: DISPLAY }}>
+          <p className="t7" style={{ color: accent }}>
             {D.eyebrow}
           </p>
           <h2
-            className="mt-4 text-[1.7rem] font-bold leading-snug sm:text-[2rem] lg:text-[2.2rem]"
-            style={{ color: "#fff", fontFamily: SERIF, wordBreak: "keep-all" }}
+            className="t2 mt-4"
+            style={{ color: "#fff", wordBreak: "keep-all" }}
           >
             {D.title}
           </h2>
           <div aria-hidden className="mt-6 h-px w-14" style={{ background: accent }} />
 
           <p
-            className="mt-7 text-[1.2rem] leading-[1.7] sm:text-[1.35rem]"
-            style={{ color: text, fontFamily: SERIF, wordBreak: "keep-all" }}
+            className="t5 mt-7"
+            style={{ color: text, wordBreak: "keep-all" }}
           >
             <Lines lines={D.lead} />
           </p>
 
           {/* 왜 필요한가 */}
-          <div className="mt-6 space-y-3 text-[14px] leading-[1.95] sm:text-[15px]" style={{ color: sub, wordBreak: "keep-all" }}>
+          <div className="t6 mt-6 space-y-3" style={{ color: sub, wordBreak: "keep-all" }}>
             {D.why.map((t) => (
               <p key={t}>{t}</p>
             ))}
           </div>
 
           {/* 자체 조율 역량 */}
-          <p className="mt-5 text-[14px] leading-[1.95] sm:text-[15px]" style={{ color: sub, wordBreak: "keep-all" }}>
+          <p className="n3 mt-5" style={{ color: sub, wordBreak: "keep-all" }}>
             {D.body}
             {D.cost && (
               <>
@@ -103,7 +103,7 @@ export default function BeyondPerformance({
                   >
                     <Icon className="h-[17px] w-[17px]" strokeWidth={1.4} />
                   </span>
-                  <span className="text-[14px] font-medium sm:text-[15px]" style={{ color: text, wordBreak: "keep-all" }}>
+                  <span className="t6" style={{ color: text, wordBreak: "keep-all" }}>
                     {p}
                   </span>
                 </li>
@@ -125,7 +125,7 @@ export default function BeyondPerformance({
             />
             <span aria-hidden className="pointer-events-none absolute inset-2.5" style={{ border: `1px solid ${accent}55` }} />
           </div>
-          <figcaption className="mt-3 text-center text-[11px] tracking-[0.04em] lg:text-right" style={{ color: sub, opacity: 0.75 }}>
+          <figcaption className="t7 mt-3 text-center lg:text-right" style={{ color: sub, opacity: 0.75 }}>
             {D.caption}
           </figcaption>
         </figure>
@@ -138,17 +138,17 @@ export default function BeyondPerformance({
         data-piano-care
       >
         <span aria-hidden className="absolute left-0 right-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }} />
-        <p className="text-[11px] tracking-[0.34em] sm:text-xs" style={{ color: accent, fontFamily: DISPLAY }}>
+        <p className="t7" style={{ color: accent }}>
           {D.care.eyebrow}
         </p>
         <h3
-          className="mx-auto mt-4 max-w-md text-[1.3rem] font-semibold leading-snug sm:text-[1.55rem]"
-          style={{ color: "#fff", fontFamily: SERIF, wordBreak: "keep-all", textWrap: "balance" }}
+          className="t3 mx-auto mt-4 max-w-md"
+          style={{ color: "#fff", wordBreak: "keep-all", textWrap: "balance" }}
         >
           {D.care.titleByVariant[variant]}
         </h3>
         <p
-          className="mx-auto mt-5 max-w-xl text-[14px] leading-[1.95] sm:text-[15px]"
+          className="t6 mx-auto mt-5 max-w-xl"
           style={{ color: sub, wordBreak: "keep-all", textWrap: "balance" }}
         >
           {D.care.lead}
@@ -166,7 +166,7 @@ export default function BeyondPerformance({
               style={{ borderBottom: `1px solid ${accent}33` }}
             >
               <span aria-hidden className="inline-block h-1 w-1 shrink-0 rotate-45" style={{ background: accent }} />
-              <span className="text-[14px] font-medium sm:text-[15px]" style={{ color: text, fontFamily: SERIF, wordBreak: "keep-all" }}>
+              <span className="t6" style={{ color: text, wordBreak: "keep-all" }}>
                 {pr.name}
                 {pr.detail && <span className="ml-1.5 font-normal" style={{ color: sub }}>{pr.detail}</span>}
               </span>
@@ -175,7 +175,7 @@ export default function BeyondPerformance({
         </ul>
 
         {/* 제공 조건 */}
-        <div className="mx-auto mt-6 flex max-w-xl flex-col items-center gap-1.5 text-[12.5px] leading-relaxed sm:flex-row sm:justify-center sm:gap-6 sm:text-[13px]" style={{ color: sub, wordBreak: "keep-all" }}>
+        <div className="t7 mx-auto mt-6 flex max-w-xl flex-col items-center gap-1.5 sm:flex-row sm:justify-center sm:gap-6" style={{ color: sub, wordBreak: "keep-all" }}>
           {D.care.conditions.map((c) => (
             <span key={c} className="flex items-center gap-2">
               <span aria-hidden className="h-px w-3 shrink-0" style={{ background: accent }} />
@@ -192,10 +192,10 @@ export default function BeyondPerformance({
           <span className="mx-2 inline-block h-1.5 w-1.5 rotate-45" style={{ background: accent }} />
           <span className="h-px flex-1" style={{ background: `${accent}66` }} />
         </div>
-        <blockquote className="text-[14px] leading-[2] sm:text-[15px]" style={{ color: text, fontFamily: SERIF, wordBreak: "keep-all" }}>
+        <blockquote className="t6" style={{ color: text, wordBreak: "keep-all" }}>
           <Lines lines={D.quote} />
         </blockquote>
-        <p className="mt-7 text-[11.5px] leading-[1.8] sm:text-xs" style={{ color: sub, opacity: 0.8, wordBreak: "keep-all" }}>
+        <p className="t7 mt-7" style={{ color: sub, opacity: 0.8, wordBreak: "keep-all" }}>
           {D.note}
         </p>
       </div>

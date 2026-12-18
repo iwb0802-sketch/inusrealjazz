@@ -4,7 +4,7 @@
  */
 import { PIANO_CARE_TAG as T } from "@/data/beyondPerformance";
 
-const DISPLAY = "'Playfair Display', 'Cormorant Garamond', serif";
+const DISPLAY = "var(--font-display-en)";
 
 export default function PianoCareTag({
   accent,
@@ -22,10 +22,10 @@ export default function PianoCareTag({
         <span className="mx-2 inline-block h-1 w-1 rotate-45" style={{ background: accent }} />
         <span className="h-px flex-1" style={{ background: `${accent}55` }} />
       </div>
-      <p className="text-[10px] tracking-[0.26em]" style={{ color: accent, fontFamily: DISPLAY }}>
+      <p className="t7" style={{ color: accent }}>
         {T.label}
       </p>
-      <p className="mt-1.5 text-[11.5px] leading-snug" style={{ color: sub, wordBreak: "keep-all" }}>
+      <p className="t7 mt-1.5" style={{ color: sub, wordBreak: "keep-all" }}>
         {T.text}
       </p>
     </div>
