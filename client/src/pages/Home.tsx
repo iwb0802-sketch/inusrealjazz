@@ -17,6 +17,7 @@ import { PriceNotice, PriceDelta } from "@/components/brand/PriceUpdate";
 import HotelPackage from "@/components/brand/HotelPackage";
 import { JAZZ_UPDATE, byKey } from "@/data/priceUpdate";
 import VenueVideoGallery, { type VenueVideo, type VenueVideoTheme } from "@/components/VenueVideoGallery";
+import BrandLogo from "@/components/brand/BrandLogo";
 const PU_JAZZ = { accent: "#C9A96E", text: "#FFFFFF", sub: "rgba(240,239,233,0.70)", serif: "var(--font-display-en)" };
 const jazzNext = (k: string) => byKey(JAZZ_UPDATE, k)!;
 
@@ -264,8 +265,7 @@ export default function Home() {
       >
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <a href="#hero" className="flex items-center gap-2" onClick={(e) => { e.preventDefault(); scrollTo('#hero'); }}>
-            <span className="font-display text-[#5BBCB4] text-xl md:text-2xl font-bold tracking-wider">INUSMUSIC</span>
-            <span className="lbl hidden sm:inline text-[#F0EFE9]/65 uppercase">Jazz Wedding</span>
+            <BrandLogo service="Jazz Wedding" hideServiceOnMobile onPhoto />
           </a>
 
           {/* 데스크탑 네비게이션 */}
