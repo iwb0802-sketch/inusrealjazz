@@ -14,10 +14,10 @@
   --color-navy-light: #122240;
   --color-navy-surface: #1A2332;
   --color-gold: #C9A96E;
-  --color-gold-light: #E8D5A8;
+  --color-gold-light: #C9A96E;
   --color-gold-dark: #8B7340;
-  --color-champagne: #F5E6C8;
-  --color-mint: #7ECEC1;
+  --color-champagne: #F0EFE9;
+  --color-mint: #5BBCB4;
   --color-mint-dark: #5BA89C;
   --color-cream: #FDF8F0;
   --color-dark-text: #2D2D2D;
@@ -63,15 +63,15 @@
 :root {
   --radius: 0.5rem;
   --background: #0A1628;
-  --foreground: #F5E6C8;
+  --foreground: #F0EFE9;
   --card: #1A2332;
-  --card-foreground: #F5E6C8;
+  --card-foreground: #F0EFE9;
   --popover: #1A2332;
-  --popover-foreground: #F5E6C8;
+  --popover-foreground: #F0EFE9;
   --primary: #C9A96E;
   --primary-foreground: #0A1628;
   --secondary: #122240;
-  --secondary-foreground: #F5E6C8;
+  --secondary-foreground: #F0EFE9;
   --muted: #1A2332;
   --muted-foreground: rgba(245, 230, 200, 0.5);
   --accent: #C9A96E;
@@ -82,11 +82,11 @@
   --input: rgba(201, 169, 110, 0.2);
   --ring: #C9A96E;
   --sidebar: #1A2332;
-  --sidebar-foreground: #F5E6C8;
+  --sidebar-foreground: #F0EFE9;
   --sidebar-primary: #C9A96E;
   --sidebar-primary-foreground: #0A1628;
   --sidebar-accent: #122240;
-  --sidebar-accent-foreground: #F5E6C8;
+  --sidebar-accent-foreground: #F0EFE9;
   --sidebar-border: rgba(201, 169, 110, 0.2);
   --sidebar-ring: #C9A96E;
 }
@@ -149,11 +149,11 @@ html {
 /* Gold decorative line */
 .gold-line {
   height: 1px;
-  background: linear-gradient(90deg, transparent, #C9A96E, transparent);
+  background: rgba(240,239,233,0.10);
 }
 .gold-line-thick {
   height: 2px;
-  background: linear-gradient(90deg, transparent, #C9A96E, transparent);
+  background: rgba(240,239,233,0.10);
 }
 
 /* Art deco frame border */
@@ -199,7 +199,7 @@ html {
 
 /* Gold glow hover */
 .gold-glow:hover {
-  box-shadow: 0 0 20px rgba(201, 169, 110, 0.3);
+  border-color: #5BBCB4;
 }
 
 /* Button active press */
@@ -232,8 +232,8 @@ button:active, a:active {
 
 /* Price card highlight */
 .price-highlight {
-  background: linear-gradient(135deg, rgba(201, 169, 110, 0.1), rgba(126, 206, 193, 0.05));
-  border: 1px solid rgba(201, 169, 110, 0.4);
+  background: #16171C;
+  border: 1px solid rgba(240,239,233,0.10);
 }
 
 /* Floating CTA */
@@ -337,9 +337,9 @@ button:active, a:active {
 
 /* 햄버거 메뉴 버튼 펄스 애니메이션 */
 @keyframes menuBtnPulse {
-  0% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.4); }
-  70% { box-shadow: 0 0 0 10px rgba(201, 169, 110, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(240,239,233,0.25); }
+  70% { box-shadow: 0 0 0 10px rgba(240,239,233,0); }
+  100% { box-shadow: 0 0 0 0 rgba(240,239,233,0); }
 }
 .menu-btn-pulse {
   animation: menuBtnPulse 2s ease-out 3;
@@ -359,4 +359,5 @@ button:active, a:active {
 .svc-page h1, .svc-page h2, .svc-page h3, .svc-page h4 { text-wrap: balance; }
 
 /* 타이포그래피 통일 — 반드시 맨 끝 */
+@import "./brand-tokens.css";
 @import "./typography.css";

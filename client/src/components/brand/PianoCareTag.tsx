@@ -8,7 +8,7 @@ const DISPLAY = "var(--font-display-en)";
 
 export default function PianoCareTag({
   accent,
-  sub = "rgba(245,239,230,0.6)",
+  sub = "rgba(240,239,233,0.70)",
   className = "",
 }: {
   accent: string;
@@ -18,9 +18,9 @@ export default function PianoCareTag({
   return (
     <div className={`mx-auto max-w-[240px] text-center ${className}`} data-piano-care-tag>
       <div aria-hidden className="mx-auto mb-3 flex w-16 items-center">
-        <span className="h-px flex-1" style={{ background: `${accent}55` }} />
+        <span className="h-px flex-1" style={{ background: "rgba(240,239,233,0.10)" }} />
         <span className="mx-2 inline-block h-1 w-1 rotate-45" style={{ background: accent }} />
-        <span className="h-px flex-1" style={{ background: `${accent}55` }} />
+        <span className="h-px flex-1" style={{ background: "rgba(240,239,233,0.10)" }} />
       </div>
       <p className="t7" style={{ color: accent }}>
         {T.label}

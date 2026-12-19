@@ -31,8 +31,8 @@ const ICONS = [Piano, BookOpen, Wrench];
 export default function BeyondPerformance({
   accent,
   variant,
-  text = "#F5EFE6",
-  sub = "rgba(245,239,230,0.66)",
+  text = "#F0EFE9",
+  sub = "rgba(240,239,233,0.70)",
   revealClass = "",
   className = "",
 }: {
@@ -91,14 +91,14 @@ export default function BeyondPerformance({
             )}
           </p>
 
-          <ul className="mt-7" style={{ borderTop: `1px solid ${accent}33` }}>
+          <ul className="mt-7" style={{ borderTop: "1px solid rgba(240,239,233,0.10)" }}>
             {D.points.map((p, i) => {
               const Icon = ICONS[i];
               return (
-                <li key={p} className="flex items-center gap-4 py-3.5" style={{ borderBottom: `1px solid ${accent}33` }}>
+                <li key={p} className="flex items-center gap-4 py-3.5" style={{ borderBottom: "1px solid rgba(240,239,233,0.10)" }}>
                   <span
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-                    style={{ border: `1px solid ${accent}66`, color: accent }}
+                    style={{ border: "1px solid rgba(240,239,233,0.10)", color: accent }}
                     aria-hidden
                   >
                     <Icon className="h-[17px] w-[17px]" strokeWidth={1.4} />
@@ -124,7 +124,7 @@ export default function BeyondPerformance({
               decoding="async"
               className="block h-auto w-full object-contain"
             />
-            <span aria-hidden className="pointer-events-none absolute inset-2.5" style={{ border: `1px solid ${accent}55` }} />
+            <span aria-hidden className="pointer-events-none absolute inset-2.5" style={{ border: "1px solid rgba(240,239,233,0.10)" }} />
           </div>
           <figcaption className="t7 mt-3 text-center lg:text-right" style={{ color: sub, opacity: 0.75, wordBreak: "keep-all" }}>
             <span className="block sm:inline">{D.captionParts[0]}</span>
@@ -137,10 +137,10 @@ export default function BeyondPerformance({
       {/* PREMIUM PIANO CARE — 프리미엄 예약 고객 케어 (상세 안내는 여기에만 둔다) */}
       <div
         className={`${revealClass} relative mt-14 px-5 py-10 text-center sm:px-10 sm:py-12 md:mt-16`}
-        style={{ border: `1px solid ${accent}4d`, background: `linear-gradient(180deg, ${accent}14 0%, ${accent}05 100%)` }}
+        style={{ border: "1px solid rgba(240,239,233,0.10)", background: "#16171C" }}
         data-piano-care
       >
-        <span aria-hidden className="absolute left-0 right-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }} />
+        <span aria-hidden className="absolute left-0 right-0 top-0 h-px" style={{ background: "rgba(240,239,233,0.10)" }} />
         <p className="t7" style={{ color: accent }}>
           {D.care.eyebrow}
         </p>
@@ -160,13 +160,13 @@ export default function BeyondPerformance({
         {/* 대상 상품 */}
         <ul
           className={`mx-auto mt-8 grid max-w-xl grid-cols-1 gap-x-8 ${multi ? "sm:grid-cols-2" : ""}`}
-          style={{ borderTop: `1px solid ${accent}33` }}
+          style={{ borderTop: "1px solid rgba(240,239,233,0.10)" }}
         >
           {products.map((pr, i) => (
             <li
               key={`${pr.name}${pr.detail}${i}`}
               className="flex items-center justify-center gap-3 py-3.5"
-              style={{ borderBottom: `1px solid ${accent}33` }}
+              style={{ borderBottom: "1px solid rgba(240,239,233,0.10)" }}
             >
               <span aria-hidden className="inline-block h-1 w-1 shrink-0 rotate-45" style={{ background: accent }} />
               <span className="t6" style={{ color: text, wordBreak: "keep-all" }}>
@@ -191,9 +191,9 @@ export default function BeyondPerformance({
       {/* 맺음말 + 각주 */}
       <div className={`${revealClass} mx-auto mt-12 max-w-xl text-center`}>
         <div aria-hidden className="mx-auto mb-6 flex w-24 items-center">
-          <span className="h-px flex-1" style={{ background: `${accent}66` }} />
+          <span className="h-px flex-1" style={{ background: "rgba(240,239,233,0.10)" }} />
           <span className="mx-2 inline-block h-1.5 w-1.5 rotate-45" style={{ background: accent }} />
-          <span className="h-px flex-1" style={{ background: `${accent}66` }} />
+          <span className="h-px flex-1" style={{ background: "rgba(240,239,233,0.10)" }} />
         </div>
         <blockquote className="t6" style={{ color: text, wordBreak: "keep-all" }}>
           <Lines lines={D.quote} />

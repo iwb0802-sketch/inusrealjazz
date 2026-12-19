@@ -31,8 +31,8 @@ function Lines({ lines }: { lines: readonly (readonly string[])[] }) {
 
 export default function HotelPackage({
   accent,
-  text = "#F5EFE6",
-  sub = "rgba(245,239,230,0.6)",
+  text = "#F0EFE9",
+  sub = "rgba(240,239,233,0.70)",
   revealClass = "",
   className = "",
 }: {
@@ -43,7 +43,7 @@ export default function HotelPackage({
   revealClass?: string;
   className?: string;
 }) {
-  const goldLine = `linear-gradient(90deg, transparent, ${accent}, transparent)`;
+  const goldLine = "rgba(240,239,233,0.10)";
   return (
     <div className={`mx-auto w-full max-w-5xl ${className}`} data-hotel-package>
       {/* 헤더 */}
@@ -65,9 +65,9 @@ export default function HotelPackage({
             {D.flow[0]}
           </span>
           <span className="flex min-w-6 flex-1 items-center">
-            <span className="h-px flex-1" style={{ background: `${accent}66` }} />
+            <span className="h-px flex-1" style={{ background: "rgba(240,239,233,0.10)" }} />
             <span className="mx-1.5 inline-block h-1.5 w-1.5 rotate-45" style={{ background: accent }} />
-            <span className="h-px flex-1" style={{ background: `${accent}66` }} />
+            <span className="h-px flex-1" style={{ background: "rgba(240,239,233,0.10)" }} />
           </span>
           <span className="t7 whitespace-nowrap min-[400px]:text-[10px] min-[400px]:tracking-[0.18em]" style={{ color: accent }}>
             {D.flow[1]}
@@ -86,11 +86,11 @@ export default function HotelPackage({
           <div
             key={t.key}
             className="relative flex flex-col p-1.5"
-            style={{ border: `1px solid ${accent}40`, background: `linear-gradient(180deg, ${accent}14 0%, ${accent}05 100%)` }}
+            style={{ border: "1px solid rgba(201,169,110,0.40)", background: "#16171C" }}
             data-hotel-tier={t.key}
           >
             <span aria-hidden className="absolute left-0 right-0 top-0 h-px" style={{ background: goldLine }} />
-            <div className="flex flex-1 flex-col px-5 pb-6 pt-7 text-center" style={{ border: `1px solid ${accent}1f` }}>
+            <div className="flex flex-1 flex-col px-5 pb-6 pt-7 text-center" style={{ border: "1px solid rgba(240,239,233,0.10)" }}>
               <p className="t7" style={{ color: sub }}>
                 {String(i + 1).padStart(2, "0")}
               </p>
@@ -108,9 +108,9 @@ export default function HotelPackage({
               </div>
 
               <div aria-hidden className="mx-auto my-4 flex w-full max-w-[120px] items-center">
-                <span className="h-px flex-1" style={{ background: `${accent}55` }} />
+                <span className="h-px flex-1" style={{ background: "rgba(240,239,233,0.10)" }} />
                 <span className="mx-2 inline-block h-1 w-1 rotate-45" style={{ background: accent }} />
-                <span className="h-px flex-1" style={{ background: `${accent}55` }} />
+                <span className="h-px flex-1" style={{ background: "rgba(240,239,233,0.10)" }} />
               </div>
 
               <div>
@@ -136,7 +136,7 @@ export default function HotelPackage({
       {/* 재즈 싱어 옵션 */}
       <div
         className={`${revealClass} relative mx-auto mt-6 max-w-3xl px-6 py-8 text-center sm:px-10`}
-        style={{ border: `1px solid ${accent}40`, background: `${accent}0a`, transitionDelay: "200ms" }}
+        style={{ border: "1px solid rgba(240,239,233,0.10)", background: "#16171C", transitionDelay: "200ms" }}
         data-hotel-option
       >
         <span aria-hidden className="absolute left-0 right-0 top-0 h-px" style={{ background: goldLine }} />

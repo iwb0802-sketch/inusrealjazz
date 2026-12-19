@@ -14,7 +14,7 @@ const NaverBlogIcon = () => (
     <path
       d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"
       fill="none"
-      stroke="rgba(201,169,110,0.8)"
+      stroke="rgba(91,188,180,0.8)"
       strokeWidth="1.8"
       strokeLinejoin="round"
     />
@@ -115,20 +115,20 @@ export default function FloatingButtons() {
           href="https://www.youtube.com/playlist?list=PL1QdKg932DWLkqIf_-IO0qwHaWp2z7pd1"
           target="_blank"
           rel="noopener noreferrer"
-          className={`relative ${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-2.5 min-[480px]:px-5 py-3 bg-[#0A1628] border border-[#C9A96E]/40 border-r-0 text-[#F5E6C8]/80 hover:text-[#F5E6C8] hover:bg-[#122240] hover:border-[#C9A96E]/70 transition-all duration-300 shadow-xl shadow-black/40 group shrink-0`}
+          className={`relative ${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-2.5 min-[480px]:px-5 py-3 bg-[#0A1628] border border-[rgba(240,239,233,0.10)] border-r-0 text-[#F0EFE9]/80 hover:text-[#F0EFE9] hover:bg-[#122240] hover:border-[#5BBCB4]/70 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.25)]  group shrink-0`}
           style={{ borderRadius: '4px 0 0 4px' }}
           onPointerEnter={live.dismiss}
           onClick={live.dismiss}
         >
           {live.on && <LiveGlowLayer rgb="201,169,110" />}
-          <Play className="max-[479px]:hidden w-3.5 h-3.5 text-[#C9A96E] transition-transform duration-300 flex-shrink-0 group-hover:scale-110" strokeWidth={2} />
+          <Play className="max-[479px]:hidden w-3.5 h-3.5 text-[#5BBCB4] transition-transform duration-300 flex-shrink-0 group-hover:scale-110" strokeWidth={2} />
           <span className="b4 whitespace-nowrap">
             실황영상보기
           </span>
         </a>
 
         {/* 가운데: SNS 아이콘 */}
-        <div className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center bg-[#0A1628] border border-[#C9A96E]/40 shadow-xl shadow-black/40 shrink-0`}>
+        <div className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center bg-[#0A1628] border border-[rgba(240,239,233,0.10)] shadow-[0_8px_24px_rgba(0,0,0,0.25)]  shrink-0`}>
           {snsLinks.map((sns, i) => (
             <a
               key={sns.label}
@@ -136,8 +136,8 @@ export default function FloatingButtons() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={sns.label}
-              className={`flex items-center justify-center w-8 min-[480px]:w-10 h-full text-[#C9A96E]/60 hover:text-[#C9A96E] hover:bg-[#122240] transition-all duration-200 active:scale-95 ${
-                i < snsLinks.length - 1 ? "border-r border-[#C9A96E]/20" : ""
+              className={`flex items-center justify-center w-8 min-[480px]:w-10 h-full text-[#5BBCB4]/60 hover:text-[#5BBCB4] hover:bg-[#122240] transition-all duration-200 active:scale-95 ${
+                i < snsLinks.length - 1 ? "border-r border-[rgba(240,239,233,0.10)]" : ""
               }`}
             >
               {sns.isLucide
@@ -153,7 +153,7 @@ export default function FloatingButtons() {
           href="https://pf.kakao.com/_wxovaM/chat"
           target="_blank"
           rel="noopener noreferrer"
-          className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-2.5 min-[480px]:px-5 py-3 bg-[#C9A96E] text-[#0A1628] hover:bg-[#E8D5A8] border border-[#C9A96E] transition-all duration-300 shadow-xl shadow-[#C9A96E]/20 group shrink-0 font-medium`}
+          className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-2.5 min-[480px]:px-5 py-3 bg-[#5BBCB4]  hover:bg-[#5BBCB4]/85 border border-[#5BBCB4] transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.25)]  group shrink-0 font-medium text-[#0D0E12]`}
           style={{ borderRadius: '0 4px 4px 0' }}
         >
           <MessageCircle className="max-[479px]:hidden w-3.5 h-3.5 group-hover:scale-110 transition-transform duration-300 flex-shrink-0" strokeWidth={2} />

@@ -1,6 +1,6 @@
 /**
  * 재즈 페이지 오른쪽 사이드 퀵 네비게이션
- * Design: Midnight Jazz Lounge — Deep Navy (#0A1628) + Gold (#C9A96E) + Mint (#7ECEC1)
+ * Design: Midnight Jazz Lounge — Deep Navy (#0A1628) + Gold (#C9A96E) + Mint (#5BBCB4)
  * - 평소: 오른쪽에 얇은 세로 탭 (반투명)
  * - 클릭: 왼쪽으로 슬라이드하며 메뉴 항목 펼침
  * - 현재 섹션 자동 하이라이트 (IntersectionObserver)
@@ -112,15 +112,15 @@ export default function QuickNav() {
         }`}
         style={{ fontFamily: "var(--font-serif-kr)" }}
       >
-        <div className="bg-[#0A1628]/95 backdrop-blur-md border border-[#C9A96E]/20 border-r-0 shadow-2xl shadow-black/50 py-2">
+        <div className="bg-[#0A1628]/95  border border-[rgba(240,239,233,0.10)] border-r-0 shadow-[0_8px_24px_rgba(0,0,0,0.25)]  py-2">
           {menuItems.map((item) => (
             <button
               key={item.id}
               onClick={() => scrollTo(item.id)}
               className={`t8 w-full text-left px-4 py-2.5 transition-all duration-200 whitespace-nowrap ${
                   activeId === item.id
-                    ? "text-[#7ECEC1] bg-[#7ECEC1]/10 border-l-2 border-[#7ECEC1]"
-                    : "text-[#f0ece4]/65 hover:text-[#C9A96E] hover:bg-[#C9A96E]/8"
+                    ? "text-[#5BBCB4] bg-[#5BBCB4]/10 border-l-2 border-[#5BBCB4]"
+                    : "text-[#f0ece4]/65 hover:text-[#5BBCB4] hover:bg-[#5BBCB4]/10"
                 }`}
             >
               {item.label}
@@ -133,20 +133,20 @@ export default function QuickNav() {
       <button
         onClick={() => setOpen((v) => !v)}
         className={`flex flex-col items-center justify-center gap-1 px-1.5 py-5
-          bg-[#0A1628]/70 backdrop-blur-sm border border-[#C9A96E]/20
-          hover:bg-[#0A1628]/90 hover:border-[#C9A96E]/40
-          transition-all duration-300 shadow-lg shadow-black/40 group
+          bg-[#0A1628]/70  border border-[rgba(240,239,233,0.10)]
+          hover:bg-[#0A1628]/90 hover:border-[#5BBCB4]/40
+          transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.25)]  group
           ${open ? "border-l-0" : ""}`}
         style={{ borderRadius: open ? "0 4px 4px 0" : "4px 0 0 4px" }}
         aria-label="퀵 메뉴"
       >
         {open ? (
-          <ChevronRight className="w-3 h-3 text-[#C9A96E]/70 group-hover:text-[#C9A96E] transition-colors" strokeWidth={1.5} />
+          <ChevronRight className="w-3 h-3 text-[#5BBCB4]/70 group-hover:text-[#5BBCB4] transition-colors" strokeWidth={1.5} />
         ) : (
           <>
-            <ChevronLeft className="w-3 h-3 text-[#C9A96E]/70 group-hover:text-[#C9A96E] transition-colors" strokeWidth={1.5} />
+            <ChevronLeft className="w-3 h-3 text-[#5BBCB4]/70 group-hover:text-[#5BBCB4] transition-colors" strokeWidth={1.5} />
             <span
-              className="t7 text-[#C9A96E]/60 group-hover:text-[#C9A96E]/90 transition-colors"
+              className="t7 text-[#5BBCB4]/60 group-hover:text-[#5BBCB4]/90 transition-colors"
               style={{
                 writingMode: "vertical-rl", textOrientation: "mixed",
               }}
