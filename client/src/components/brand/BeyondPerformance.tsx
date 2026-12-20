@@ -112,25 +112,38 @@ export default function BeyondPerformance({
           </ul>
         </div>
 
-        {/* 이미지 */}
+        {/* 담당자 프로필: 이미지 + 이름·직함·이력 */}
         <figure className={`${revealClass} order-1 px-2 sm:px-0 lg:order-2`} style={{ transitionDelay: "120ms" }}>
-          <div className="relative mx-auto max-w-[560px]">
-            <img
-              src="/images/piano-care-profile.webp"
-              alt={D.imageAlt}
-              width={714}
-              height={488}
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full object-contain"
-            />
-            <span aria-hidden className="pointer-events-none absolute inset-2.5" style={{ border: "1px solid rgba(240,239,233,0.10)" }} />
+          <div className="mx-auto max-w-[400px]">
+            <div className="relative overflow-hidden" style={{ background: "#0B0B0E" }}>
+              <img
+                src="/images/piano-care-profile-v2.webp"
+                alt={D.imageAlt}
+                width={800}
+                height={1000}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full object-cover"
+                style={{ aspectRatio: "4 / 5" }}
+              />
+              <span aria-hidden className="pointer-events-none absolute inset-2.5" style={{ border: "1px solid rgba(240,239,233,0.10)" }} />
+            </div>
+            <figcaption className="mt-5 text-left" style={{ wordBreak: "keep-all" }} data-profile>
+              <p className="t5 flex flex-wrap items-baseline gap-x-2.5" style={{ color: "#fff" }}>
+                <span className="font-semibold">{D.profile.name}</span>
+                <span aria-hidden className="h-3 w-px self-center" style={{ background: accent }} />
+                <span className="font-medium" style={{ color: accent }}>{D.profile.role}</span>
+              </p>
+              <ul className="t7 mt-3.5 space-y-1.5" style={{ color: sub }}>
+                {D.profile.career.map((c) => (
+                  <li key={c} className="flex items-start gap-2.5">
+                    <span aria-hidden className="mt-[0.62em] h-px w-2.5 shrink-0" style={{ background: accent }} />
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
+            </figcaption>
           </div>
-          <figcaption className="t7 mt-3 text-center lg:text-right" style={{ color: sub, opacity: 0.75, wordBreak: "keep-all" }}>
-            <span className="block sm:inline">{D.captionParts[0]}</span>
-            <span aria-hidden className="hidden sm:inline"> · </span>
-            <span className="block sm:inline">{D.captionParts[1]}</span>
-          </figcaption>
         </figure>
       </div>
 

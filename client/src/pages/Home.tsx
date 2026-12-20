@@ -18,6 +18,7 @@ import HotelPackage from "@/components/brand/HotelPackage";
 import { JAZZ_UPDATE, byKey } from "@/data/priceUpdate";
 import VenueVideoGallery, { type VenueVideo, type VenueVideoTheme } from "@/components/VenueVideoGallery";
 import BrandLogo from "@/components/brand/BrandLogo";
+import { NB } from "@/components/NB";
 const PU_JAZZ = { accent: "#C9A96E", text: "#FFFFFF", sub: "rgba(240,239,233,0.70)", serif: "var(--font-display-en)" };
 const jazzNext = (k: string) => byKey(JAZZ_UPDATE, k)!;
 
@@ -681,7 +682,7 @@ export default function Home() {
               <div key={s.num} className="art-deco-frame p-5 text-center bg-[#1A2332]/50 rounded">
                 <p className="t3 en text-[#C9A96E] mb-2">{s.num}</p>
                 <p className="t7 text-[#F0EFE9] mb-1">{s.title}</p>
-                <p className="t7 text-[#F0EFE9]/65">{s.desc}</p>
+                <p className="t7 text-[#F0EFE9]/65"><NB>{s.desc}</NB></p>
               </div>
             ))}
           </div>
@@ -692,22 +693,22 @@ export default function Home() {
                 { num: '02', title: '계약', desc: '일정 확정과 계약' },
                 { num: '03', title: '선곡', desc: '곡 리스트 확정과 선곡 상담' },
               ].map((s) => (
-                <div key={s.num} className="art-deco-frame p-4 text-center bg-[#1A2332]/50 rounded">
+                <div key={s.num} className="art-deco-frame p-3 min-[400px]:p-4 text-center bg-[#1A2332]/50 rounded">
                   <p className="t3 en text-[#C9A96E] mb-1">{s.num}</p>
                   <p className="t8 text-[#F0EFE9] mb-0.5">{s.title}</p>
-                  <p className="t7 text-[#F0EFE9]/65">{s.desc}</p>
+                  <p className="t7 text-[#F0EFE9]/65"><NB>{s.desc}</NB></p>
                 </div>
               ))}
             </div>
-            <div className="grid grid-cols-2 gap-3 max-w-[66%] mx-auto">
+            <div className="grid grid-cols-2 gap-3 max-w-[66%] max-[399px]:max-w-full mx-auto">
               {[
                 { num: '04', title: '최종 확인', desc: '예식 4~5일 전 안심전화로 곡과 진행 확인' },
                 { num: '05', title: '예식 진행', desc: '예식 50분 전 도착, 리허설 후 연주' },
               ].map((s) => (
-                <div key={s.num} className="art-deco-frame p-4 text-center bg-[#1A2332]/50 rounded">
+                <div key={s.num} className="art-deco-frame p-3 min-[400px]:p-4 text-center bg-[#1A2332]/50 rounded">
                   <p className="t3 en text-[#C9A96E] mb-1">{s.num}</p>
                   <p className="t8 text-[#F0EFE9] mb-0.5">{s.title}</p>
-                  <p className="t7 text-[#F0EFE9]/65">{s.desc}</p>
+                  <p className="t7 text-[#F0EFE9]/65"><NB>{s.desc}</NB></p>
                 </div>
               ))}
             </div>
@@ -779,7 +780,7 @@ export default function Home() {
           <div className="space-y-4">
             <Accordion title="재즈 곡 리스트" icon={<svg className="w-5 h-5 text-[#5BBCB4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>}>
               <div className="px-4 pb-6 overflow-x-auto">
-                <table className="t6 w-full text-left">
+                <table className="t6 w-full min-w-[46rem] md:min-w-0 text-left">
                   <thead>
                     <tr className="border-b border-[rgba(240,239,233,0.10)]">
                       <th className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">식순</th>
@@ -790,11 +791,11 @@ export default function Home() {
                     </tr>
                   </thead>
                   <tbody className="text-[#F0EFE9]/60">
-                    <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">화촉점화</td><td className="t7 py-3 px-3">Lucky Southern, Meditation, Desafinado, Blue Bossa, Autumn Leaves, Wave</td><td className="t7 py-3 px-3">I Will(러브어페어), I Will Wait For You(쉘부르의 우산), 하울의 움직이는 성</td><td className="t7 py-3 px-3">You Are The Sunshine Of My Life, 가을이 오면, 청혼, Je Te Veux, Love Me Tender</td><td className="t7 py-3 px-3">꽃날(황진이OST), 봄날 벚꽃 그리고 너, 봄바람</td></tr>
-                    <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">신랑입장</td><td className="t7 py-3 px-3">Take Five, Mo Better Blues, Wave, Blue Bossa</td><td className="t7 py-3 px-3">Raiders March(인디아나존스), Departure(굿럭), He's a Pirate(캐리비안해적)</td><td className="t7 py-3 px-3">Mai Piu, My Way, Can't Take My Eyes Off You, Viva La Vida</td><td className="t7 py-3 px-3">Take Five, Flying</td></tr>
-                    <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">신부입장</td><td className="t7 py-3 px-3">Loving You(Kenny G), A Child Is Born, Alice In Wonderland</td><td className="t7 py-3 px-3">She(노팅힐), All I Ask Of You(오페라의 유령), Bridal Waltz</td><td className="t7 py-3 px-3">Beauty And The Beast, The Rose, A Whole New World(알라딘)</td><td className="t7 py-3 px-3">Someday My Prince Will Come, Can't Help Falling In Love, Isn't She Lovely</td></tr>
-                    <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">내빈인사</td><td className="t7 py-3 px-3">Misty, When I Fall In Love, Someday My Prince Will Come</td><td className="t7 py-3 px-3">The Whole Nine Yards(냉정과 열정사이), I Will(러브어페어)</td><td className="t7 py-3 px-3">사랑의 서약, 감사(김동률), Open Arms, Perhaps Love</td><td className="t7 py-3 px-3">또 다시(센과 치히로), When You Wish Upon A Star, Over The Rainbow, Moon River</td></tr>
-                    <tr><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">행진</td><td className="t7 py-3 px-3">Feel So Good, All Of Me, Cheek To Cheek, Let There Be Love</td><td className="t7 py-3 px-3">Departure(굿럭), A Lover's Concerto(접속), Another Day Of Sun(라라랜드)</td><td className="t7 py-3 px-3">Isn't She Lovely, Je T'aime, LOVE(나탈리콜), 축혼행진곡(재즈ver.)</td><td className="t7 py-3 px-3">Let There Be Love, Dream A Little Dream Of Me</td></tr>
+                    <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">화촉점화</td><td className="t7 py-3 px-3">Lucky Southern, Meditation, Desafinado, Blue Bossa, Autumn Leaves, Wave</td><td className="t7 py-3 px-3"><NB>I Will(러브어페어), I Will Wait For You(쉘부르의 우산), 하울의 움직이는 성</NB></td><td className="t7 py-3 px-3">You Are The Sunshine Of My Life, 가을이 오면, 청혼, Je Te Veux, Love Me Tender</td><td className="t7 py-3 px-3"><NB>꽃날(황진이OST), 봄날 벚꽃 그리고 너, 봄바람</NB></td></tr>
+                    <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">신랑입장</td><td className="t7 py-3 px-3">Take Five, Mo Better Blues, Wave, Blue Bossa</td><td className="t7 py-3 px-3"><NB>Raiders March(인디아나존스), Departure(굿럭), He's a Pirate(캐리비안해적)</NB></td><td className="t7 py-3 px-3">Mai Piu, My Way, Can't Take My Eyes Off You, Viva La Vida</td><td className="t7 py-3 px-3">Take Five, Flying</td></tr>
+                    <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">신부입장</td><td className="t7 py-3 px-3"><NB>Loving You(Kenny G), A Child Is Born, Alice In Wonderland</NB></td><td className="t7 py-3 px-3"><NB>She(노팅힐), All I Ask Of You(오페라의 유령), Bridal Waltz</NB></td><td className="t7 py-3 px-3"><NB>Beauty And The Beast, The Rose, A Whole New World(알라딘)</NB></td><td className="t7 py-3 px-3">Someday My Prince Will Come, Can't Help Falling In Love, Isn't She Lovely</td></tr>
+                    <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">내빈인사</td><td className="t7 py-3 px-3">Misty, When I Fall In Love, Someday My Prince Will Come</td><td className="t7 py-3 px-3"><NB>The Whole Nine Yards(냉정과 열정사이), I Will(러브어페어)</NB></td><td className="t7 py-3 px-3"><NB>사랑의 서약, 감사(김동률), Open Arms, Perhaps Love</NB></td><td className="t7 py-3 px-3"><NB>또 다시(센과 치히로), When You Wish Upon A Star, Over The Rainbow, Moon River</NB></td></tr>
+                    <tr><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">행진</td><td className="t7 py-3 px-3">Feel So Good, All Of Me, Cheek To Cheek, Let There Be Love</td><td className="t7 py-3 px-3"><NB>Departure(굿럭), A Lover's Concerto(접속), Another Day Of Sun(라라랜드)</NB></td><td className="t7 py-3 px-3"><NB>Isn't She Lovely, Je T'aime, LOVE(나탈리콜), 축혼행진곡(재즈ver.)</NB></td><td className="t7 py-3 px-3">Let There Be Love, Dream A Little Dream Of Me</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -805,7 +806,7 @@ export default function Home() {
                   <p className="t7 text-[#F0EFE9]/65">화촉점화·신랑 입장·신부 입장·행진을 노래로 진행하며, 원하시면 축가도 함께합니다.</p>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="t6 w-full text-left">
+                  <table className="t6 w-full min-w-[32rem] md:min-w-0 text-left">
                     <thead>
                       <tr className="border-b border-[rgba(240,239,233,0.10)]">
                         <th className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">식순</th>
@@ -818,7 +819,7 @@ export default function Home() {
                       <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">신랑입장</td><td className="t7 py-3 px-3">Feeling Good, All Of Me, L-O-V-E</td><td className="t7 py-3 px-3">My Way, Can't Take My Eyes Off You</td></tr>
                       <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">신부입장</td><td className="t7 py-3 px-3">The Way You Look Tonight, My Funny Valentine</td><td className="t7 py-3 px-3">Beauty And The Beast, A Whole New World</td></tr>
                       <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">축가</td><td className="t7 py-3 px-3">What A Wonderful World, Dream A Little Dream Of Me</td><td className="t7 py-3 px-3">사랑의 서약, Perhaps Love</td></tr>
-                      <tr><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">행진</td><td className="t7 py-3 px-3">Cheek To Cheek, Let There Be Love</td><td className="t7 py-3 px-3">Isn't She Lovely, 축혼행진곡(재즈ver.)</td></tr>
+                      <tr><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">행진</td><td className="t7 py-3 px-3">Cheek To Cheek, Let There Be Love</td><td className="t7 py-3 px-3"><NB>Isn't She Lovely, 축혼행진곡(재즈ver.)</NB></td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -867,7 +868,7 @@ export default function Home() {
                   </div>
                   <div>
                     <h4 className="t4 text-[#F0EFE9] mb-1">{s.title}</h4>
-                    <p className="t7 text-[#F0EFE9]/65">{s.desc}</p>
+                    <p className="t7 text-[#F0EFE9]/65"><NB>{s.desc}</NB></p>
                   </div>
                 </div>
               ))}
@@ -989,7 +990,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <div className="grid grid-cols-2 gap-3 max-w-[66%] mx-auto">
+            <div className="grid grid-cols-2 gap-3 max-w-[66%] max-[399px]:max-w-full mx-auto">
               {[
                 { key: 'quartet', name: 'Quartet (4중주)', price: '340,000' },
                 { key: 'quintet', name: 'Quintet (5중주)', price: '420,000' },
