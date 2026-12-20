@@ -24,7 +24,7 @@ const jazzNext = (k: string) => byKey(JAZZ_UPDATE, k)!;
 
 // ===== Asset URLs =====
 const HERO_IMG = '/images/jazz/hero-jazz.webp';
-const INSTRUMENTS_IMG = '/images/jazz/jazz-live-sax.webp';
+const INSTRUMENTS_IMG = '/images/jazz/jazz-live-piano.webp';
 const ABSTRACT_IMG = '/images/jazz/jazz-abstract-gold.webp';
 
 const REVIEWS = [
@@ -516,7 +516,7 @@ export default function Home() {
             </div>
             <div className="fade-in-section">
               <div className="art-deco-frame rounded-lg overflow-hidden">
-                <img src={INSTRUMENTS_IMG} width={740} height={1110} alt="웨딩 현장에서 연주하는 이너스뮤직 재즈 색소폰 연주자" className="w-full aspect-[4/5] object-cover object-[50%_42%]" />
+                <img src={INSTRUMENTS_IMG} width={800} height={1000} alt="웨딩 현장에서 연주하는 이너스뮤직 재즈 피아노 연주자" className="w-full aspect-[4/5] object-cover object-[50%_50%]" />
               </div>
             </div>
           </div>
