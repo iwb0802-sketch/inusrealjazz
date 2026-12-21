@@ -60,6 +60,7 @@ export const BEYOND_PERFORMANCE = {
     name: "임원빈",
     role: "총괄실장",
     career: [
+      "웨딩·행사 분야 경력 15년 이상",
       "단국대학교 음악대학 졸업",
       "이너스뮤직 운영 총괄",
       "현대피아노조율학원 매니저 겸임",
