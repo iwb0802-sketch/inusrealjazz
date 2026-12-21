@@ -888,12 +888,17 @@ export default function Home() {
           <div className="flex flex-col items-center justify-center gap-1 mb-14">
             <p className="stat stat--n1 text-[#C9A96E]">100<span className="stat-unit">명</span><span className="stat-sym">+</span></p>
             <p className="t7 text-[#F0EFE9]/65">검증된 재즈 연주자 풀 보유 · 예식에 맞는 최적의 편성으로 배정</p>
+            <p className="t7 text-[#F0EFE9]/65 max-w-2xl mx-auto text-center break-keep mt-5">
+              <span className="inline-block whitespace-nowrap">대표 연주자 모두 8년 이상의 웨딩·행사 연주 경력을 바탕으로</span>{' '}
+              <span className="inline-block whitespace-nowrap">예식의 흐름을 섬세하게 이해하고,</span>{' '}
+              <span className="inline-block whitespace-nowrap">다양한 현장 상황에 능숙하게 대응합니다.</span>
+            </p>
           </div>
           <p className="lbl text-center text-[#F0EFE9]/65 uppercase mb-4">Representative Members</p>
           <div className="art-deco-frame p-8 md:p-10 bg-[#1A2332]/50 rounded-lg mb-10">
             <div className="flex flex-col md:flex-row gap-8 items-start">
               <div className="flex-shrink-0 w-20 h-20 rounded-full border-2 border-[rgba(240,239,233,0.10)] overflow-hidden">
-                <img src="/images/artists/jung-wooyeon.webp" alt="정우연" className="w-full h-full object-cover" />
+                <img src="/images/artists/jung-wooyeon.webp" alt="정우연" className="w-full h-full object-cover" style={{ filter: 'grayscale(100%) contrast(1.05) brightness(1.3)' }} />
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
@@ -902,6 +907,7 @@ export default function Home() {
                 </div>
                 <p className="t7 text-[#F0EFE9]/65 mb-4">정우연</p>
                 <div className="t7 grid md:grid-cols-2 gap-x-6 gap-y-1 text-[#F0EFE9]/65">
+                  <p>· 웨딩·행사 연주 경력 8년 이상</p>
                   <p>· 백제예술대학 실용음악과 졸업</p>
                   <p>· Piano Skills Certificate 1 Grade 소지</p>
                   <p>· 대전 Pops Orchestra 협연</p>
@@ -916,13 +922,13 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-3 gap-6 stagger-children">
             {[
-              { img: '/images/artists/nam-seungyeon.webp', name: 'Nam, Seung-Yeon', nameKo: '남승연 · 재즈피아노', career: ['동아방송대 실용음악과 졸업', '인천 펜타포트 음악축제 세션 참여', '국악 퓨전 공연 피아노 세션', '선데이재즈브런치 피아노 연주자', '재즈밴드 활동 및 재즈클럽 공연 다수'] },
-              { img: '/images/artists/kim-hyunbae.webp', name: 'Kim, Hyun-Bae', nameKo: '김현배 · 콘트라베이스', career: ['재능대 재즈음악과 재즈 베이스 전공', '모스틀리 팝스 오케스트라 세션', '제천국제음악영화제 준우승/관객투표상', '일본 Kanazawa Jazz Street 초청 공연', '미국대사관 독립기념일 행사 초청'] },
-              { img: '/images/artists/joo-hyojin.webp', name: 'Joo, Hyo-Jin', nameKo: '주효진 · 드러머', career: ['숭실대 콘서바토리 실용음악과 졸업', '용산구청장 표창장 수상', '평택 미군기지 캠프 험프리스 공연', '재즈밴드 New Traditional Ensemble', '부기우기, 숨길 등 재즈클럽 연주 다수'] },
+              { img: '/images/artists/nam-seungyeon.webp', bright: 1.4, name: 'Nam, Seung-Yeon', nameKo: '남승연 · 재즈피아노', career: ['웨딩·행사 연주 경력 8년 이상', '동아방송대 실용음악과 졸업', '인천 펜타포트 음악축제 세션 참여', '국악 퓨전 공연 피아노 세션', '선데이재즈브런치 피아노 연주자', '재즈밴드 활동 및 재즈클럽 공연 다수'] },
+              { img: '/images/artists/kim-hyunbae.webp', bright: 0.85, name: 'Kim, Hyun-Bae', nameKo: '김현배 · 콘트라베이스', career: ['웨딩·행사 연주 경력 8년 이상', '재능대 재즈음악과 재즈 베이스 전공', '모스틀리 팝스 오케스트라 세션', '제천국제음악영화제 준우승/관객투표상', '일본 Kanazawa Jazz Street 초청 공연', '미국대사관 독립기념일 행사 초청'] },
+              { img: '/images/artists/joo-hyojin.webp', bright: 0.7, name: 'Joo, Hyo-Jin', nameKo: '주효진 · 드러머', career: ['웨딩·행사 연주 경력 8년 이상', '숭실대 콘서바토리 실용음악과 졸업', '용산구청장 표창장 수상', '평택 미군기지 캠프 험프리스 공연', '재즈밴드 New Traditional Ensemble', '부기우기, 숨길 등 재즈클럽 연주 다수'] },
             ].map((p) => (
               <div key={p.name} className="art-deco-frame p-6 bg-[#1A2332]/50 rounded gold-glow transition-all duration-500">
                 <div className="w-14 h-14 rounded-full border border-[rgba(240,239,233,0.10)] overflow-hidden mb-4 mx-auto">
-                  <img src={p.img} alt={p.name} className="w-full h-full object-cover" />
+                  <img src={p.img} alt={p.name} className="w-full h-full object-cover" style={{ filter: `grayscale(100%) contrast(1.05) brightness(${p.bright})` }} />
                 </div>
                 <div className="text-center mb-4">
                   <h3 className="t3 en text-[#F0EFE9]">{p.name}</h3>
