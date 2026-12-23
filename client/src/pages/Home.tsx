@@ -925,7 +925,7 @@ export default function Home() {
                 </div>
                 <p className="t7 text-[#F0EFE9]/65 mb-4">정우연</p>
                 <div className="t7 grid md:grid-cols-2 gap-x-6 gap-y-1 text-[#F0EFE9]/65">
-                  <p>· 웨딩·행사 연주 경력 8년 이상</p>
+                  <p>· 웨딩·행사 연주 경력 10년 이상</p>
                   <p>· 백제예술대학 실용음악과 졸업</p>
                   <p>· Piano Skills Certificate 1 Grade 소지</p>
                   <p>· 대전 Pops Orchestra 협연</p>
