@@ -6,6 +6,7 @@
  */
 
 import BeyondPerformance from "@/components/brand/BeyondPerformance";
+import JazzPlayers, { Chunk } from "@/components/JazzPlayers";
 import { useEffect, useRef, useState } from "react";
 import InusCardPopup from "@/components/InusCardPopup";
 import FloatingButtons from "@/components/FloatingButtons";
@@ -893,6 +894,13 @@ export default function Home() {
             <p className="stat stat--n1 text-[#C9A96E]">100<span className="stat-unit">명</span><span className="stat-sym">+</span></p>
             <p className="t7 text-[#F0EFE9]/65">검증된 재즈 연주자 풀 보유 · 예식에 맞는 최적의 편성으로 배정</p>
             <p className="t7 text-[#F0EFE9]/65 max-w-2xl mx-auto text-center break-keep mt-4">
+              <Chunk>국내외 재즈 페스티벌,</Chunk>{' '}
+              <Chunk>유명 아티스트 공연 세션,</Chunk>{' '}
+              <Chunk>음반 제작 및 해외 초청 공연 등</Chunk>{' '}
+              <Chunk>풍부한 무대 경험을 갖춘</Chunk>{' '}
+              <Chunk>현역 전문 연주자들이 함께합니다.</Chunk>
+            </p>
+            <p className="t7 text-[#F0EFE9]/65 max-w-2xl mx-auto text-center break-keep mt-4">
               <span className="inline-block whitespace-nowrap">모든 연주는 현역 전문 연주자가 담당하며,</span>{' '}
               <span className="inline-block whitespace-nowrap">학생 연주자는 배정하지 않습니다.</span>{' '}
               <span className="inline-block whitespace-nowrap">요청하시는 고객께는 예식 주간에</span>{' '}
@@ -930,26 +938,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-6 stagger-children">
-            {[
-              { img: '/images/artists/nam-seungyeon.webp', bright: 1.4, name: 'Nam, Seung-Yeon', nameKo: '남승연 · 재즈피아노', career: ['웨딩·행사 연주 경력 8년 이상', '동아방송대 실용음악과 졸업', '인천 펜타포트 음악축제 세션 참여', '국악 퓨전 공연 피아노 세션', '선데이재즈브런치 피아노 연주자', '재즈밴드 활동 및 재즈클럽 공연 다수'] },
-              { img: '/images/artists/kim-hyunbae.webp', bright: 0.85, name: 'Kim, Hyun-Bae', nameKo: '김현배 · 콘트라베이스', career: ['웨딩·행사 연주 경력 8년 이상', '재능대 재즈음악과 재즈 베이스 전공', '모스틀리 팝스 오케스트라 세션', '제천국제음악영화제 준우승/관객투표상', '일본 Kanazawa Jazz Street 초청 공연', '미국대사관 독립기념일 행사 초청'] },
-              { img: '/images/artists/joo-hyojin.webp', bright: 0.7, name: 'Joo, Hyo-Jin', nameKo: '주효진 · 드러머', career: ['웨딩·행사 연주 경력 8년 이상', '숭실대 콘서바토리 실용음악과 졸업', '용산구청장 표창장 수상', '평택 미군기지 캠프 험프리스 공연', '재즈밴드 New Traditional Ensemble', '부기우기, 숨길 등 재즈클럽 연주 다수'] },
-            ].map((p) => (
-              <div key={p.name} className="art-deco-frame p-6 bg-[#1A2332]/50 rounded gold-glow transition-all duration-500">
-                <div className="w-14 h-14 rounded-full border border-[rgba(240,239,233,0.10)] overflow-hidden mb-4 mx-auto">
-                  <img src={p.img} alt={p.name} className="w-full h-full object-cover" style={{ filter: `grayscale(100%) contrast(1.05) brightness(${p.bright})` }} />
-                </div>
-                <div className="text-center mb-4">
-                  <h3 className="t3 en text-[#F0EFE9]">{p.name}</h3>
-                  <p className="t7 text-[#F0EFE9]/65">{p.nameKo}</p>
-                </div>
-                <div className="t7 space-y-1 text-[#F0EFE9]/65">
-                  {p.career.map((c) => <p key={c}>· {c}</p>)}
-                </div>
-              </div>
-            ))}
-          </div>
+          <JazzPlayers />
           <div className="mt-6 art-deco-frame p-6 bg-[#1A2332]/30 rounded flex flex-col md:flex-row items-center justify-center gap-3 text-center">
             <p className="t3 en text-[#C9A96E]">+96<span className="t7 text-[#F0EFE9]/65 ml-1">명</span></p>
             <p className="t7 text-[#F0EFE9]/65">피아노 · 베이스 · 드럼 · 보컬 등 검증된 연주자들이 예식 스타일에 맞춰 함께합니다</p>
