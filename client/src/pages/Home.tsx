@@ -940,7 +940,7 @@ export default function Home() {
           </div>
           <JazzPlayers />
           <div className="mt-6 art-deco-frame p-6 bg-[#1A2332]/30 rounded flex flex-col md:flex-row items-center justify-center gap-3 text-center">
-            <p className="t3 en text-[#C9A96E]">+96<span className="t7 text-[#F0EFE9]/65 ml-1">명</span></p>
+            <p className="t3 en text-[#C9A96E]">+93<span className="t7 text-[#F0EFE9]/65 ml-1">명</span></p>
             <p className="t7 text-[#F0EFE9]/65">피아노 · 베이스 · 드럼 · 보컬 등 검증된 연주자들이 예식 스타일에 맞춰 함께합니다</p>
           </div>
         </div>

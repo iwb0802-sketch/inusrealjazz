@@ -61,7 +61,6 @@ const featuredPlayers: Player[] = [
       "문화콘서트 ‘난장’ 세션 (노을·송하예)",
       "김연자·박상민·알리·유채훈 등 다수 아티스트 공연 세션",
       "클래식·찬송가 재즈 편곡 및 음반 활동",
-      "대한민국 미래경영대상·문화경영대상·가치경영대상 수상 (2021·2022·2026)",
     ],
   },
   {
@@ -97,9 +96,9 @@ const featuredPlayers: Player[] = [
 
 /** 접이식(기본 접힘) 3명 */
 const morePlayers: Player[] = [
-  { img: "/images/artists/nam-seungyeon.webp", bright: 1.4, name: "Nam, Seung-Yeon", nameKo: "남승연 · 재즈피아노", career: [WEDDING, "동아방송대 실용음악과 졸업", "인천 펜타포트 음악축제 세션 참여", "국악 퓨전 공연 피아노 세션", "선데이재즈브런치 피아노 연주자", "재즈밴드 활동 및 재즈클럽 공연 다수"] },
-  { img: "/images/artists/kim-hyunbae.webp", bright: 0.85, name: "Kim, Hyun-Bae", nameKo: "김현배 · 콘트라베이스", career: [WEDDING, "재능대 재즈음악과 재즈 베이스 전공", "모스틀리 팝스 오케스트라 세션", "제천국제음악영화제 준우승/관객투표상", "일본 Kanazawa Jazz Street 초청 공연", "미국대사관 독립기념일 행사 초청"] },
-  { img: "/images/artists/joo-hyojin.webp", bright: 0.7, name: "Joo, Hyo-Jin", nameKo: "주효진 · 드러머", career: [WEDDING, "숭실대 콘서바토리 실용음악과 졸업", "용산구청장 표창장 수상", "평택 미군기지 캠프 험프리스 공연", "재즈밴드 New Traditional Ensemble", "부기우기, 숨길 등 재즈클럽 연주 다수"] },
+  { img: "/images/artists/nam-seungyeon.webp", bright: 1.4, name: "Nam, Seung-Yeon", nameKo: "남승연 · Piano", career: [WEDDING, "동아방송대 실용음악과 졸업", "인천 펜타포트 음악축제 세션 참여", "국악 퓨전 공연 피아노 세션", "선데이재즈브런치 피아노 연주자", "재즈밴드 활동 및 재즈클럽 공연 다수"] },
+  { img: "/images/artists/kim-hyunbae.webp", bright: 0.85, name: "Kim, Hyun-Bae", nameKo: "김현배 · Double Bass", career: [WEDDING, "재능대 재즈음악과 재즈 베이스 전공", "모스틀리 팝스 오케스트라 세션", "제천국제음악영화제 준우승/관객투표상", "일본 Kanazawa Jazz Street 초청 공연", "미국대사관 독립기념일 행사 초청"] },
+  { img: "/images/artists/joo-hyojin.webp", bright: 0.7, name: "Joo, Hyo-Jin", nameKo: "주효진 · Drums", career: [WEDDING, "숭실대 콘서바토리 실용음악과 졸업", "용산구청장 표창장 수상", "평택 미군기지 캠프 험프리스 공연", "재즈밴드 New Traditional Ensemble", "부기우기, 숨길 등 재즈클럽 연주 다수"] },
 ];
 
 function PlayerCard({ p, lazy }: { p: Player; lazy: boolean }) {
