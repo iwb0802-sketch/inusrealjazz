@@ -16,6 +16,8 @@ import ServiceCrossNav from "@/components/brand/ServiceCrossNav";
 import { PriceNotice, PriceDelta } from "@/components/brand/PriceUpdate";
 import HotelPackage from "@/components/brand/HotelPackage";
 import { JAZZ_UPDATE, byKey } from "@/data/priceUpdate";
+import { JAZZ, won } from "@/data/priceTable";
+import { usePhase, pick } from "@/lib/pricePhase";
 import VenueVideoGallery, { type VenueVideo, type VenueVideoTheme } from "@/components/VenueVideoGallery";
 import BrandLogo from "@/components/brand/BrandLogo";
 import { NB } from "@/components/NB";
@@ -160,6 +162,8 @@ function StatText({ value }: { value: string }) {
 }
 
 export default function Home() {
+  const phase = usePhase();
+  const JP = (k: string) => won(pick(JAZZ[k], phase));
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const [floatingVisible, setFloatingVisible] = useState(false);
@@ -975,11 +979,11 @@ export default function Home() {
           <div className="mb-14"><PriceNotice {...PU_JAZZ} /></div>
           <div className="hidden md:grid md:grid-cols-5 gap-4 mb-10 stagger-children">
             {[
-              { key: 'solo', name: 'Piano Solo', price: '100,000' },
-              { key: 'duo', name: 'Duo (2중주)', price: '180,000' },
-              { key: 'trio', name: 'Trio (3중주)', price: '260,000' },
-              { key: 'quartet', name: 'Quartet (4중주)', price: '340,000' },
-              { key: 'quintet', name: 'Quintet (5중주)', price: '420,000' },
+              { key: 'solo', name: 'Piano Solo', price: JP('solo') },
+              { key: 'duo', name: 'Duo (2중주)', price: JP('duo') },
+              { key: 'trio', name: 'Trio (3중주)', price: JP('trio') },
+              { key: 'quartet', name: 'Quartet (4중주)', price: JP('quartet') },
+              { key: 'quintet', name: 'Quintet (5중주)', price: JP('quintet') },
             ].map((p) => (
               <div key={p.name} className="price-highlight p-5 rounded text-center flex flex-col gold-glow transition-all duration-500">
                 <p className="t7 text-[#C9A96E] mb-2 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="t7 block text-[#F0EFE9]/65 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
@@ -991,9 +995,9 @@ export default function Home() {
           <div className="md:hidden mb-10 stagger-children">
             <div className="grid grid-cols-3 gap-3 mb-3">
               {[
-                { key: 'solo', name: 'Piano Solo', price: '100,000' },
-                { key: 'duo', name: 'Duo (2중주)', price: '180,000' },
-                { key: 'trio', name: 'Trio (3중주)', price: '260,000' },
+                { key: 'solo', name: 'Piano Solo', price: JP('solo') },
+                { key: 'duo', name: 'Duo (2중주)', price: JP('duo') },
+                { key: 'trio', name: 'Trio (3중주)', price: JP('trio') },
               ].map((p) => (
                 <div key={p.name} className="price-highlight px-2 py-4 rounded text-center flex flex-col">
                   <p className="t8 text-[#C9A96E] mb-1 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="t7 block text-[#F0EFE9]/65 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
@@ -1004,8 +1008,8 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-2 gap-3 max-w-[66%] max-[399px]:max-w-full mx-auto">
               {[
-                { key: 'quartet', name: 'Quartet (4중주)', price: '340,000' },
-                { key: 'quintet', name: 'Quintet (5중주)', price: '420,000' },
+                { key: 'quartet', name: 'Quartet (4중주)', price: JP('quartet') },
+                { key: 'quintet', name: 'Quintet (5중주)', price: JP('quintet') },
               ].map((p) => (
                 <div key={p.name} className="price-highlight px-2 py-4 rounded text-center flex flex-col">
                   <p className="t8 text-[#C9A96E] mb-1 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="t7 block text-[#F0EFE9]/65 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
@@ -1022,7 +1026,7 @@ export default function Home() {
               <div className="md:pr-8">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="t7 text-[#F0EFE9]/65 break-keep">본식 5곡 구성</p>
-                  <p className="n3 text-[#C9A96E] whitespace-nowrap">200,000<span className="text-[#F0EFE9]/65">원</span></p>
+                  <p className="n3 text-[#C9A96E] whitespace-nowrap">{JP("vocal")}<span className="text-[#F0EFE9]/65">원</span></p>
                 </div>
                 <p className="t7 text-[#F0EFE9]/65 mt-1 break-keep">화촉점화/신랑입장/신부입장/축가 서비스/행진</p>
                 <PriceDelta {...PU_JAZZ} variant="line" className="mt-3 pt-3 border-t border-[rgba(240,239,233,0.10)]" now={jazzNext("vocal").now} next={jazzNext("vocal").next} />
@@ -1030,7 +1034,7 @@ export default function Home() {
               <div className="mt-5 pt-5 border-t border-[rgba(240,239,233,0.10)] md:mt-0 md:pt-0 md:border-t-0 md:border-l md:pl-8">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="t7 text-[#F0EFE9]/65 break-keep">2부 피로연 추가 <span className="t7 text-[#F0EFE9]/65">(5~6곡 구성)</span></p>
-                  <p className="n3 text-[#C9A96E] whitespace-nowrap">+100,000<span className="text-[#F0EFE9]/65">원</span></p>
+                  <p className="n3 text-[#C9A96E] whitespace-nowrap">+{JP("receptionVocal")}<span className="text-[#F0EFE9]/65">원</span></p>
                 </div>
                 <p className="t7 text-[#F0EFE9]/65 mt-1 break-keep">식사 및 리셉션 분위기에 맞춘 라이브 진행</p>
                 <PriceDelta {...PU_JAZZ} variant="line" className="mt-3 pt-3 border-t border-[rgba(240,239,233,0.10)]" now={jazzNext("reception").now} next={jazzNext("reception").next} />

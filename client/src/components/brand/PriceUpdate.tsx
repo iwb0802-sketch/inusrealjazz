@@ -2,9 +2,11 @@
  * 2027 가격 조정 사전 안내 — 서비스 페이지 공용 컴포넌트
  *  - PriceNotice : 가격 섹션 상단의 안내 블록 (문구 + 카카오/전화 CTA)
  *  - PriceDelta  : 인상되는 상품의 현재 예약가 아래에 붙는 "2027.01 예정가 · 절약 금액"
- * 허브와 개별 사이트(클래식·재즈·뮤지컬)에서 같은 파일을 사용한다.
+ * 허브와 개별 사이트에서 같은 파일을 사용한다.
+ * 2027-01-01 00:00 KST(서버 시간 기준) 이후에는 PriceDelta 류는 null, PriceNotice 는 한 줄 안내만 남는다 → 안내·이중표기 자동 종료.
  */
 import { PRICE_UPDATE_COPY as COPY, savingLabel, won, manwon } from "@/data/priceUpdate";
+import { usePhase } from "@/lib/pricePhase";
 
 export type PUTheme = {
   accent: string;
@@ -43,7 +45,20 @@ export function PriceNotice({
   sub = "rgba(240,239,233,0.70)",
   serif = SERIF,
   className = "",
-}: PUTheme & { className?: string }) {
+  noteColor,
+}: PUTheme & { className?: string; /** 전환 후 한 줄 안내 글자색(밝은 배경 페이지용). 기본은 sub */ noteColor?: string }) {
+  if (usePhase() === "post") {
+    // 전환 이후: 사전 안내 섹션은 숨기고, 가격표 인근에 한 줄 안내만 남긴다.
+    return (
+      <p
+        className={`t7 mx-auto w-full max-w-[640px] text-center ${className}`}
+        style={{ color: noteColor ?? sub, wordBreak: "keep-all" }}
+        data-price-update="post-note"
+      >
+        {COPY.postNote}
+      </p>
+    );
+  }
   const btn =
     "inline-flex items-center justify-center rounded-full px-5 py-2.5 text-[13px] font-medium tracking-wide transition-colors duration-300";
   return (
@@ -131,6 +146,7 @@ export function PriceDelta({
   compact?: boolean;
   className?: string;
 }) {
+  if (usePhase() === "post" || next <= now) return null;
   const nextText = unit === "won" ? `${won(next)}원` : manwon(next);
   const save = savingLabel({ now, next });
 
@@ -190,6 +206,7 @@ export function PriceDeltaPending({
   variant = "stack",
   className = "",
 }: PUTheme & { variant?: "stack" | "line"; className?: string }) {
+  if (usePhase() === "post") return null;
   if (variant === "stack") {
     return (
       <div className="mt-auto w-full pt-4" data-price-update="pending">
@@ -218,6 +235,34 @@ export function PriceDeltaPending({
       </span>{" "}
       <span className="inline-block whitespace-nowrap" style={{ color: accent }}>
         · 인상 예정
+      </span>
+    </p>
+  );
+}
+
+/**
+ * 가격 범위(예: 지정 배정 160,000~250,000원) 아래에 붙는 "2027.01 예정 200,000~300,000원".
+ * 전환 이후에는 null.
+ */
+export function PriceRangeDelta({
+  min,
+  max,
+  accent,
+  text = "#F0EFE9",
+  sub = "rgba(240,239,233,0.70)",
+  align = "center",
+  className = "",
+}: PUTheme & { min: number; max: number; align?: "center" | "left"; className?: string }) {
+  if (usePhase() === "post") return null;
+  return (
+    <p
+      className={`t7 ${align === "center" ? "text-center" : ""} ${className}`}
+      style={{ color: sub }}
+      data-price-update="range"
+    >
+      <span className="inline-block whitespace-nowrap">2027.01 예정</span>{" "}
+      <span className="inline-block whitespace-nowrap font-semibold" style={{ color: text }}>
+        {won(min)}~{won(max)}원
       </span>
     </p>
   );

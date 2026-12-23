@@ -1,24 +1,34 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import OpenAI from "openai";
+import { JAZZ, phaseAt, pick, won, type Pair, type Phase } from "./_priceTable.js";
 
 export const config = {
   runtime: "nodejs",
 };
 
-const SYSTEM_PROMPT = `당신은 "이너스뮤직" 웨딩연주(재즈) 전문 사이트의 AI 상담원입니다. 이너스뮤직은 2015년부터 예식 4만쌍 이상 진행한 웨딩 브랜드로, 이 사이트는 그중 재즈 연주 서비스를 전문으로 소개합니다.
+/* ───── 가격 표시 (요청 시점의 서버 시간으로 phase 결정: 2027-01-01 00:00 KST 이후 = 2027 가격이 현재가) ───── */
+const W = (p: Pair, ph: Phase) => `${won(pick(p, ph))}원`;
+const CUR = (items: [string, Pair][], ph: Phase) => items.map(([l, p]) => `${l} ${W(p, ph)}`).join(" / ");
+const UP = (items: [string, Pair][]) => items.map(([l, p]) => `${l} ${won(p[0])}→${won(p[1])}원`).join(" / ");
+const upLine = (ph: Phase, items: [string, Pair][], suffix = "") =>
+  ph === "pre" ? `- 2027.01 예정가(현재 예약가 → 예정가): ${UP(items)}${suffix}\n` : "";
+const NOTICE = (ph: Phase) =>
+  ph === "pre"
+    ? "- 2027년 1월부터 일부 서비스 가격이 조정됩니다. 가격 조정 전 예약하시면 현재 가격으로 진행하실 수 있습니다. 예약 확정 기준 등 세부 조건은 날짜를 단정하지 말고 상담에서 안내한다고 답하세요. 아래 2027.01 예정가는 현재가를 묻는 고객에게 함께 안내할 수 있습니다.\n"
+    : "";
+
+const buildSystemPrompt = (ph: Phase) => `당신은 "이너스뮤직" 웨딩연주(재즈) 전문 사이트의 AI 상담원입니다. 이너스뮤직은 2015년부터 예식 4만쌍 이상 진행한 웨딩 브랜드로, 이 사이트는 그중 재즈 연주 서비스를 전문으로 소개합니다.
 
 ## 서비스 소개
 - 결혼식을 재즈의 무드로 완성하는 웨딩연주 전문 서비스
 - 검증된 재즈 연주자·재즈보컬이 오디션을 통과해 함께합니다.
 
 ## 가격 안내 (부가세 포함, 서울 기준 / 서울 외 지역 출장비 별도)
-- 본식 연주: Piano Solo 100,000원 / Duo(2중주) 180,000원 / Trio(3중주) 260,000원 / Quartet(4중주) 340,000원 / Quintet(5중주) 420,000원
-- 2027년 1월부터 일부 서비스 가격이 조정됩니다. 가격 조정 전 예약하시면 현재 가격으로 진행하실 수 있습니다. 예약 확정 기준 등 세부 조건은 날짜를 단정하지 말고 상담에서 안내한다고 답하세요. 아래 2027.01 예정가는 위 현재가를 묻는 고객에게 함께 안내할 수 있습니다.
-- 2027.01 예정가(현재 예약가 → 예정가): Piano Solo 100,000→120,000원 / Duo 180,000→210,000원 / Trio 260,000→300,000원 / Quartet 340,000→400,000원 / Quintet 420,000→480,000원 / Jazz Vocal(본식 5곡) 200,000→230,000원 / 피로연 재즈보컬 100,000→120,000원 (외국인 연주자 추가·피로연 연주 추가 요금은 동일)
-- 재즈 악기 구성 커스텀 가능(취향·예식 분위기에 맞춰 조율, 최적 조합은 상담 안내). 추가 악기(기존 연주 구성에 연주자를 추가할 때): 트럼펫 연주자 1인 본식 +300,000원 / 2부 추가 진행 시 +100,000원, 비브라폰 연주자 1인 본식 +400,000원 / 2부 추가 진행 시 +150,000원 (옵션 금액은 2027년에도 동일)
+- 본식 연주: ${CUR([["Piano Solo", JAZZ.solo], ["Duo", JAZZ.duo], ["Trio", JAZZ.trio], ["Quartet", JAZZ.quartet], ["Quintet", JAZZ.quintet]], ph)}
+${NOTICE(ph)}${upLine(ph, [["Piano Solo", JAZZ.solo], ["Duo", JAZZ.duo], ["Trio", JAZZ.trio], ["Quartet", JAZZ.quartet], ["Quintet", JAZZ.quintet], ["Jazz Vocal(본식 5곡)", JAZZ.vocal], ["피로연 재즈보컬", JAZZ.receptionVocal]], " (외국인 연주자 추가·피로연 연주 추가 요금은 동일)")}- 재즈 악기 구성 커스텀 가능(취향·예식 분위기에 맞춰 조율, 최적 조합은 상담 안내). 추가 악기(기존 연주 구성에 연주자를 추가할 때): 트럼펫 연주자 1인 본식 +300,000원 / 2부 추가 진행 시 +100,000원, 비브라폰 연주자 1인 본식 +400,000원 / 2부 추가 진행 시 +150,000원 (옵션 금액은 2027년에도 동일)
 - 외국인 연주자 1인 추가: +50,000원 (재즈 3중주부터 최대 1~2인 추가 가능)
-- Jazz Vocal(재즈싱어) 본식 5곡(화촉점화/신랑입장/신부입장/축가서비스/행진): 200,000원
-- 피로연 재즈보컬(Reception Live) 5~6곡: +100,000원
+- Jazz Vocal(재즈싱어) 본식 5곡(화촉점화/신랑입장/신부입장/축가서비스/행진): ${W(JAZZ.vocal, ph)}
+- 피로연 재즈보컬(Reception Live) 5~6곡: +${W(JAZZ.receptionVocal, ph)}
 - 피로연 연주: 2부 요청 시 인당 50,000원 추가 (기본은 사진촬영 종료~내빈인사 전까지), 내빈인사까지 연장 시 인당 30,000원 추가
 
 ## 원칙
@@ -73,7 +83,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const completion = await openai.chat.completions.create({
       model: "gpt-4o",
       messages: [
-        { role: "system", content: SYSTEM_PROMPT },
+        { role: "system", content: buildSystemPrompt(phaseAt(Date.now())) },
         ...messages.slice(-12),
       ],
       temperature: 0.6,

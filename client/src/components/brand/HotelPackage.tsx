@@ -1,12 +1,14 @@
 /**
  * 호텔 웨딩 프리미엄 패키지 — 클래식 본식 → 재즈 피로연 구성 안내 블록
  * 허브와 개별 사이트(클래식·재즈)에서 같은 파일을 사용한다.
- * 가격 인상 후 금액은 미정이므로 PriceDeltaPending(확정 후 안내)만 표기한다.
+ * 전환 전: 2026 현행가 + 2027.01 예정가(PriceDelta). 전환 후(2027-01-01 00:00 KST~): 2027 가격만 표기.
  */
 import { HOTEL_PACKAGE as D } from "@/data/hotelPackage";
 import { PRICE_UPDATE_COPY as COPY, won } from "@/data/priceUpdate";
 import PianoCareTag from "@/components/brand/PianoCareTag";
-import { PriceDeltaPending } from "@/components/brand/PriceUpdate";
+import { PriceDelta } from "@/components/brand/PriceUpdate";
+import { usePhase } from "@/lib/pricePhase";
+import { pick } from "@/data/priceTable";
 
 const SERIF = "var(--font-serif-kr)";
 const DISPLAY = "var(--font-display-en)";
@@ -44,6 +46,7 @@ export default function HotelPackage({
   className?: string;
 }) {
   const goldLine = "rgba(240,239,233,0.10)";
+  const phase = usePhase();
   return (
     <div className={`mx-auto w-full max-w-5xl ${className}`} data-hotel-package>
       {/* 헤더 */}
@@ -123,11 +126,11 @@ export default function HotelPackage({
               </div>
 
               <p className="n2 mt-7 whitespace-nowrap" style={{ color: "#fff" }}>
-                {won(t.price)}
+                {won(pick(t.price, phase))}
                 <span className="ml-0.5" style={{ color: sub }}><span className="won">원</span></span>
               </p>
 
-              <PriceDeltaPending accent={accent} text={text} sub={sub} />
+              <PriceDelta accent={accent} text={text} sub={sub} now={t.price[0]} next={t.price[1]} />
             </div>
           </div>
         ))}
@@ -147,18 +150,19 @@ export default function HotelPackage({
           {D.option.title}
         </p>
         <p className="n2 mt-3 whitespace-nowrap" style={{ color: accent }}>
-          +{won(D.option.price)}
+          +{won(pick(D.option.price, phase))}
           <span className="ml-0.5" style={{ color: sub }}><span className="won">원</span></span>
         </p>
         <p className="t7 mx-auto mt-5 max-w-md" style={{ color: sub, wordBreak: "keep-all" }}>
           <Lines lines={D.option.desc} />
         </p>
-        <div className="mx-auto mt-5 max-w-xs">
-          <PriceDeltaPending accent={accent} text={text} sub={sub} variant="line" className="text-center" />
-        </div>
+        {phase === "pre" && <div className="mx-auto mt-5 max-w-xs">
+          <PriceDelta accent={accent} text={text} sub={sub} variant="line" className="text-center" now={D.option.price[0]} next={D.option.price[1]} />
+        </div>}
       </div>
 
       {/* 각주 + 상담 */}
+      {phase === "pre" && (
       <div className={`${revealClass} mx-auto mt-8 max-w-2xl text-center`} style={{ transitionDelay: "260ms" }}>
         <p className="t8" style={{ color: accent, wordBreak: "keep-all" }}>
           {D.footnote[0]}
@@ -170,6 +174,7 @@ export default function HotelPackage({
           {COPY.footnote}
         </p>
       </div>
+      )}
     </div>
   );
 }
