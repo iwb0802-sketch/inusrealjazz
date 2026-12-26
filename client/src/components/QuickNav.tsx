@@ -141,12 +141,12 @@ export default function QuickNav() {
         aria-label="퀵 메뉴"
       >
         {open ? (
-          <ChevronRight className="w-3 h-3 text-[#5BBCB4]/70 group-hover:text-[#5BBCB4] transition-colors" strokeWidth={1.5} />
+          <ChevronRight className="w-3 h-3 text-[#5BBCB4]/85 group-hover:text-[#5BBCB4] transition-colors" strokeWidth={1.5} />
         ) : (
           <>
-            <ChevronLeft className="w-3 h-3 text-[#5BBCB4]/70 group-hover:text-[#5BBCB4] transition-colors" strokeWidth={1.5} />
+            <ChevronLeft className="w-3 h-3 text-[#5BBCB4]/85 group-hover:text-[#5BBCB4] transition-colors" strokeWidth={1.5} />
             <span
-              className="t7 text-[#5BBCB4]/60 group-hover:text-[#5BBCB4]/90 transition-colors"
+              className="t7 text-[#5BBCB4]/85 group-hover:text-[#5BBCB4]/90 transition-colors"
               style={{
                 writingMode: "vertical-rl", textOrientation: "mixed",
               }}

@@ -22,7 +22,7 @@ import { usePhase, pick } from "@/lib/pricePhase";
 import VenueVideoGallery, { type VenueVideo, type VenueVideoTheme } from "@/components/VenueVideoGallery";
 import BrandLogo from "@/components/brand/BrandLogo";
 import { NB } from "@/components/NB";
-const PU_JAZZ = { accent: "#C9A96E", text: "#FFFFFF", sub: "rgba(240,239,233,0.70)", serif: "var(--font-display-en)" };
+const PU_JAZZ = { accent: "#C9A96E", text: "#FFFFFF", sub: "rgba(240,239,233,0.80)", serif: "var(--font-display-en)" };
 const jazzNext = (k: string) => byKey(JAZZ_UPDATE, k)!;
 
 // ===== Asset URLs =====
@@ -139,7 +139,7 @@ const venueVideos: VenueVideo[] = [
 const venueTheme: VenueVideoTheme = {
   accent: "#C9A96E",
   text: "#F0EFE9",
-  muted: "rgba(240,239,233,0.70)",
+  muted: "rgba(240,239,233,0.80)",
   cardBg: "rgba(26,35,50,0.6)",
   border: "rgba(240,239,233,0.10)",
   borderHover: "rgba(91,188,180,0.50)",
@@ -389,7 +389,7 @@ export default function Home() {
               >
                 <span className="menu-item-text">서비스</span>
                 <svg
-                  className={`w-6 h-6 md:w-8 md:h-8 transition-transform duration-300 text-[#5BBCB4]/60 ${mobileServiceOpen ? 'rotate-180' : ''}`}
+                  className={`w-6 h-6 md:w-8 md:h-8 transition-transform duration-300 text-[#5BBCB4]/85 ${mobileServiceOpen ? 'rotate-180' : ''}`}
                   fill="none" stroke="currentColor" viewBox="0 0 24 24"
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -417,7 +417,7 @@ export default function Home() {
             </div>
           </nav>
           <div className="gold-line w-20 mt-8 mb-6" />
-          <a href="https://pf.kakao.com/_wxovaM/chat" target="_blank" rel="noopener" className="b2 text-[#5BBCB4]/60 hover:text-[#5BBCB4] transition-colors duration-300">
+          <a href="https://pf.kakao.com/_wxovaM/chat" target="_blank" rel="noopener" className="b2 text-[#5BBCB4]/85 hover:text-[#5BBCB4] transition-colors duration-300">
             KAKAO TALK CONSULTATION
           </a>
         </div>
@@ -456,8 +456,8 @@ export default function Home() {
           <div className="gold-line w-24 mx-auto mt-8" />
         </div>
         <a href="#about" className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce cursor-pointer" onClick={(e) => { e.preventDefault(); scrollTo('#about'); }}>
-          <span className="t7 text-[#5BBCB4]/50">SCROLL</span>
-          <svg className="w-4 h-4 text-[#5BBCB4]/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
+          <span className="t7 text-[#5BBCB4]/85">SCROLL</span>
+          <svg className="w-4 h-4 text-[#5BBCB4]/85" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
         </a>
       </section>
 
@@ -478,7 +478,7 @@ export default function Home() {
             ].map((item) => (
               <div key={item.label} className="art-deco-frame p-4 md:p-6 text-center bg-[#1A2332]/50 rounded">
                 <p className="stat stat--jz text-[#C9A96E] mb-2"><StatText value={item.num} /></p>
-                <p className="stat-lbl text-[#F0EFE9]/65">{item.label}</p>
+                <p className="stat-lbl text-[#F0EFE9]/80">{item.label}</p>
               </div>
             ))}
           </div>
@@ -495,7 +495,7 @@ export default function Home() {
                 식순마다 다른 곡과 템포로<br />
                 <span className="text-[#5BBCB4]">이어지는 라이브 연주</span>
               </h2>
-              <p className="t7 text-[#F0EFE9]/65 mb-8">
+              <p className="t7 text-[#F0EFE9]/80 mb-8">
                 <span className="block">화촉점화에는 보사노바, 신랑 입장에는 스윙처럼</span>
                 <span className="block">식순마다 어울리는 곡을 골라</span>
                 <span className="block">예식의 흐름을 음악으로 이어 갑니다.</span>
@@ -514,7 +514,7 @@ export default function Home() {
                 ].map((item) => (
                   <div key={item} className="flex items-start gap-3">
                     <span className="text-[#5BBCB4] mt-0.5">✓</span>
-                    <span className="t7 text-[#F0EFE9]/70">{item}</span>
+                    <span className="t7 text-[#F0EFE9]/80">{item}</span>
                   </div>
                 ))}
               </div>
@@ -534,7 +534,7 @@ export default function Home() {
           <div className="text-center mb-12">
             <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Why INUS MUSIC</p>
             <h2 className="t2 text-[#F0EFE9] mb-3 whitespace-nowrap">이너스뮤직의 기준</h2>
-            <p className="t7 text-[#F0EFE9]/65 mt-5 max-w-xl mx-auto">
+            <p className="t7 text-[#F0EFE9]/80 mt-5 max-w-xl mx-auto">
               호텔과 하우스 웨딩처럼 <span className="text-[#5BBCB4]">공간의 분위기</span>를 중요하게 생각하는 예식에 어울리는 연주입니다.
             </p>
             <div className="gold-line w-16 mx-auto mt-6" />
@@ -545,28 +545,28 @@ export default function Home() {
                 <svg className="w-7 h-7 text-[#5BBCB4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
               </div>
               <h3 className="t3 text-[#F0EFE9] mb-3">오디션으로 선별한<br className="md:hidden" /> 현역 연주자</h3>
-              <p className="t7 text-[#F0EFE9]/65">공연과 재즈클럽에서 활동 중인 현역 연주자로 팀을 구성하고, 예식 분위기에 맞는 편성과 선곡을 제안합니다.</p>
+              <p className="t7 text-[#F0EFE9]/80">공연과 재즈클럽에서 활동 중인 현역 연주자로 팀을 구성하고, 예식 분위기에 맞는 편성과 선곡을 제안합니다.</p>
             </div>
             <div className="art-deco-frame p-8 bg-[#1A2332]/60 rounded gold-glow transition-all duration-500">
               <div className="w-14 h-14 rounded-full bg-[#5BBCB4]/10 flex items-center justify-center mb-5">
                 <svg className="w-7 h-7 text-[#5BBCB4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
               </div>
               <h3 className="t3 text-[#F0EFE9] mb-3">예식 당일까지<br className="md:hidden" /> 이어지는 관리</h3>
-              <p className="t7 text-[#F0EFE9]/65">예식 주간 사전 확인부터 당일 이중 체크, 예비 인력 대기까지 진행 전 과정을 관리합니다.</p>
+              <p className="t7 text-[#F0EFE9]/80">예식 주간 사전 확인부터 당일 이중 체크, 예비 인력 대기까지 진행 전 과정을 관리합니다.</p>
             </div>
             <div className="art-deco-frame p-8 bg-[#1A2332]/60 rounded gold-glow transition-all duration-500">
               <div className="w-14 h-14 rounded-full bg-[#5BBCB4]/10 flex items-center justify-center mb-5">
                 <svg className="w-7 h-7 text-[#5BBCB4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
               </div>
               <h3 className="t3 text-[#F0EFE9] mb-3">4만 쌍의 경험으로<br className="md:hidden" /> 제안하는 구성</h3>
-              <p className="t7 text-[#F0EFE9]/65">2015년부터 4만 쌍 이상의 예식을 진행하며 쌓은 경험으로, 예식 규모와 예산에 맞는 편성을 안내합니다.</p>
+              <p className="t7 text-[#F0EFE9]/80">2015년부터 4만 쌍 이상의 예식을 진행하며 쌓은 경험으로, 예식 규모와 예산에 맞는 편성을 안내합니다.</p>
             </div>
           </div>
           <div className="mt-12 art-deco-frame p-6 md:p-8 bg-[#1A2332]/60 rounded fade-in-section">
             <p className="t3 text-center text-[#F0EFE9] mb-2">
               예식 당일의 변수까지 <span className="text-[#5BBCB4]">시스템</span>으로 대비합니다
             </p>
-            <p className="t7 text-center text-[#F0EFE9]/65 mb-7">당일 진행이 걱정되지 않도록 세 단계로 확인합니다.</p>
+            <p className="t7 text-center text-[#F0EFE9]/80 mb-7">당일 진행이 걱정되지 않도록 세 단계로 확인합니다.</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {[
                 { title: '전속 계약 진행', sub: 'No-show 걱정 없음' },
@@ -577,7 +577,7 @@ export default function Home() {
                   <span className="t7 text-[#5BBCB4] mt-0.5">✓</span>
                   <div>
                     <p className="t7 text-[#F0EFE9]">{item.title}</p>
-                    <p className="t7 text-[#F0EFE9]/65 mt-0.5">{item.sub}</p>
+                    <p className="t7 text-[#F0EFE9]/80 mt-0.5">{item.sub}</p>
                   </div>
                 </div>
               ))}
@@ -621,7 +621,7 @@ export default function Home() {
           <div className="text-center mb-14">
             <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Performance Video</p>
             <h2 className="t2 text-[#F0EFE9] mb-4">재즈 연주 영상</h2>
-            <p className="t7 text-[#F0EFE9]/65 mt-3">실제 예식에서 진행된 재즈 라이브 연주를 확인해 보세요.</p>
+            <p className="t7 text-[#F0EFE9]/80 mt-3">실제 예식에서 진행된 재즈 라이브 연주를 확인해 보세요.</p>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <VenueVideoGallery videos={venueVideos} theme={venueTheme} gridClassName="stagger-children" cardClassName="art-deco-frame" />
@@ -634,7 +634,7 @@ export default function Home() {
           <div className="text-center mb-14">
             <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Real Reviews</p>
             <h2 className="t2 text-[#F0EFE9] mb-4">실제 고객 후기</h2>
-            <p className="t7 text-[#F0EFE9]/65 mt-3">재즈 연주로 예식을 진행한 고객들이 남긴 후기입니다.</p>
+            <p className="t7 text-[#F0EFE9]/80 mt-3">재즈 연주로 예식을 진행한 고객들이 남긴 후기입니다.</p>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <div className="relative">
@@ -687,7 +687,7 @@ export default function Home() {
               <div key={s.num} className="art-deco-frame p-5 text-center bg-[#1A2332]/50 rounded">
                 <p className="t3 en text-[#C9A96E] mb-2">{s.num}</p>
                 <p className="t7 text-[#F0EFE9] mb-1">{s.title}</p>
-                <p className="t7 text-[#F0EFE9]/65"><NB>{s.desc}</NB></p>
+                <p className="t7 text-[#F0EFE9]/80"><NB>{s.desc}</NB></p>
               </div>
             ))}
           </div>
@@ -701,7 +701,7 @@ export default function Home() {
                 <div key={s.num} className="art-deco-frame p-3 min-[400px]:p-4 text-center bg-[#1A2332]/50 rounded">
                   <p className="t3 en text-[#C9A96E] mb-1">{s.num}</p>
                   <p className="t8 text-[#F0EFE9] mb-0.5">{s.title}</p>
-                  <p className="t7 text-[#F0EFE9]/65"><NB>{s.desc}</NB></p>
+                  <p className="t7 text-[#F0EFE9]/80"><NB>{s.desc}</NB></p>
                 </div>
               ))}
             </div>
@@ -713,7 +713,7 @@ export default function Home() {
                 <div key={s.num} className="art-deco-frame p-3 min-[400px]:p-4 text-center bg-[#1A2332]/50 rounded">
                   <p className="t3 en text-[#C9A96E] mb-1">{s.num}</p>
                   <p className="t8 text-[#F0EFE9] mb-0.5">{s.title}</p>
-                  <p className="t7 text-[#F0EFE9]/65"><NB>{s.desc}</NB></p>
+                  <p className="t7 text-[#F0EFE9]/80"><NB>{s.desc}</NB></p>
                 </div>
               ))}
             </div>
@@ -742,8 +742,8 @@ export default function Home() {
                   <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#5BBCB4]"><path d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
                 </div>
                 <h3 className="t3 en text-[#F0EFE9]">{s.title}</h3>
-                <p className="t8 caps text-[#F0EFE9]/65 uppercase mb-3">{s.sub}</p>
-                <p className="t7 text-[#F0EFE9]/65">{s.instruments}</p>
+                <p className="t8 caps text-[#F0EFE9]/80 uppercase mb-3">{s.sub}</p>
+                <p className="t7 text-[#F0EFE9]/80">{s.instruments}</p>
               </div>
             ))}
           </div>
@@ -765,8 +765,8 @@ export default function Home() {
                 { no: '03', label: 'Consulting', text: '예식의 분위기와 음악적 취향에 맞는 최적의 악기 조합은 상담 시 안내해 드립니다.' },
               ].map((c) => (
                 <div key={c.no} className="text-center md:px-2">
-                  <p className="t8 caps text-[#C9A96E]/70 uppercase mb-2">{c.no} · {c.label}</p>
-                  <p className="t7 text-[#F0EFE9]/70 break-keep">{c.text}</p>
+                  <p className="t8 caps text-[#C9A96E]/85 uppercase mb-2">{c.no} · {c.label}</p>
+                  <p className="t7 text-[#F0EFE9]/80 break-keep">{c.text}</p>
                 </div>
               ))}
             </div>
@@ -795,7 +795,7 @@ export default function Home() {
                       <th className="py-3 px-3 text-[#5BBCB4] font-medium">애니/드라마OST</th>
                     </tr>
                   </thead>
-                  <tbody className="text-[#F0EFE9]/60">
+                  <tbody className="text-[#F0EFE9]/80">
                     <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">화촉점화</td><td className="t7 py-3 px-3">Lucky Southern, Meditation, Desafinado, Blue Bossa, Autumn Leaves, Wave</td><td className="t7 py-3 px-3"><NB>I Will(러브어페어), I Will Wait For You(쉘부르의 우산), 하울의 움직이는 성</NB></td><td className="t7 py-3 px-3">You Are The Sunshine Of My Life, 가을이 오면, 청혼, Je Te Veux, Love Me Tender</td><td className="t7 py-3 px-3"><NB>꽃날(황진이OST), 봄날 벚꽃 그리고 너, 봄바람</NB></td></tr>
                     <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">신랑입장</td><td className="t7 py-3 px-3">Take Five, Mo Better Blues, Wave, Blue Bossa</td><td className="t7 py-3 px-3"><NB>Raiders March(인디아나존스), Departure(굿럭), He's a Pirate(캐리비안해적)</NB></td><td className="t7 py-3 px-3">Mai Piu, My Way, Can't Take My Eyes Off You, Viva La Vida</td><td className="t7 py-3 px-3">Take Five, Flying</td></tr>
                     <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">신부입장</td><td className="t7 py-3 px-3"><NB>Loving You(Kenny G), A Child Is Born, Alice In Wonderland</NB></td><td className="t7 py-3 px-3"><NB>She(노팅힐), All I Ask Of You(오페라의 유령), Bridal Waltz</NB></td><td className="t7 py-3 px-3"><NB>Beauty And The Beast, The Rose, A Whole New World(알라딘)</NB></td><td className="t7 py-3 px-3">Someday My Prince Will Come, Can't Help Falling In Love, Isn't She Lovely</td></tr>
@@ -808,7 +808,7 @@ export default function Home() {
             <Accordion title="재즈팀 + 재즈싱어" icon={<svg className="w-5 h-5 text-[#5BBCB4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>}>
               <div className="px-4 pb-6">
                 <div className="art-deco-frame p-4 bg-[#1A2332]/40 rounded mb-4">
-                  <p className="t7 text-[#F0EFE9]/65">화촉점화·신랑 입장·신부 입장·행진을 노래로 진행하며, 원하시면 축가도 함께합니다.</p>
+                  <p className="t7 text-[#F0EFE9]/80">화촉점화·신랑 입장·신부 입장·행진을 노래로 진행하며, 원하시면 축가도 함께합니다.</p>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="t6 w-full min-w-[32rem] md:min-w-0 text-left">
@@ -819,7 +819,7 @@ export default function Home() {
                         <th className="py-3 px-3 text-[#F0EFE9] font-medium">가요/팝송</th>
                       </tr>
                     </thead>
-                    <tbody className="text-[#F0EFE9]/60">
+                    <tbody className="text-[#F0EFE9]/80">
                       <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">화촉점화</td><td className="t7 py-3 px-3">At Last, Fly Me To The Moon, Autumn Leaves</td><td className="t7 py-3 px-3">가을이 오면, 청혼, Love Me Tender</td></tr>
                       <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">신랑입장</td><td className="t7 py-3 px-3">Feeling Good, All Of Me, L-O-V-E</td><td className="t7 py-3 px-3">My Way, Can't Take My Eyes Off You</td></tr>
                       <tr className="border-b border-[rgba(240,239,233,0.10)]"><td className="py-3 px-3 text-[#F0EFE9] font-medium whitespace-nowrap">신부입장</td><td className="t7 py-3 px-3">The Way You Look Tonight, My Funny Valentine</td><td className="t7 py-3 px-3">Beauty And The Beast, A Whole New World</td></tr>
@@ -832,7 +832,7 @@ export default function Home() {
             </Accordion>
           </div>
           <div className="mt-8 max-w-2xl mx-auto art-deco-frame p-6 bg-[#1A2332]/40 rounded text-center fade-in-section">
-            <p className="t7 text-[#F0EFE9]/65">
+            <p className="t7 text-[#F0EFE9]/80">
               <span className="text-[#5BBCB4] font-medium">곡 리스트에 없는 곡</span>도 <span className="text-[#5BBCB4] font-medium">악보가 있다면 연주할 수 있습니다.</span>
               <span className="block">예약 후 신청해 주세요.</span>
             </p>
@@ -873,7 +873,7 @@ export default function Home() {
                   </div>
                   <div>
                     <h4 className="t4 text-[#F0EFE9] mb-1">{s.title}</h4>
-                    <p className="t7 text-[#F0EFE9]/65"><NB>{s.desc}</NB></p>
+                    <p className="t7 text-[#F0EFE9]/80"><NB>{s.desc}</NB></p>
                   </div>
                 </div>
               ))}
@@ -892,27 +892,27 @@ export default function Home() {
           </div>
           <div className="flex flex-col items-center justify-center gap-1 mb-14">
             <p className="stat stat--n1 text-[#C9A96E]">100<span className="stat-unit">명</span><span className="stat-sym">+</span></p>
-            <p className="t7 text-[#F0EFE9]/65">검증된 재즈 연주자 풀 보유 · 예식에 맞는 최적의 편성으로 배정</p>
-            <p className="t7 text-[#F0EFE9]/65 max-w-2xl mx-auto text-center break-keep mt-4">
+            <p className="t7 text-[#F0EFE9]/80">검증된 재즈 연주자 풀 보유 · 예식에 맞는 최적의 편성으로 배정</p>
+            <p className="t7 text-[#F0EFE9]/80 max-w-2xl mx-auto text-center break-keep mt-4">
               <Chunk>국내외 재즈 페스티벌,</Chunk>{' '}
               <Chunk>유명 아티스트 공연 세션,</Chunk>{' '}
               <Chunk>음반 제작 및 해외 초청 공연 등</Chunk>{' '}
               <Chunk>풍부한 무대 경험을 갖춘</Chunk>{' '}
               <Chunk>현역 전문 연주자들이 함께합니다.</Chunk>
             </p>
-            <p className="t7 text-[#F0EFE9]/65 max-w-2xl mx-auto text-center break-keep mt-4">
+            <p className="t7 text-[#F0EFE9]/80 max-w-2xl mx-auto text-center break-keep mt-4">
               <span className="inline-block whitespace-nowrap">모든 연주는 현역 전문 연주자가 담당하며,</span>{' '}
               <span className="inline-block whitespace-nowrap">학생 연주자는 배정하지 않습니다.</span>{' '}
               <span className="inline-block whitespace-nowrap">요청하시는 고객께는 예식 주간에</span>{' '}
               <span className="inline-block whitespace-nowrap">실제 배정된 연주자의 프로필을 제공해 드립니다.</span>
             </p>
-            <p className="t7 text-[#F0EFE9]/65 max-w-2xl mx-auto text-center break-keep mt-5">
+            <p className="t7 text-[#F0EFE9]/80 max-w-2xl mx-auto text-center break-keep mt-5">
               <span className="inline-block whitespace-nowrap">대표 연주자 모두 8년 이상의 웨딩·행사 연주 경력을 바탕으로</span>{' '}
               <span className="inline-block whitespace-nowrap">예식의 흐름을 섬세하게 이해하고,</span>{' '}
               <span className="inline-block whitespace-nowrap">다양한 현장 상황에 능숙하게 대응합니다.</span>
             </p>
           </div>
-          <p className="lbl text-center text-[#F0EFE9]/65 uppercase mb-4">Representative Members</p>
+          <p className="lbl text-center text-[#F0EFE9]/80 uppercase mb-4">Representative Members</p>
           <div className="art-deco-frame p-8 md:p-10 bg-[#1A2332]/50 rounded-lg mb-10">
             <div className="flex flex-col md:flex-row gap-8 items-start">
               <div className="flex-shrink-0 w-20 h-20 rounded-full border-2 border-[rgba(240,239,233,0.10)] overflow-hidden">
@@ -923,8 +923,8 @@ export default function Home() {
                   <h3 className="t3 en text-[#F0EFE9]">Jeong, Woo-Yeon</h3>
                   <span className="t8 bg-[#5BBCB4]/10 text-[#C9A96E] px-2 py-0.5 rounded">재즈팀장</span>
                 </div>
-                <p className="t7 text-[#F0EFE9]/65 mb-4">정우연</p>
-                <div className="t7 grid md:grid-cols-2 gap-x-6 gap-y-1 text-[#F0EFE9]/65">
+                <p className="t7 text-[#F0EFE9]/80 mb-4">정우연</p>
+                <div className="t7 grid md:grid-cols-2 gap-x-6 gap-y-1 text-[#F0EFE9]/80">
                   <p>· 웨딩·행사 연주 경력 10년 이상</p>
                   <p>· 백제예술대학 실용음악과 졸업</p>
                   <p>· Piano Skills Certificate 1 Grade 소지</p>
@@ -940,8 +940,8 @@ export default function Home() {
           </div>
           <JazzPlayers />
           <div className="mt-6 art-deco-frame p-6 bg-[#1A2332]/30 rounded flex flex-col md:flex-row items-center justify-center gap-3 text-center">
-            <p className="t3 en text-[#C9A96E]">+93<span className="t7 text-[#F0EFE9]/65 ml-1">명</span></p>
-            <p className="t7 text-[#F0EFE9]/65">피아노 · 베이스 · 드럼 · 보컬 등 검증된 연주자들이 예식 스타일에 맞춰 함께합니다</p>
+            <p className="t3 en text-[#C9A96E]">+93<span className="t7 text-[#F0EFE9]/80 ml-1">명</span></p>
+            <p className="t7 text-[#F0EFE9]/80">피아노 · 베이스 · 드럼 · 보컬 등 검증된 연주자들이 예식 스타일에 맞춰 함께합니다</p>
           </div>
         </div>
       </section>
@@ -975,8 +975,8 @@ export default function Home() {
               { key: 'quintet', name: 'Quintet (5중주)', price: JP('quintet') },
             ].map((p) => (
               <div key={p.name} className="price-highlight p-5 rounded text-center flex flex-col gold-glow transition-all duration-500">
-                <p className="t7 text-[#C9A96E] mb-2 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="t7 block text-[#F0EFE9]/65 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
-                <p className="n2 text-[#F0EFE9]">{p.price}<span className="text-[#F0EFE9]/65"><span className="won">원</span></span></p>
+                <p className="t7 text-[#C9A96E] mb-2 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="t7 block text-[#F0EFE9]/80 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
+                <p className="n2 text-[#F0EFE9]">{p.price}<span className="text-[#F0EFE9]/80"><span className="won">원</span></span></p>
                 <PriceDelta {...PU_JAZZ} now={jazzNext(p.key).now} next={jazzNext(p.key).next} />
               </div>
             ))}
@@ -989,8 +989,8 @@ export default function Home() {
                 { key: 'trio', name: 'Trio (3중주)', price: JP('trio') },
               ].map((p) => (
                 <div key={p.name} className="price-highlight px-2 py-4 rounded text-center flex flex-col">
-                  <p className="t8 text-[#C9A96E] mb-1 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="t7 block text-[#F0EFE9]/65 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
-                  <p className="n3 text-[#F0EFE9] whitespace-nowrap">{p.price}<span className="text-[#F0EFE9]/65">원</span></p>
+                  <p className="t8 text-[#C9A96E] mb-1 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="t7 block text-[#F0EFE9]/80 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
+                  <p className="n3 text-[#F0EFE9] whitespace-nowrap">{p.price}<span className="text-[#F0EFE9]/80">원</span></p>
                   <PriceDelta {...PU_JAZZ} compact now={jazzNext(p.key).now} next={jazzNext(p.key).next} />
                 </div>
               ))}
@@ -1001,8 +1001,8 @@ export default function Home() {
                 { key: 'quintet', name: 'Quintet (5중주)', price: JP('quintet') },
               ].map((p) => (
                 <div key={p.name} className="price-highlight px-2 py-4 rounded text-center flex flex-col">
-                  <p className="t8 text-[#C9A96E] mb-1 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="t7 block text-[#F0EFE9]/65 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
-                  <p className="n3 text-[#F0EFE9] whitespace-nowrap">{p.price}<span className="text-[#F0EFE9]/65">원</span></p>
+                  <p className="t8 text-[#C9A96E] mb-1 whitespace-nowrap">{p.name.split(' (')[0]}{p.name.includes(' (') && <span className="t7 block text-[#F0EFE9]/80 mt-0.5">{p.name.split(' (')[1].replace(')', '')}</span>}</p>
+                  <p className="n3 text-[#F0EFE9] whitespace-nowrap">{p.price}<span className="text-[#F0EFE9]/80">원</span></p>
                   <PriceDelta {...PU_JAZZ} compact now={jazzNext(p.key).now} next={jazzNext(p.key).next} />
                 </div>
               ))}
@@ -1014,36 +1014,36 @@ export default function Home() {
               <div className="md:grid md:grid-cols-2 md:gap-x-0">
               <div className="md:pr-8">
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className="t7 text-[#F0EFE9]/65 break-keep">본식 5곡 구성</p>
-                  <p className="n3 text-[#C9A96E] whitespace-nowrap">{JP("vocal")}<span className="text-[#F0EFE9]/65">원</span></p>
+                  <p className="t7 text-[#F0EFE9]/80 break-keep">본식 5곡 구성</p>
+                  <p className="n3 text-[#C9A96E] whitespace-nowrap">{JP("vocal")}<span className="text-[#F0EFE9]/80">원</span></p>
                 </div>
-                <p className="t7 text-[#F0EFE9]/65 mt-1 break-keep">화촉점화/신랑입장/신부입장/축가 서비스/행진</p>
+                <p className="t7 text-[#F0EFE9]/80 mt-1 break-keep">화촉점화/신랑입장/신부입장/축가 서비스/행진</p>
                 <PriceDelta {...PU_JAZZ} variant="line" className="mt-3 pt-3 border-t border-[rgba(240,239,233,0.10)]" now={jazzNext("vocal").now} next={jazzNext("vocal").next} />
               </div>
               <div className="mt-5 pt-5 border-t border-[rgba(240,239,233,0.10)] md:mt-0 md:pt-0 md:border-t-0 md:border-l md:pl-8">
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className="t7 text-[#F0EFE9]/65 break-keep">2부 피로연 추가 <span className="t7 text-[#F0EFE9]/65">(5~6곡 구성)</span></p>
-                  <p className="n3 text-[#C9A96E] whitespace-nowrap">+{JP("receptionVocal")}<span className="text-[#F0EFE9]/65">원</span></p>
+                  <p className="t7 text-[#F0EFE9]/80 break-keep">2부 피로연 추가 <span className="t7 text-[#F0EFE9]/80">(5~6곡 구성)</span></p>
+                  <p className="n3 text-[#C9A96E] whitespace-nowrap">+{JP("receptionVocal")}<span className="text-[#F0EFE9]/80">원</span></p>
                 </div>
-                <p className="t7 text-[#F0EFE9]/65 mt-1 break-keep">식사 및 리셉션 분위기에 맞춘 라이브 진행</p>
+                <p className="t7 text-[#F0EFE9]/80 mt-1 break-keep">식사 및 리셉션 분위기에 맞춘 라이브 진행</p>
                 <PriceDelta {...PU_JAZZ} variant="line" className="mt-3 pt-3 border-t border-[rgba(240,239,233,0.10)]" now={jazzNext("reception").now} next={jazzNext("reception").next} />
               </div>
               </div>
             </div>
           </div>
           <div className="mb-24 md:mb-28">
-            <HotelPackage accent="#C9A96E" text="#F0EFE9" sub="rgba(240,239,233,0.70)" revealClass="fade-in-section" />
+            <HotelPackage accent="#C9A96E" text="#F0EFE9" sub="rgba(240,239,233,0.80)" revealClass="fade-in-section" />
           </div>
           <div className="grid md:grid-cols-2 gap-6 mb-10">
             <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded md:col-span-2">
               <h4 className="t3 en text-[#F0EFE9] mb-3">Foreign Musician Option</h4>
-              <p className="n3 text-[#F0EFE9]/65">외국인 연주자 1인 추가 <span className="text-[#C9A96E] font-semibold">+50,000원</span></p>
-              <p className="t7 text-[#F0EFE9]/65 mt-1">최대 1~2인까지 추가 가능 (재즈 3중주부터)</p>
+              <p className="n3 text-[#F0EFE9]/80">외국인 연주자 1인 추가 <span className="text-[#C9A96E] font-semibold">+50,000원</span></p>
+              <p className="t7 text-[#F0EFE9]/80 mt-1">최대 1~2인까지 추가 가능 (재즈 3중주부터)</p>
             </div>
           </div>
           <div className="art-deco-frame p-6 md:p-8 bg-[#1A2332]/50 rounded mb-10">
             <h4 className="t3 en text-[#F0EFE9] mb-1">Additional Instrument Option</h4>
-            <p className="t7 text-[#F0EFE9]/65 mb-5 break-keep">기존 연주 구성에 연주자를 추가할 경우의 추가 금액입니다.</p>
+            <p className="t7 text-[#F0EFE9]/80 mb-5 break-keep">기존 연주 구성에 연주자를 추가할 경우의 추가 금액입니다.</p>
             <div className="t7 grid grid-cols-[1.25fr_1fr_1fr] gap-x-3 pb-3 border-b border-[rgba(240,239,233,0.10)] text-[#5BBCB4]">
               <span>추가 악기</span>
               <span className="text-right">본식 추가 금액</span>
@@ -1055,11 +1055,11 @@ export default function Home() {
             ].map((r, i) => (
               <div key={r.name} className={`grid grid-cols-[1.25fr_1fr_1fr] gap-x-3 items-center py-4 ${i === 0 ? 'border-b border-[rgba(240,239,233,0.10)]' : ''}`}>
                 <span className="t7 text-[#F0EFE9]/80 break-keep">{r.name}</span>
-                <span className="n3 text-right text-[#F0EFE9] whitespace-nowrap">{r.main}<span className="text-[#F0EFE9]/65">원</span></span>
-                <span className="n3 text-right text-[#C9A96E] whitespace-nowrap">{r.second}<span className="text-[#F0EFE9]/65">원</span></span>
+                <span className="n3 text-right text-[#F0EFE9] whitespace-nowrap">{r.main}<span className="text-[#F0EFE9]/80">원</span></span>
+                <span className="n3 text-right text-[#C9A96E] whitespace-nowrap">{r.second}<span className="text-[#F0EFE9]/80">원</span></span>
               </div>
             ))}
-            <p className="t7 text-[#F0EFE9]/65 mt-4 pt-4 border-t border-[rgba(240,239,233,0.10)] text-center break-keep">
+            <p className="t7 text-[#F0EFE9]/80 mt-4 pt-4 border-t border-[rgba(240,239,233,0.10)] text-center break-keep">
               두 분의 취향과 예식 분위기에 맞는<br className="sm:hidden" /> 최적의 악기 구성은 상담을 통해<br className="sm:hidden" /> 안내해 드립니다.
             </p>
           </div>
@@ -1069,18 +1069,18 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded text-center">
-              <p className="t7 text-[#F0EFE9]/65 mb-2">2부 피로연 연주 요청 시</p>
-              <p className="n3 text-[#C9A96E]">1인당 50,000<span className="text-[#F0EFE9]/65">원</span></p>
-              <p className="t7 text-[#F0EFE9]/65 mt-1">추가</p>
+              <p className="t7 text-[#F0EFE9]/80 mb-2">2부 피로연 연주 요청 시</p>
+              <p className="n3 text-[#C9A96E]">1인당 50,000<span className="text-[#F0EFE9]/80">원</span></p>
+              <p className="t7 text-[#F0EFE9]/80 mt-1">추가</p>
             </div>
             <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded text-center">
-              <p className="t7 text-[#F0EFE9]/65 mb-2">기본 연주 범위</p>
-              <p className="t7 text-[#F0EFE9]/70">사진 촬영 종료 후부터<br />내빈 인사 전까지</p>
+              <p className="t7 text-[#F0EFE9]/80 mb-2">기본 연주 범위</p>
+              <p className="t7 text-[#F0EFE9]/80">사진 촬영 종료 후부터<br />내빈 인사 전까지</p>
             </div>
             <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded text-center">
-              <p className="t7 text-[#F0EFE9]/65 mb-2">연장 진행 시</p>
-              <p className="n3 text-[#C9A96E]">1인당 30,000<span className="text-[#F0EFE9]/65">원</span></p>
-              <p className="t7 text-[#F0EFE9]/65 mt-2">내빈인사까지 연주 진행을<br />원하실 경우 추가</p>
+              <p className="t7 text-[#F0EFE9]/80 mb-2">연장 진행 시</p>
+              <p className="n3 text-[#C9A96E]">1인당 30,000<span className="text-[#F0EFE9]/80">원</span></p>
+              <p className="t7 text-[#F0EFE9]/80 mt-2">내빈인사까지 연주 진행을<br />원하실 경우 추가</p>
             </div>
           </div>
         </div>
@@ -1106,7 +1106,7 @@ export default function Home() {
                 </div>
                 <div className="text-left">
                   <p className="t6 text-[#F0EFE9] group-hover:text-[#5BBCB4] transition-colors duration-300">{m.label}</p>
-                  <p className="t7 text-[#F0EFE9]/65 mt-1">{m.desc}</p>
+                  <p className="t7 text-[#F0EFE9]/80 mt-1">{m.desc}</p>
                 </div>
               </a>
             ))}
@@ -1129,16 +1129,16 @@ export default function Home() {
                   <span className="t7 flex-shrink-0 w-10 h-10 rounded-full bg-[#5BBCB4]/20 flex items-center justify-center text-[#5BBCB4]">A</span>
                   <div>
                     <p className="t7 text-[#F0EFE9] mb-3">예식 당일까지 세 단계로 확인합니다.</p>
-                    <div className="t7 space-y-2 text-[#F0EFE9]/65 mb-4">
+                    <div className="t7 space-y-2 text-[#F0EFE9]/80 mb-4">
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E]">◆</span> 예식 당일 2시간 전, 연주자 준비 상태 1차 체크</p>
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E]">◆</span> 예식 1시간 전, 현장 도착 여부 2차 확인</p>
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E]">◆</span> 만일의 상황 대비, 예비 연주자 대기</p>
                     </div>
-                    <p className="t7 text-[#F0EFE9]/65 mb-4">또한 모든 연주자는 업체와 전속 계약 체결 후 진행되며, 사전 관리 시스템을 통해 철저히 관리됩니다.</p>
+                    <p className="t7 text-[#F0EFE9]/80 mb-4">또한 모든 연주자는 업체와 전속 계약 체결 후 진행되며, 사전 관리 시스템을 통해 철저히 관리됩니다.</p>
                     <div className="bg-[#1A2332]/60 rounded p-4 text-center">
-                      <p className="t7 text-[#F0EFE9]/65 mb-1">그 결과, 지금까지</p>
+                      <p className="t7 text-[#F0EFE9]/80 mb-1">그 결과, 지금까지</p>
                       <p className="t3 en text-[#C9A96E]">0<span className="t3">%</span></p>
-                      <p className="t7 text-[#F0EFE9]/65">NO-SHOW — 펑크율 0% 유지</p>
+                      <p className="t7 text-[#F0EFE9]/80">NO-SHOW — 펑크율 0% 유지</p>
                     </div>
                   </div>
                 </div>
@@ -1150,13 +1150,13 @@ export default function Home() {
                   <span className="t7 flex-shrink-0 w-10 h-10 rounded-full bg-[#5BBCB4]/20 flex items-center justify-center text-[#5BBCB4]">A</span>
                   <div>
                     <p className="t7 text-[#F0EFE9] mb-3">아닙니다.</p>
-                    <div className="t7 space-y-2 text-[#F0EFE9]/65 mb-4">
+                    <div className="t7 space-y-2 text-[#F0EFE9]/80 mb-4">
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E] flex-shrink-0">✓</span><span>명문 실용음대 출신 연주자들로 구성</span></p>
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E] flex-shrink-0">✓</span><span>공연과 재즈클럽에서 활동 중인 현역 연주자만 선별</span></p>
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E] flex-shrink-0">✓</span><span>학생 연주자는 배정하지 않으며, 내부 기준과 오디션을 통과한 연주자만 배정</span></p>
                     </div>
-                    <p className="t7 text-[#F0EFE9]/65 mb-4">또한 <span className="text-[#5BBCB4] font-medium">100명 이상</span>의 연주자 풀을 보유하고 있어 예식 일정에 맞춰 안정적인 진행이 가능합니다.</p>
-                    <div className="t7 space-y-2 text-[#F0EFE9]/65 mb-4">
+                    <p className="t7 text-[#F0EFE9]/80 mb-4">또한 <span className="text-[#5BBCB4] font-medium">100명 이상</span>의 연주자 풀을 보유하고 있어 예식 일정에 맞춰 안정적인 진행이 가능합니다.</p>
+                    <div className="t7 space-y-2 text-[#F0EFE9]/80 mb-4">
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E] flex-shrink-0">✓</span><span>요청하시면 실제 배정된 연주자의 <span className="inline-block whitespace-nowrap">프로필(학력 및 주요 경력)을</span> 확인하실 수 있습니다.</span></p>
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E] flex-shrink-0">✓</span><span>연주자 배정은 늦어도 예식 주 화요일까지 완료되며, 요청하신 프로필은 예식 주 화요일부터 목요일 사이에 전달해 드립니다.</span></p>
                     </div>
@@ -1182,7 +1182,7 @@ export default function Home() {
                 <span className="t3 en text-[#C9A96E]">01</span>
                 <h3 className="t4 text-[#F0EFE9]">숨고 리뷰 이벤트 참여 혜택</h3>
               </div>
-              <ul className="t7 space-y-2 text-[#F0EFE9]/65">
+              <ul className="t7 space-y-2 text-[#F0EFE9]/80">
                 <li className="flex items-start gap-2"><span className="text-[#5BBCB4] mt-0.5">✓</span><span>숨고 리뷰 작성 시 <span className="text-[#5BBCB4] font-medium">2만원 할인</span> 혜택</span></li>
                 <li className="flex items-start gap-2"><span className="text-[#5BBCB4] mt-0.5">✓</span><span>결혼 준비에 꼭 필요한 <span className="text-[#5BBCB4] font-medium">웨딩 준비 체크리스트</span> 제공</span></li>
               </ul>
@@ -1192,7 +1192,7 @@ export default function Home() {
                 <span className="t3 en text-[#C9A96E]">02</span>
                 <h3 className="t4 text-[#F0EFE9]">블로그 후기 참여 혜택</h3>
               </div>
-              <p className="t7 text-[#F0EFE9]/65">블로그 후기 작성 시 <span className="text-[#5BBCB4] font-medium">추가 혜택</span>을 제공합니다.</p>
+              <p className="t7 text-[#F0EFE9]/80">블로그 후기 작성 시 <span className="text-[#5BBCB4] font-medium">추가 혜택</span>을 제공합니다.</p>
               <a href="https://blog.naver.com/inusmusics/220652958346" target="_blank" rel="noopener" className="t8 inline-block mt-4 border border-[rgba(240,239,233,0.10)] hover:border-[#5BBCB4] text-[#5BBCB4] px-5 py-2 rounded transition-all duration-300">
                 자세히 알아보기
               </a>
@@ -1207,14 +1207,14 @@ export default function Home() {
       <footer className="py-12 border-t border-[rgba(240,239,233,0.10)]">
         <div className="max-w-5xl mx-auto px-4 text-center">
           <p className="font-display text-[#C9A96E] text-xl font-bold tracking-wider mb-3">INUS MUSIC</p>
-          <p className="t7 text-[#F0EFE9]/65 uppercase mb-6">Premium Jazz Wedding Live</p>
+          <p className="t7 text-[#F0EFE9]/80 uppercase mb-6">Premium Jazz Wedding Live</p>
           <div className="gold-line w-12 mx-auto mb-6" />
-          <div className="t7 text-[#F0EFE9]/65 space-y-1 mb-6">
+          <div className="t7 text-[#F0EFE9]/80 space-y-1 mb-6">
             <p>대표자: 신유진 &nbsp;|&nbsp; 사업자번호: 299-90-00178</p>
             <p>사무실 주소: 서울 광진구 자양로 165 4층</p>
             <p>TEL: <a href="tel:02-423-2772" className="hover:text-[#5BBCB4] transition-colors duration-300">02-423-2772</a></p>
           </div>
-          <p className="t7 text-[#F0EFE9]/65">© 2015-2026 INUS MUSIC. All rights reserved.</p>
+          <p className="t7 text-[#F0EFE9]/80">© 2015-2026 INUS MUSIC. All rights reserved.</p>
         </div>
       </footer>
 

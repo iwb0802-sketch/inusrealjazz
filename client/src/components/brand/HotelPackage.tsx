@@ -34,7 +34,7 @@ function Lines({ lines }: { lines: readonly (readonly string[])[] }) {
 export default function HotelPackage({
   accent,
   text = "#F0EFE9",
-  sub = "rgba(240,239,233,0.70)",
+  sub = "rgba(240,239,233,0.80)",
   revealClass = "",
   className = "",
 }: {
@@ -64,7 +64,7 @@ export default function HotelPackage({
 
         {/* 흐름: 클래식 본식 → 재즈 피로연 */}
         <div className="mx-auto mt-7 flex max-w-md px-1.5 min-[400px]:px-0 items-center justify-center gap-2 min-[400px]:gap-3 sm:gap-4" aria-hidden>
-          <span className="t7 whitespace-nowrap min-[400px]:text-[10px] min-[400px]:tracking-[0.18em]" style={{ color: accent }}>
+          <span className="t7 whitespace-nowrap min-[400px]:text-[13px] min-[400px]:tracking-[0.12em]" style={{ color: accent }}>
             {D.flow[0]}
           </span>
           <span className="flex min-w-6 flex-1 items-center">
@@ -72,7 +72,7 @@ export default function HotelPackage({
             <span className="mx-1.5 inline-block h-1.5 w-1.5 rotate-45" style={{ background: accent }} />
             <span className="h-px flex-1" style={{ background: "rgba(240,239,233,0.10)" }} />
           </span>
-          <span className="t7 whitespace-nowrap min-[400px]:text-[10px] min-[400px]:tracking-[0.18em]" style={{ color: accent }}>
+          <span className="t7 whitespace-nowrap min-[400px]:text-[13px] min-[400px]:tracking-[0.12em]" style={{ color: accent }}>
             {D.flow[1]}
           </span>
         </div>
@@ -164,13 +164,13 @@ export default function HotelPackage({
       {/* 각주 + 상담 */}
       {phase === "pre" && (
       <div className={`${revealClass} mx-auto mt-8 max-w-2xl text-center`} style={{ transitionDelay: "260ms" }}>
-        <p className="t8" style={{ color: accent, wordBreak: "keep-all" }}>
+        <p className="t7" style={{ color: accent, wordBreak: "keep-all" }}>
           {D.footnote[0]}
         </p>
-        <p className="t7 mt-1" style={{ color: sub, opacity: 0.85, wordBreak: "keep-all" }}>
+        <p className="t7 mt-1" style={{ color: sub, opacity: 1, wordBreak: "keep-all" }}>
           {D.footnote[1]}
         </p>
-        <p className="t7 mt-1" style={{ color: sub, opacity: 0.7, wordBreak: "keep-all" }}>
+        <p className="t7 mt-1" style={{ color: sub, opacity: 0.92, wordBreak: "keep-all" }}>
           {COPY.footnote}
         </p>
       </div>

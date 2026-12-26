@@ -8,7 +8,7 @@ const DISPLAY = "var(--font-display-en)";
 
 export default function PianoCareTag({
   accent,
-  sub = "rgba(240,239,233,0.70)",
+  sub = "rgba(240,239,233,0.80)",
   className = "",
 }: {
   accent: string;

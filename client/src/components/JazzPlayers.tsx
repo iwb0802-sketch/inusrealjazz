@@ -30,7 +30,7 @@ function protect(text: string): ReactNode {
 function Cred({ children }: { children: string }) {
   const parts = children.split(" · ");
   return (
-    <p className="t7 text-[#F0EFE9]/65 break-keep flex gap-1.5" style={{ wordBreak: "keep-all" }}>
+    <p className="t7 text-[#F0EFE9]/80 break-keep flex gap-1.5" style={{ wordBreak: "keep-all" }}>
       <span aria-hidden="true" className="shrink-0">·</span>
       <span className="min-w-0">
         {parts.map((t, i) => (
@@ -115,7 +115,7 @@ function PlayerCard({ p, lazy }: { p: Player; lazy: boolean }) {
       </div>
       <div className="text-center mb-4">
         <h3 className="t3 en text-[#F0EFE9]">{p.name}</h3>
-        <p className="t7 text-[#F0EFE9]/65">{p.nameKo}</p>
+        <p className="t7 text-[#F0EFE9]/80">{p.nameKo}</p>
       </div>
       <div className="space-y-1">
         {p.career.map((c) => <Cred key={c}>{c}</Cred>)}

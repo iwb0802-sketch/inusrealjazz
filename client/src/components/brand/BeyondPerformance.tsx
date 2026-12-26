@@ -32,7 +32,7 @@ export default function BeyondPerformance({
   accent,
   variant,
   text = "#F0EFE9",
-  sub = "rgba(240,239,233,0.70)",
+  sub = "rgba(240,239,233,0.80)",
   revealClass = "",
   className = "",
 }: {
@@ -211,7 +211,7 @@ export default function BeyondPerformance({
         <blockquote className="t6" style={{ color: text, wordBreak: "keep-all" }}>
           <Lines lines={D.quote} />
         </blockquote>
-        <p className="t7 mt-7" style={{ color: sub, opacity: 0.8, wordBreak: "keep-all" }}>
+        <p className="t7 mt-7" style={{ color: sub, opacity: 1, wordBreak: "keep-all" }}>
           {D.note}
         </p>
       </div>
