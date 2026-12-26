@@ -682,7 +682,7 @@ export default function Home() {
               { num: '02', title: '계약', desc: '일정 확정과 계약' },
               { num: '03', title: '선곡', desc: '곡 리스트 확정과 선곡 상담' },
               { num: '04', title: '최종 확인', desc: '예식 4~5일 전 안심전화로 곡과 진행 확인' },
-              { num: '05', title: '예식 진행', desc: '예식 50분 전 도착, 리허설 후 연주' },
+              { num: '05', title: '예식 진행', desc: '예식 50분 전 도착, 리허설\u00A0후\u00A0연주' },
             ].map((s) => (
               <div key={s.num} className="art-deco-frame p-5 text-center bg-[#1A2332]/50 rounded">
                 <p className="t3 en text-[#C9A96E] mb-2">{s.num}</p>
@@ -708,7 +708,7 @@ export default function Home() {
             <div className="grid grid-cols-2 gap-3 max-w-[66%] max-[399px]:max-w-full mx-auto">
               {[
                 { num: '04', title: '최종 확인', desc: '예식 4~5일 전 안심전화로 곡과 진행 확인' },
-                { num: '05', title: '예식 진행', desc: '예식 50분 전 도착, 리허설 후 연주' },
+                { num: '05', title: '예식 진행', desc: '예식 50분 전 도착, 리허설\u00A0후\u00A0연주' },
               ].map((s) => (
                 <div key={s.num} className="art-deco-frame p-3 min-[400px]:p-4 text-center bg-[#1A2332]/50 rounded">
                   <p className="t3 en text-[#C9A96E] mb-1">{s.num}</p>
@@ -892,7 +892,7 @@ export default function Home() {
           </div>
           <div className="flex flex-col items-center justify-center gap-1 mb-14">
             <p className="stat stat--n1 text-[#C9A96E]">100<span className="stat-unit">명</span><span className="stat-sym">+</span></p>
-            <p className="t7 text-[#F0EFE9]/80">검증된 재즈 연주자 풀 보유 · 예식에 맞는 최적의 편성으로 배정</p>
+            <p className="t7 text-[#F0EFE9]/80">검증된 재즈 연주자&nbsp;풀 보유 · 예식에 맞는 최적의 편성으로 배정</p>
             <p className="t7 text-[#F0EFE9]/80 max-w-2xl mx-auto text-center break-keep mt-4">
               <Chunk>국내외 재즈 페스티벌,</Chunk>{' '}
               <Chunk>유명 아티스트 공연 세션,</Chunk>{' '}
@@ -1155,7 +1155,7 @@ export default function Home() {
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E] flex-shrink-0">✓</span><span>공연과 재즈클럽에서 활동 중인 현역 연주자만 선별</span></p>
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E] flex-shrink-0">✓</span><span>학생 연주자는 배정하지 않으며, 내부 기준과 오디션을 통과한 연주자만 배정</span></p>
                     </div>
-                    <p className="t7 text-[#F0EFE9]/80 mb-4">또한 <span className="text-[#5BBCB4] font-medium">100명 이상</span>의 연주자 풀을 보유하고 있어 예식 일정에 맞춰 안정적인 진행이 가능합니다.</p>
+                    <p className="t7 text-[#F0EFE9]/80 mb-4">또한 <span className="text-[#5BBCB4] font-medium">100명 이상</span>의 연주자&nbsp;풀을 보유하고 있어 예식 일정에 맞춰 안정적인 진행이 가능합니다.</p>
                     <div className="t7 space-y-2 text-[#F0EFE9]/80 mb-4">
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E] flex-shrink-0">✓</span><span>요청하시면 실제 배정된 연주자의 <span className="inline-block whitespace-nowrap">프로필(학력 및 주요 경력)을</span> 확인하실 수 있습니다.</span></p>
                       <p className="flex items-start gap-2"><span className="text-[#C9A96E] flex-shrink-0">✓</span><span>연주자 배정은 늦어도 예식 주 화요일까지 완료되며, 요청하신 프로필은 예식 주 화요일부터 목요일 사이에 전달해 드립니다.</span></p>
