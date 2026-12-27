@@ -271,7 +271,7 @@ export default function Home() {
         }}
       >
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <a href="#hero" className="flex items-center gap-2" onClick={(e) => { e.preventDefault(); scrollTo('#hero'); }}>
+          <a href="#hero" className="tx-y flex items-center gap-2" onClick={(e) => { e.preventDefault(); scrollTo('#hero'); }}>
             <BrandLogo service="Jazz Wedding" hideServiceOnMobile onPhoto />
           </a>
 
@@ -376,7 +376,7 @@ export default function Home() {
               <a
                 key={item.label}
                 href={item.href}
-                className="b3 menu-item text-[#F0EFE9]/85 hover:text-[#5BBCB4] transition-all duration-500 py-2"
+                className="b3 menu-item min-w-[44px] text-center text-[#F0EFE9]/85 hover:text-[#5BBCB4] transition-all duration-500 py-3"
                 data-text={item.label}
                 onClick={(e) => { e.preventDefault(); scrollTo(item.href); }}
               >
@@ -387,7 +387,7 @@ export default function Home() {
             {/* 서비스 드롭다운 */}
             <div className="flex flex-col items-center">
               <button
-                className="b3 menu-item text-[#F0EFE9]/85 hover:text-[#5BBCB4] transition-all duration-500 py-2 flex items-center gap-3"
+                className="b3 menu-item text-[#F0EFE9]/85 hover:text-[#5BBCB4] transition-all duration-500 py-3 flex items-center gap-3"
                 onClick={() => setMobileServiceOpen(!mobileServiceOpen)}
               >
                 <span className="menu-item-text">서비스</span>
@@ -406,7 +406,7 @@ export default function Home() {
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="b3 flex items-center gap-2 text-[#F0EFE9]/85 hover:text-[#5BBCB4] transition-colors duration-300 py-1"
+                      className="b3 flex items-center gap-2 text-[#F0EFE9]/85 hover:text-[#5BBCB4] transition-colors duration-300 py-3"
                       onClick={() => setMenuOpen(false)}
                     >
                       {item.label}
@@ -420,7 +420,7 @@ export default function Home() {
             </div>
           </nav>
           <div className="gold-line w-20 mt-8 mb-6" />
-          <a href="https://pf.kakao.com/_wxovaM/chat" target="_blank" rel="noopener" className="b2 text-[#5BBCB4]/85 hover:text-[#5BBCB4] transition-colors duration-300">
+          <a href="https://pf.kakao.com/_wxovaM/chat" target="_blank" rel="noopener" className="tx-y inline-block b2 text-[#5BBCB4]/85 hover:text-[#5BBCB4] transition-colors duration-300">
             KAKAO TALK CONSULTATION
           </a>
         </div>
@@ -434,7 +434,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A1628]/70 via-[#0A1628]/50 to-[#0A1628]" />
           <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 65% 50% at 50% 52%, rgba(10,22,40,0.62) 0%, rgba(10,22,40,0.3) 62%, transparent 100%)" }} />
         </div>
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
+        <div className="relative z-10 text-center px-4 pt-20 pb-24 sm:pt-0 sm:pb-0 max-w-4xl mx-auto">
           <div className="gold-line w-24 mx-auto mb-8" />
           <p className="lbl text-[#C9A96E] mb-4">Premium Jazz Wedding</p>
           <h1 className="t1 text-[#F0EFE9] mb-6 break-keep" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.6), 0 4px 20px rgba(0,0,0,0.4)' }}>
@@ -1197,7 +1197,7 @@ export default function Home() {
                 <h3 className="t4 text-[#F0EFE9]">블로그 후기 참여 혜택</h3>
               </div>
               <p className="t7 text-[#F0EFE9]/80">블로그 후기 작성 시 <span className="text-[#5BBCB4] font-medium">추가 혜택</span>을 제공합니다.</p>
-              <a href="https://blog.naver.com/inusmusics/220652958346" target="_blank" rel="noopener" className="t8 inline-block mt-4 border border-[rgba(240,239,233,0.10)] hover:border-[#5BBCB4] text-[#5BBCB4] px-5 py-2 rounded transition-all duration-300">
+              <a href="https://blog.naver.com/inusmusics/220652958346" target="_blank" rel="noopener" className="tx-y t8 inline-block mt-4 border border-[rgba(240,239,233,0.10)] hover:border-[#5BBCB4] text-[#5BBCB4] px-5 py-2 rounded transition-all duration-300">
                 자세히 알아보기
               </a>
             </div>
@@ -1216,7 +1216,7 @@ export default function Home() {
           <div className="t7 text-[#F0EFE9]/80 space-y-1 mb-6">
             <p>대표자: 신유진 &nbsp;|&nbsp; 사업자번호: 299-90-00178</p>
             <p>사무실 주소: 서울 광진구 자양로 165 4층</p>
-            <p>TEL: <a href="tel:02-423-2772" className="hover:text-[#5BBCB4] transition-colors duration-300">02-423-2772</a></p>
+            <p>TEL: <a href="tel:02-423-2772" className="tx-y hover:text-[#5BBCB4] transition-colors duration-300">02-423-2772</a></p>
           </div>
           <p className="t7 text-[#F0EFE9]/80">© 2015-2026 INUS MUSIC. All rights reserved.</p>
         </div>
