@@ -470,6 +470,7 @@ export default function Home() {
           <div className="text-center mb-16">
             <p className="lbl lbl-mb text-[#C9A96E] uppercase mb-3">Since 2015</p>
             <h2 className="t2 text-[#F0EFE9] mb-4">10년의 경험,<br />40,000쌍의 예식</h2>
+            <p className="stat-basis">2015년부터 이너스뮤직이 진행한 예식 기준</p>
             <div className="gold-line w-16 mx-auto mt-6" />
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 stagger-children">
@@ -734,8 +735,8 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
             {[
-              { title: '재즈 3중주', sub: 'Trio', instruments: '재즈피아노 · 콘트라베이스 · 드럼' },
-              { title: '재즈 4중주', sub: 'Quartet', instruments: '재즈피아노 · 콘트라베이스 · 드럼 · 색소폰' },
+              { title: '재즈 3중주', sub: 'Trio', instruments: '재즈 피아노 · 콘트라베이스 · 드럼' },
+              { title: '재즈 4중주', sub: 'Quartet', instruments: '재즈 피아노 · 콘트라베이스 · 드럼 · 색소폰' },
               { title: '재즈 5중주', sub: 'Quintet', instruments: '재즈 피아노 · 콘트라베이스 · 드럼 · 색소폰 2대' },
               { title: '외국인 연주자 구성', sub: 'Foreign Musician', instruments: '재즈 3중주부터 1~2인 추가 가능 (추가 금액 발생)' },
               { title: '재즈팀 + 재즈싱어', sub: 'Jazz Vocal', instruments: '연주팀 + 재즈 보컬리스트' },
