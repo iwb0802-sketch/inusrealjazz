@@ -6,6 +6,7 @@
  */
 
 import BeyondPerformance from "@/components/brand/BeyondPerformance";
+import { MyWeddingButton, MyWeddingCard } from "@/components/brand/MyWeddingNav";
 import JazzPlayers, { Chunk } from "@/components/JazzPlayers";
 import { useEffect, useRef, useState } from "react";
 import InusCardPopup from "@/components/InusCardPopup";
@@ -329,6 +330,7 @@ export default function Home() {
                 </div>
               )}
             </div>
+            <MyWeddingButton />
           </nav>
 
           {/* 모바일 햄버거 버튼 */}
@@ -362,6 +364,7 @@ export default function Home() {
         </button>
         <div className="relative z-10 h-full overflow-y-auto">
         <div className="min-h-full flex flex-col items-center justify-center py-20 px-4">
+          <div className="w-full max-w-[22rem] lg:hidden"><MyWeddingCard /></div>
           <nav className="flex flex-col items-center gap-1">
             {[
               { label: '메인', href: '#hero' },
