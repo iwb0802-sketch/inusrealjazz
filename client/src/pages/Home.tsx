@@ -1036,6 +1036,30 @@ export default function Home() {
             </div>
           </div>
           <div className="mb-24 md:mb-28">
+            <div className="text-center mb-10">
+              <div className="gold-line-thick w-24 mx-auto mb-8" />
+              <h3 className="t3 text-[#F0EFE9] mb-4">피로연 연주 금액안내</h3>
+              <p className="t7 text-[#F0EFE9]/80">본식 편성 연주자 기준 금액입니다.</p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded text-center">
+                <p className="t7 text-[#F0EFE9]/80 mb-2">2부 피로연 연주 요청 시</p>
+                <p className="n3 text-[#C9A96E]">1인당 50,000<span className="text-[#F0EFE9]/80">원</span></p>
+                <p className="t7 text-[#F0EFE9]/80 mt-1">추가</p>
+              </div>
+              <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded text-center">
+                <p className="t7 text-[#F0EFE9]/80 mb-2">기본 연주 범위</p>
+                <p className="t7 text-[#F0EFE9]/80">사진 촬영 종료 후부터<br />내빈 인사 전까지</p>
+              </div>
+              <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded text-center">
+                <p className="t7 text-[#F0EFE9]/80 mb-2">연장 진행 시</p>
+                <p className="n3 text-[#C9A96E]">1인당 30,000<span className="text-[#F0EFE9]/80">원</span></p>
+                <p className="t7 text-[#F0EFE9]/80 mt-2">내빈인사까지 연주 진행을<br />원하실 경우 추가</p>
+              </div>
+            </div>
+            <p className="n3 text-[#F0EFE9]/80 mt-6 text-center">※ 연장 진행 시 1인당 총 80,000원</p>
+          </div>
+          <div className="mb-24 md:mb-28">
             <HotelPackage accent="#C9A96E" text="#F0EFE9" sub="rgba(240,239,233,0.80)" revealClass="fade-in-section" />
           </div>
           <div className="grid md:grid-cols-2 gap-6 mb-10">
@@ -1045,13 +1069,13 @@ export default function Home() {
               <p className="t7 text-[#F0EFE9]/80 mt-1">최대 1~2인까지 추가 가능 (재즈 3중주부터)</p>
             </div>
           </div>
-          <div className="art-deco-frame p-6 md:p-8 bg-[#1A2332]/50 rounded mb-10">
+          <div className="art-deco-frame p-6 md:p-8 bg-[#1A2332]/50 rounded">
             <h4 className="t3 en text-[#F0EFE9] mb-1">Additional Instrument Option</h4>
             <p className="t7 text-[#F0EFE9]/80 mb-5 break-keep">기존 연주 구성에 연주자를 추가할 경우의 추가 금액입니다.</p>
             <div className="t7 grid grid-cols-[1.25fr_1fr_1fr] gap-x-3 pb-3 border-b border-[rgba(240,239,233,0.10)] text-[#5BBCB4]">
               <span>추가 악기</span>
               <span className="text-right">본식 추가 금액</span>
-              <span className="text-right">2부 추가 진행 시</span>
+              <span className="text-right">2부 추가 시</span>
             </div>
             {[
               { name: '트럼펫 연주자 1인', main: '+300,000', second: '+100,000' },
@@ -1066,26 +1090,6 @@ export default function Home() {
             <p className="t7 text-[#F0EFE9]/80 mt-4 pt-4 border-t border-[rgba(240,239,233,0.10)] text-center break-keep">
               두 분의 취향과 예식 분위기에 맞는<br className="sm:hidden" /> 최적의 악기 구성은 상담을 통해<br className="sm:hidden" /> 안내해 드립니다.
             </p>
-          </div>
-          <div className="text-center mb-10">
-            <div className="gold-line-thick w-24 mx-auto mb-8" />
-            <h3 className="t3 text-[#F0EFE9] mb-4">피로연 연주 금액안내</h3>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded text-center">
-              <p className="t7 text-[#F0EFE9]/80 mb-2">2부 피로연 연주 요청 시</p>
-              <p className="n3 text-[#C9A96E]">1인당 50,000<span className="text-[#F0EFE9]/80">원</span></p>
-              <p className="t7 text-[#F0EFE9]/80 mt-1">추가</p>
-            </div>
-            <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded text-center">
-              <p className="t7 text-[#F0EFE9]/80 mb-2">기본 연주 범위</p>
-              <p className="t7 text-[#F0EFE9]/80">사진 촬영 종료 후부터<br />내빈 인사 전까지</p>
-            </div>
-            <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded text-center">
-              <p className="t7 text-[#F0EFE9]/80 mb-2">연장 진행 시</p>
-              <p className="n3 text-[#C9A96E]">1인당 30,000<span className="text-[#F0EFE9]/80">원</span></p>
-              <p className="t7 text-[#F0EFE9]/80 mt-2">내빈인사까지 연주 진행을<br />원하실 경우 추가</p>
-            </div>
           </div>
         </div>
       </section>
