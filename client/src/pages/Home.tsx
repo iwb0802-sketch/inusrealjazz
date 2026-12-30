@@ -16,6 +16,7 @@ import HeroProof from "@/components/brand/HeroProof";
 import ServiceCrossNav from "@/components/brand/ServiceCrossNav";
 
 import { PriceNotice, PriceDelta } from "@/components/brand/PriceUpdate";
+import { VatNotice } from "@/components/brand/VatNotice";
 import HotelPackage from "@/components/brand/HotelPackage";
 import { JAZZ_UPDATE, byKey } from "@/data/priceUpdate";
 import { JAZZ, won } from "@/data/priceTable";
@@ -1012,6 +1013,7 @@ export default function Home() {
               ))}
             </div>
           </div>
+          <VatNotice color="rgba(240,239,233,0.80)" className="-mt-3 mb-10" />
           <div className="grid md:grid-cols-2 gap-6 mb-24 md:mb-28">
             <div className="art-deco-frame p-6 bg-[#1A2332]/50 rounded md:col-span-2">
               <h4 className="t3 text-[#F0EFE9] mb-4 md:mb-6">Jazz Vocal (재즈 싱어)</h4>
